@@ -1,0 +1,241 @@
+This chapter regards recursive state estimation, this combines the Kolmogorov eqautions with Bayes' rule to get a optimal prediction and correction.
+For linear models, these equations can be reduced to algebraic manipulations- giving rise to the Kalman filter.
+
+The state which we are attempting to discern is Xt, and a function f maps it to an observable Yt
+
+The measurement function gives the conditional distribution of Y given X- the SDE gives the conditional distribution of X_{t+1} given X_t.
+
+\section{Recursive Filtering}
+
+The state is evolved according to the Ito equation:
+
+dXt = f(Xt, t) dt + g(Xt, t) dBt
+
+An observer takes measurements Y1, Y2, ... Yn. Yi depends on the state Xi, 
+The information available to the observer at time t is the sigma algebra:
+
+G_t = sigma{Y_i:t_i \leq t}
+
+G_t is a filtration. The goal is to determine the conditional distribution of Xt given Gt.
+
+State estimation can be done using a Hidden Markov Model approach:
+
+1. The SDE of the state is known
+2. Recursive filtering updates the state estimate based on new measurements.
+3. The SDE can be used to predict future states based on the current estimate.
+4. With the filter / set of measurements , the likelihood of model parameters can be evaluated (?)
+5. A second recursion can use future measurements to update the state, this is smoothing (Think RTS smoother)
+6. One can find the marginal conditional distribution of Xt given Gt, and simulate the most probable track (?)
+
+% Those marked with (?) require some extra explination, I might have forgotten something from the earlier chapters.
+
+CIR process model:
+
+dXt = (1-Xt) dt + sqrt(Xt) dBt
+
+\section{Observation models and the state likelihood}
+
+the observations are examples of f: X /to Y, Y = f(X). P(Y|X), we wish to determine P(X|Y). Since the process noise and measurement noise are known: P(Y) and P(X). P(X) is the prior density of the state X, given by the state and it's covariance.
+P(Y) is the expectation given the model and the covariance is given by the sensor noise, /int P(X) P(Y|X) dx
+
+State likelihood function: Li(x) = P(Y_i | X). To an observer, Y_i is a known quantity- so the likelihood function is known by the observer. As such, Li is a Gt measurable function for each x.
+
+Importantly, Li is NOT a probability density function of Xt- meaning it does not integrate to 1. This is only the case when c(x) = x, in which case the observed likelihood would perfectly match the distribution of x and the noise of the sensor.
+
+\section{Recursions: Time and Data updates}
+
+the system has a process model (SDE) and observation model (state likelihood function li to obtain estimates of the state based on the information).
+The sequence can be modelled as a series of steps: first the distribution is predicted (\phi) then it is estimated (\psi). 
+1. \phi is the pdf of Xt given X_{t-1}
+2. \psi is the pdf of Xt given X_{t}
+
+The time update: connects the stiamte and the prediction- both are based on observations available at time t_i. In the time interval [t_i , t_{i+1}] the process evolves according to the SDE and using the markov property- we let \rho(x,t) be the pdf of Xt conditional on Gti and evaluated at point x.
+Then for t > t_i, \rho is governed by the Forward Kolmogorov equation:
+
+$$
+\rho' = -\nabla \dot (u \rho - D \nabla \rho)
+$$
+Solving this PDE for the time interval and subject to the initial condition /rho(x,t_i) = \psi_i(x), the next state prediction \phi_{i+1}(x) = /rho(x,t_{i+1}). This is the time update which changes the time index of the estimated state without changing the information on which the estimation is based.
+
+For the special case where f and g do not depend on time, the forward step can be solved analytically according to the matrix exponential.
+
+$$
+\phi_{i+1} = \exp(L*(t_{i+1}-t_i))\psi_i
+$$
+
+The data update. At time t_{i+1} a new observation Y_{i+1} is available, the goal is to update the estiamte based on the information.
+
+The algorithm is:
+
+1. Start at t_0 = 0 with \psi_0
+2. Time update, solve the aforementioned forward Kolmogorov equation to predict the next state.
+3. Data update, update \psi_{i+1} based on Bayes' rule
+4. Set i = i + 1 and repeat.
+
+Some important cases:
+
+1. For linear SDEs with gaussian noise, the equations can be reduced to the Kalman filter
+2. If the system is close to linear- i.e. the nonlinearities are small on the given time scale- the noise can be approximated as gaussian.
+3. In some situations it may be feasible to estimate the posterior proababilities with monte carlo instead of forward Kolmogorov, this gives rise to Particle Filters.
+
+\section{The smoothing filter}
+
+We now consider the offline situation, where we want to hindcast the process.
+\psi_i is the prior density of X-t. \pi_i is the posterior which conditions on all the available information (Would this be equivalent to MAP batch estimation?- no because the underlying state is mutating.)
+This requires the likelihood \mu_i of all future measurements, seen as a function of the realized value of Xt.
+
+The likelihood is: \mu_i(x) = P(Y_{i+1},Y_{i+2},Y_{i+3},...|X_{t+1})
+Let \lembda_i(x) is the likeligood of all the measurements
+
+The likelihood of the measurement taken at time t_{i-1}
+
+$$
+\lambda_{i-1}(x) = \mu_i(x) \dot l_i(x)
+$$
+
+Compute $\mu_{i-1} = E \{ \lambda_i(X_{t_i}) | X_{t_{i-1}} = x \}$
+
+This reduces to solving the backward Kolmogorov Equation.
+
+$$
+-h' = u \dot \nabla h + \nabla \dot (D \nabla h) 
+$$
+
+This is with the terminal condition h(x, t_i) = \lambda_i(x).
+Here h acts as the likelihood function of measurements taken at time t_i or later, viewing X_t = x and the inital condition.
+Hten mu_i-1(x) = h(x,t_i-1) 
+This is equivalent tot eh time update in the predicitive filter, in the special case of time-invariant processes / SDEs, then:
+
+$$
+\mu_{i-1}(x) = \exp(L(t_i - t_{i-1}))
+$$
+
+the starting point for the Smoother iterations is $\lambda_N(x) = l_N(x)$
+
+Having completed the recursion, we find the posterior distribution.
+
+$$
+\pi_i(x) = 1/k_i \psi_i(x) \mu_i(x)
+$$
+
+k_i is a normalization constant so the PDF integrates to 1. 
+
+\section{Sampling tracks}
+
+The full four-dimensional transition distribution is too complicated to tackle for arbitrary processes. This is however not the case for linear-gaussian processes, in this case the full 4D object can be truly estimated and transition probabilities dealt with.
+
+Algorithm for sampling:
+
+1. Sample $\epsilon_T$ from $\pi_N$ (a sample state from the posterior distribution)
+2. For each i in (N-1, N-2, ..., 0)
+2a. compute the conditional transition probability distribution using the backward Kolmogorov equation on a subspace of the 4D "markov space"
+2b. sample from the estimated distribution
+
+\section{Likelihood inference}
+
+If the model includes unknown parameters, these can be tuned using maximum likelihood estimation- akin to tuning the unknown weights.
+Alongside the state, a random set of parameters given by a vector \theta may be included. 
+The likelihood function of the parameters is given by \Lambda(\theta) 
+The joint PDF can be written in terms of the conditional densities.
+f_[X.Y] = f_X (x) f_{Y|X}(x,y)
+
+Singling out the measurement gives:
+
+$$
+\Lambda(\theta) = f_{Y_1}(y_1;\theta)f_{Y_2,...Y_N}(y_1,....,y_N; \theta)
+$$
+This can be recursively converted to
+$$
+\Lambda(\theta) = \prod f_{Y_i}(y_1;\theta)f_{Y_2,...Y_{i-1}}(y_1,....,y_i; \theta)
+$$
+
+The terms in the products are exactly the normalization constants:
+
+
+$$
+\Lambda(\theta) = \prod c_{i+1}(\theta)
+$$
+maximizing this equates to tuning the filter offline.
+estimating the uncertainty can be done using a Chi2 distribution and the log likelihood function.
+
+\section{Kalman Filter}
+
+this assumes a linear SDE system.
+
+dX_t = (AX_t + u_t)dt + G dBt
+Where u_t is a deterministi function of time. 
+Measurements are given by:
+
+Y_i = CX + DV_i
+
+V_i is a sequence of gaussian variables with zero mean and unit variance.
+
+G_t is the information at time t.
+
+The time update is peformed by iterating the linear ODE system.
+Xt is gaussian with mean mu_t and variance Sigma_tt = V
+
+d/dt \mu_[t|t_i] = A \mu_[t|t_i] + u_t
+d/dt = \Sigma t | t_i = A \Sigma t | t_i + \Sigma t | t_i A^T + G G^T
+
+Expectation is given as [mu , Cmu]
+
+The covariance is given as [[sigma, sigma C^T], [C sigma, C sigma C^T + D D^T]]
+
+It is assumed that D D^T is positive definite.
+
+The time update is performed by iterating the ODE system.
+The data update is performed by computing the Kalman gain.
+
+K_I = sigma C^t (C sigma CÅT + D D^T)^-1
+
+And then include information at time t_{i+1} as follows:
+
+mu = m + K (y - C mu)
+sigma = sigma - K C Sigma
+
+When the sampling interval is constant, the time update can be done more efficeintly: namely by precomputing the matrix exponential
+exp(A dt) and solve the Lyapunov matrix.
+
+d/dt S(t) = A S(t) + S(t) A^T + GG^T
+
+with initial condition S(0) = 0 for t in range (0,dt)
+
+\subsection{Fast sampling and continous-time filtering}
+
+Z_t = C X_t + D w_t
+
+We wish to estimate Xt based on observations of Z_s for s < t. wt is the measurement noise signal and the model must specify the statistical properties of this process. If wt is white noise of unit spectral density.
+
+The integrated vesion is 
+...
+
+essentially the idea is to let a fixed step size h tend to zero, and we show that the kalman gain does not tend to zero even for continous time. This is the case due to teh assumption of DD^T
+
+Theorem 10.7.1 states that the continous time filtering problem consisting of the state equaiton and continous time observation equation, with positive definite DD^T, has a well defined limit for h to 0. The state estimate then follows an Ito stochastic differential equation.
+The variance follows the Riccati equation, which is an ordinary differential matrix equation (ODME). 
+For very fast sampling times, the important property of measurement noise is spectral density- DD^T. Accuracy can be improved by decreasing this variance or the sampling interval- however reducing the sampling interval is an asymptotic to the limit-
+
+This may also be extended to nonlinear processes and non-gaussian noise.
+
+\subsection{The stationary Filter}
+
+Observability:
+
+definition 10.7.1, the matrix pair A and C, (n x n ) and (m x n) respectively. The pair is said to be observable if the following two equivalent conditions hold:
+
+1. All right eigenvectors v of A satisfy Cv \neq 0. Essentially the eigenspace of A must not coincide with the nullspace of C.
+2. The observability matrix [C, CA, CA^2, ... CA^N] is injective.
+
+If the space is observable, the asymptotic covariance can be solved for by the DARE.
+
+Next, we assume that the pair A, G is controllable- which means that A^T and G^T are observable.
+
+Theorem 10.7.2: The pair A and C are observable and A and G are controllable. Then the steady state variance of the estimation error exists and is positive definite. It is the solution of the DARE in P.
+The estimation error satisfies the SDE... abd gas a statuibart distributiuon with mean 0 and variance Sigma
+
+\subsection{Sampling typical tracks}
+
+The algorithm is much simples.
+
+.. this is akin to generating the 4D transition probability distribution.

@@ -1,0 +1,29 @@
+For a given stochastic differential equation and initial value, does there exist an Ito process that satisfies the equation?
+If so- Is it unique?
+A unique solution is considered strong.
+I suppose that a process where superposition applies to solutions, then any individual solution would be considered weak.
+
+Local Lipshitz continuity implies uniqueness.
+For f: X /to Y, f is globally Lipshitz if /exists K such that
+abs(f(x_1)-f(x_2)) /leq K abs(x_1 - x_2)
+
+theorem 8.2.1
+
+This states that if both the drift and diffusion functions are locally Lipshitz continous, then there is at most one solution to the SDE.
+
+SDEs can experience explosions- or divergent behaviour in finite time. An example of this is  (1 + x^2) dBt
+
+Stratonovich SDEs assume the solution is well-behaved, we can get around this by introducing a stopping time /tau and define behaviour on a finite subinterval.
+
+/subsections(Linear bounds to rule out explosions)
+
+if x^T f(x) /leq C (1 + abs(x)^2)
+abs(g(x))^2 /leq C  (1 + abs(x)^2)
+
+Then E(X_t)^2 /leq (x_0^2 + 3Ct) e^(3Ct)
+
+This shows how linear bounds on the growth of f(x) implies that the solution has bounded variance for any given t- in the limit the variance diverges but not for any finite time.
+
+theorem 8.3.2 states conditions for proving a solution is unique and exists / doesn't explode.
+
+Bias variance tradeoff in Monte carlo methods

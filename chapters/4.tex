@@ -1,0 +1,151 @@
+Definition:
+
+A stochastic process is an indexed collection of random variables ordered by time.
+
+{X_t : t /in T}
+
+t represents the continous time domain, i.e. where T is R- or some collection of subsets of R.
+For each time, there is a random variable X_t : /Omega /to R^n
+
+a stochastic process therefore has two arguments: /Omega and T, and maps to a realization R^n- as the pre-image is part of a sigma algebra, it is measurable.
+For a fixed case /Omega, this allows for a specific trajectory to be estimated over time.
+
+The kolmogorov equations can later on be thought of as emulating the two degrees of freedom described by the "generator" and the "iterator".
+
+Definition 4.2.1:
+
+Let B_t be a stochastic process on some probability space, B_t is brownian motion if it satisfies the following properties:
+
+1. B0 = 0
+2. Increments are independent: /Delta B_i = B_t_i - B_t_(i-1), are independent.
+3. The increments follow a gaussian distribution with mean 0 and variance equal to the time lag: B_t - B-s follow N(0,t-s)
+4. For almost all realizations /omega, the sample path is continous.
+
+On points 2. This essentially means that the probability for two sequential events happening are uncorrelated: P(A and B) = P(A) + P(B)
+On point 4- continouty can be verified by the limit and taking the expectation
+it can thus be noted that as it is "zoomed in" the function takes smaller and smaller jumps, but it's possible for an arbitrarily large jump- and thereby discontinouty to occur. However this would be of measure 0 and tehrefore "almost never" is a informal but correct assessment.
+
+Theorem 4.2.1: Brownian motion exists- essentially this shows that there exist objects which satisfy the above conditions.
+
+The specific choice of probability triple is arbitrary.
+One choice of /Omega is the set of continous functions mapping [0,/infty) to R. And identify the realization /omega with the sample path of the brownian motion. B_t(/omega) = /omega(t), with the probability measure being the Wiener measure.
+
+/section(Properties of Brownian Motion)
+
+Standard variance of BM is time, meaning the dimension of brownian motion is the square root of time. In other cases B might be a disturbance, like in meters, grams etc- in these scenarios the unit is square root of meter, grams etc.
+
+/subsection(Finite dimensional distributions)
+
+A stochastic process has an infinite number of random variables (one for each time-sample pair).
+
+For a vector random variable:
+
+The expectation is the zero vector:
+
+The covariance is given by: E B^T B .
+Cov(B_s, B_t) = s for s in (0,t).
+
+/subsection(Self-Similarity)
+
+Brownian motion is a self-similar process. 
+This is clear as we can scale the time axis by a arbitrary amount, and notice that the normalized statistics in the new scale do not change. 
+
+Total and Quadratic variation:
+
+definition 4.3.1: Partition of an interval. Given an interval (S,T), we define a partition /Delta as an increasing sequence S = t_0 < t_1 < ... < T
+
+V_Delta = /sum_P abs(Delta)
+
+Here the total variation is the absolute sum of all differences in the sequence. Another way to look at it would be to say the L1 norm of the partition.
+
+Total variation: L1 norm of partition
+Brownian motion has unbounded total variation. This means that the path brownian motion is infinite.
+
+The quadratic variation:
+
+Given a partition of a stochastic process. the quadratic variation is given as:
+
+/abs(X)_t = /sum abs(X_i - X_(i-1))^2
+
+This may be thought of as the L2 norm of the partition.
+
+Theorem 4.3.1: The quadratic variation of brownian motion equals the time.
+abs(B_t) = t for all t /geq 0
+
+The proof relies on the assumption that E(/Delta B_i)^2 = /Delta t_i.
+taking the sum over all deltas gives a quadratic sum of t.
+
+Theorem 4.3.2: Distribution of the maximum of brownian motion
+
+P(S_t > x) = 2P(B_t > x) = 2 /Phi (-x/sqrt(t))
+
+
+/subsubsection(Brownian motion is Null-Recurrent)
+
+Brownian motion always hits any given number on the real number line, and always returns to the origin, with probability 1. But the time to reach any such point is infinite.
+
+Theorem 4.3.3
+
+The distribution of the hitting time is given by P(/tau /leq t) = 2 /Phi (-abs(x) / sqrt(t))
+
+/tau has the probability density function:
+
+f_t = x t^(-3/2) /phi (x/sqrt(t))
+
+Asymptotics and the law of the iterated logarithm
+
+Theorem 4.3.4: 
+
+lim sup /frac (B_t)(2sqrt(t log log t)) = 1
+
+The scaled process converges slowly to 0 in L2 norm. Bit the sample
+
+Invariant under time-inversion
+
+if B_t is brownian motion, then the process given by W_t = t B_(t/t) is brownian motion.
+
+/section(Filtrations and Accumulation of Information)
+
+A sigma algebra of events can be used to model partial information.
+
+For a stochastic experiment, the partial information can be static. But for a stochastic process, the information accumulates as new data is collected- a family of sigma algebras is generated parameterized by time.
+
+A filtration is such a family, in particular:
+
+it is a set: {F_t, t /in R} where F_s /subset /F_t whenever s < t.
+
+The filtration is the increasing amount of information available to an observer monitoring a stochastic process. 
+F_t = /sigma(X_s : 0 /leq s /leq t)
+
+A related situation is where the information F_t is sufficient to determine X-t for any t /geq 0. If X_t is F_t measurable, for any t /geq 0, then the process is adapted to the filtration.
+Since a filtration is an incresing famility of sigma algebras. 
+
+"A process is adapted to it's own filtration"
+
+By sequentially observing outcomes of a stochastic process, we increase the information available, if the observations are sufficent to answer all questions about the process at time t, then the process is adapted to it's own filtration.
+
+The sigma algebra associated with the observations, is this the set of questions which can be asked, or the set of questions which can be answered to some partial degree.
+What does it mean for a process to be partially observable vs. "fully" observable? Would it mean we can determine the value of X_t to probability measure 1 at time t?
+
+The probability space and a filtration consitute a filtered probability space. 
+Martingales are a class of filtered probability space.
+
+/section(The martingale property)
+
+A stochastic process M_t is a martingale (w.r.t F_t and P) if
+
+1. The process M_t is adapted to the filtration F_t
+2. For all times, E(M_t) < infty
+3. E(M_t given F_s) = M_s whenever t /geq s /geq 0
+
+The third condition is what is typically called the martingale property: namely it is an unbiased random walk: at a time s, the conditional expectation of future increments is zero: M_t - M_s = 0
+
+Definition 4.5.2: Markov time- Stopping Time
+
+A random variable /tau taking values in the positve range of real numbers, is denoted a markov time or a stopping time if the event {w: tau(w) < t} is contained in F_t for any t /geq 0
+
+Lemma 4.5.1: On a probability space (/Omega, F, P) the process Mt is a Martingale w.r.t F_t, then the stopped process  is a mar
+
+Theorem 4.5.3: Martingale convergence, L2 version.
+
+Let Mt be a continous martingale with bounded variance. Then there exists a random variable M_infty such athat M_t /to M_infty in L2 and w.p 1

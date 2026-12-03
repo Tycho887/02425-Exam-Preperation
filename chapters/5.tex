@@ -1,0 +1,66 @@
+/section(Deterministic linear systems)
+
+For a general linear system
+
+dX_t / dt = A X_t
+
+X_t = X_0 exp(At) % Matrix exponential
+
+/section(Linear systems in the frequency domain)
+
+Laplace transforms can be used to convert linear systems into arithmetic equations in the frequency domain, allowing for analysis of major modes from the Bode plot- and thereby characterize the system response for all possible inputs at the same time. 
+Eigenvalue analysis can also be used to establish stability properties of the system.
+
+/section(Linear system driven by noise)
+
+Certain systems have deterministic behaviour but can be affected by a noise term as an exogeneous input. An example might be a quantum harmonic oscillator in a double well, here the deterministic model would be "boring" but the stochastic representation could approximate quantum effects.
+
+/section(Stationary processes in the time domain)
+
+second order stationary process: 
+
+A stochastic process taking values in R^n is said to be second order stationary if E(X_t)^2 /leq /infty for all t/geq 0.
+
+E X_s = E X_t 
+E X_s X_(s+k)^T = E X_t X_(t+k)^T
+
+For all s,t,k. Second order stationary are referred to as weak stationary process or wide-sense stationary. For such processes, the autocovariance depends only on the time lag.
+
+/section(Stationary processes in the frequency domain)
+
+given an equation like d/dt x(t) = Ax(t) + G u(t)
+the system can be solved uniquely for each initial condition
+
+The solution to a system driven by a noise exogenenous input term can therefore be described as an integral.
+
+If the system is stable, then we can use the fact that convolution in the time domain is multiplication in the frequency domain. 
+
+This gives a very simple representation of the forced system.
+
+/section(Integrated white noise is Brownian motion)
+
+White noise is approximated as having a constant frequency space representation:
+
+S_U(/omega) = 2 sigma^2 /tau
+
+This simplifies the solution of the exogenenous stable system in frequency space.
+
+However we can now
+
+... help write some concise versions of the material here.
+
+/section(Ornstein-Uhlenbeck Process)
+
+For a linear scalar system driven by white noise:
+
+X' = -lambda X + sigma U
+
+Written in SDE form gives:
+
+dX = -lambda X dt + /sigma dB
+
+For the scalar case this is called the Langevin equation. The variance satisfies the differential Lyapunov equation.
+
+The stationary solution to this equation is called the Ornstein Uhlenbeck process. It has analytic autocovariance. The OU-process is called a low-pass filtered white noise, which can also apply to other processes.
+
+The decorrelation time is Equivalently, in the frequency domain, the reciprocal $1/\tau$ is the cut-off angular frequency in the variance spectrum $S_X(\omega) = \frac{2\sigma_{\text{stat}}^2 \tau}{1 + \omega^2 \tau^2}$, marking the transition between slow (low-frequency) and fast (high-frequency) fluctuations

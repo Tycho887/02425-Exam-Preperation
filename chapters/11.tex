@@ -1,0 +1,55 @@
+Remembering that L is the backward Kolmogorov equation:
+
+Theorem 11.1.1: Dynkin's Formula can be seen as the stochastic equilalent of the 
+Let h ∈ C2
+0 (Rn) and let τ be a
+stopping time such that Exτ< ∞. Then
+Exh(Xτ )= h(x)+ Ex
+ τ
+0
+Lh(Xs) ds.
+
+
+
+Theorem 11.2.1: Dynkin's theorem:
+
+Given the PDE:
+
+Lh + 1 = 0 with boundary condition h being 0 on the domain boundary. The solution of the PDE- h is the Expected hitting time for a given point on the boundary:
+
+...
+
+For brownian motion, this can be written compactly by taking normalizing the dimension in terms of Peclet numbers. 
+
+For theorem 11.2.2
+
+For completing 11.7.1
+The main missing argument is to show that the state dependent drift term is negligable near x = 0.
+This can be done using a epsilon proof.
+Let /epsilon > 0, then the behaviour is bounded:
+
+/lambda(/epsilon - b) < /lambda(/epsilon - x) < /lambda(/epsilon)
+
+For b /to 0, this becomes:
+
+/lambda(/epsilon - b) < /lambda(/epsilon)
+
+Which shows the inequality is strictly held for all values of x close to 0, and therefore the reachability argument holds.
+
+for completing 11.7.2:
+
+The scale transform is given by the formula in section 7.6
+
+exp(int 2f(y)/g^2(y) dy
+
+f = r x
+g = s x
+
+- int 2r / s^2 y dy
+
+exp(- 2r/s^2 log(y))
+y^(-2r/s^2)
+
+s(x) = int^x y^(-2r/s^2) dx
+
+This is the same as the scale function earlier. The arguments about the probability distribution of exit times therefore holds.

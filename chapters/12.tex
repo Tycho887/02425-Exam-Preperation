@@ -1,0 +1,113 @@
+Stability of deterministic dynamical systems is specified by their sensitivity to initial conditions. If a small perturbation is applied to the initial condition, does the system still converge to the same equillibrium point.
+
+Stochastic flow: Phi(x), Phi(t,x,w)
+d Phi_t(x) = f(Phi(x),t) dt + g (Phi(x),t) dBt, Phi_0(x) = x
+
+We assume that Phi is differentiable in x.
+
+sensitivity: dPhi_t/dx = S_t(x)
+
+dS_t = Del f(Phi,t,S) dt + /sum Del g(Phi, S) dB_t
+
+Example: dX = AX dt + G dB, dS = AS_t dt
+
+dX_t = r X_t dt + gamma X_t dBt, dSt = rSt dt + sigma St dBt
+
+Finite time Lyapunov exponent.
+Lambda:t = 1/t log Norm(S(x))
+S_t is here a matrix, the selected norm measures the largest singular value of the matrix.
+
+lambda_infty = lim_t sup(Lambda t)
+
+The solution Phi_t(x) is stochastically stble if lambda < 0.
+
+St(x)
+
+potential functions:
+
+dXt = -u'(x) dt + sigma dBt
+
+# Bifurctions happen when an equillibrium changes qualitative behaviour.
+
+%%% lalala
+
+Theorem 12.7.1: Stochastic Lyuapunov function.
+
+Supermartingale property:
+
+same as for a martingale, but now property three is an inequality such that the energy is strictly decreasing over time.
+
+% Exercise problems
+
+For problem 2:
+
+The sensitivity equation is given in 12.6
+
+dS = dX_t / dx
+
+dS = r(1-2X/k) S_t dt + sigma S_t dBt
+
+dS = f' S dt + g' S dBt % this comes from a combination of chapter 12 and Ito's lemma.
+
+Writing in integral form:
+
+example 12.3.3:
+
+The stochastic Lyapunov exponent can be found as:
+
+dS = r S dt + sigma S dBt
+
+Using Ito's Lemma with h(y) = log(y)
+We get:
+
+h' = 1/y
+h'' = -1/y^2
+
+d(log S) = (r dt + sigma dBt) - 1/sigma^2 dt
+d(log S) = (r - 1/sigma^2) dt + sigma dBt
+
+Integrating from 0 to t gives:
+
+log S = (r - 1/sigma^2) t + sigma Bt
+
+/lambda = lim 1/t abs(log S)
+/lambda = lim (r - 1/sigma^2) + sigma Bt / t
+
+/lambda = (r - 1/sigma^2)
+
+The system is stable when (r - 1/sigma^2) < 0
+or r < 1/sigma^2
+
+For the nontrivial case, we use a similar argument as example 12.3.3. However now the p exponent makes the integrals slightly different.
+
+Using the same idea of Ito's lemma gives:
+
+log St = (r - sigma^2/K^p) t + 2r/K /int^t X^p dt + 
+
+% I believe there is an error here, namely I used the result of the examples instead of using the pth exponeent, as such the 2 should actually be p+1 and the exponent be p.
+
+$$\ln S_t = \left(r - \frac{1}{2}\sigma^2\right)t - \frac{r(p+1)}{K^p}\int_0^t X_s^p\,ds + \sigma B_t,$$
+
+For the zero solution. the case is the same as before since X = 0
+Namely r < 1/2 sigma^2
+
+For problem 5, definition 1 is obvious since x^p is twice differentiable for all p.
+the functions a and b can simply be 0.5 x^p and 2 x^p
+
+The backward Kolmogorov operator takes the pre-exisitng drift and diffusion functions and applies:
+
+LV = f(x)V'(x) + 1/2 g^2(x)V''(x)
+
+The result being:
+
+LV(x) = x^q [r(1-(x/K)^p) + 1/2(q-1)/sigma^2]
+
+For x > 0, the constant (x/K)^p is always positive. As such:
+
+LV(x) < x^q [r + 1/2(q-1)sigma^2]
+
+For LV < 0
+it must hold that the r.h.s must also be negative.
+This gives the inequality stated in problem 5.
+
+Problem 6, here the Lyapunov function can never be fully negative due to the g^2 term becoming quadratic, with x^2 V''= 2 and it cannot be factored as before, and remains positive definite. Therefore the Lyapunov function is impossiblle

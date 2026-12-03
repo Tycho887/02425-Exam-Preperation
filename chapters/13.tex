@@ -1,0 +1,89 @@
+/section(Dynamic programming)
+
+this is a branch of optimization which seeks to optimize value function as it evolves over time.
+
+A Markov decision problem is one where the time value is discrete and the decisions are independent of prior states.
+The state space is discrete and the goal is to select the optimal control strategy which is a continous function based on the current state- and independent of prior states and control. The reward function is then based on the state, strategy and time- and is continous for all u.
+
+Total reward is:
+
+sum_t h(u, x, t)
+
+The goal is to maximize:
+
+max(E^mu sum_t h(u, x, t))
+
+this indicates that the reward distribution function is dependent on the strategy- we then optimize in function space.
+As this space is very large (even infinite dimensional) the decision problem is non-trivial
+
+Dynamic programming breaks the high dimensional problem into several small-dimensional problems.
+Essentially the problem is discretized in time and we solve for the control setting that.
+What precisely is meant by tractable?
+Could we perhaps use a series of basis functions and optimize using a newton like method given the problem is convex?
+My current issue with the proposed algorithm is that it appears to be greedy, meaning suboptimal solutions may be chosen.
+
+The value function V(x,t) specifies the maximum value which is obtained from a given initial state.
+
+/theorem(13.1.1: Dynamic programming) the value function is the unique solution to the recursion:
+
+/controlled diffusions and performance objectives
+
+controlled diffusion takes as input two vectors:
+
+dXt = f(Xt, Ut, t) dt + g(Xt, Ut, t) dBt
+
+U is an example of state feedback control. Ut = mu(Xt, t)
+This then becomes closed-loop:
+
+dXt = f(Xt, mu(Xt, t)) dt + g(Xt, mu(Xt, t)) dBt
+
+Since it is fully independent of any lookup table and can adapt to the state online. The function u must be chosen such that it satisfies the existance and uniqueness theorems of chapter 8.
+The control terminates when the state exists a set or reaches a stopping time.
+A reward is then modelled as the reward function for each timestep integrated over time.
+
+Final performance is measured as the combination of a final reward and a accumulated running reward.
+
+/section(Verification and Bellman equation)
+
+Theorem 13.3.1
+
+The equation:
+
+(partial V)(partial t) + sup_u (L^u + h) = 0
+V = k on the boundary. mu* is the optimizer of the supremum operator. Then- the selected control strategy satisfies theorem 8.3.2 for uniqueness and existance, and is verifiably the optimal strategy to the dynamic optimization problem.
+
+Since this is the verifiable optimum, it means we can either come up with an algorithm to find a strategy, then later solve the bellman equation to verify optimality. OR we can solve the PDE and get the strategy for free.
+
+/section(Linear Quadratic Control)
+
+Here the dynamics are all linear:
+
+dXt = A Xt dt + F Ut dt + G dBt
+
+The Jacobi-Bellman equation then becomes a linear functional.
+
+The value function is assumed to be quadratic:
+
+V(x,t) = 1/2 x^T W_t x + w_t
+
+The optimization problem becomes convex- and can be shown that the functional can be reduced to an unconstrained QP problem.
+
+this is formalized in theorem 13.5.1
+
+/section(Infinite horizon control)
+
+in some situations the control horizon is much larger than the time constant, in this case we might seek stationary / time independent solutions.
+
+In this case the dV/dt term is assumed to be zero.
+An example of solving this is given in example 13.6.1
+
+here a integral is converted using the HBT equation to get:
+
+minimize L^u V + h
+
+Since this is quadratic, it is convex.
+Solving for the 1st order optimality condition is therefore a sufficient condition to solve the Dynamic optimization problem.
+
+Importantly, the stationary problem is not unique- the control signal can be shifted along the time axis and therefore allows for an infinite number of solutions.
+
+Theorem 13.6.1 states that the solution to an DARE gives the optimum solution to the time invariant LQR problem under certain assumptions of observability and stability.

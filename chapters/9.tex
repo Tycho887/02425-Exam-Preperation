@@ -1,0 +1,55 @@
+Definition 9.1.1: Markov process.
+A process is said to be markov w.r.t a filtration if:
+1. It is adapted to the filtration:
+2. For any bounded Borel-Measurable test function h: R^n to R, and s in (0,t), it holds that: 
+E(h(X_t) conditioned on F_s) = E(h(X_t) conditioned on X_s)
+
+Theorem 9.1.1 
+Let Bt be brownian motion w.r.t Filtration F_t, then B_t is a markov process w.r.t F_t
+
+Theorem 9.2.1: Diffusions are Markov Processes
+
+Theorem 9.4.1: Backward Kolmogorov Equation
+
+Write up the definition of the differential L operator- which I assume is related to Ito's Lemma / Chain rule.
+
+p(s,x,t,y) is a 4-dimensional object which encodes the transition probabilities for all possible prior distributions (s_0, x_0) into the future, this would be the backward case. If we instead fix the prior, (t_0, y_0), then the forward case tells us about the likelihood of different prior probabilities to transition into the observed state.
+
+theoerem 9.4.1 gives this more precisely:
+
+k(s,x) = E^(X_t = x) h(X_t)
+
+is defined in terms of the integral over all transition probabilities.
+the solution of this integral, then must satisfy the Kolmogorov equation:
+
+/frac(/partial k)(/partial s) + L k = 0
+k(t,x) = h(x)
+
+Here h are test functions with bounded support.
+
+/subsection(Likelihood estimation)
+
+If the state has been observed at some time t to attain value X_t, then solving the Kolmogorov equation gives a distribution of priors which could've ended at that observed state. Using maximum-likelihood estimation, a specific value can be assigned, and higher order statistical distributions generated.
+
+The Black-Sholes model assumes a Geometric brownian motion for an asset price. An option contract let's the holder buy the asset at a prespecified price P. The issuer of the contract then buys the asset and sells it to the contact holder at said price. The premium of the contract is pre-determined, and should be an amount such that either the contract issuer or holder has no risk-free return- essentially the profit is assumed to follow martingale.
+The model starts by defining the payoff function h, which is the expected profit at time t. the conversion from standard probability to risk-free probability measures, is done using Girsanov's theorem.
+
+/section(The forwrd Kolmogorov equation)
+
+Theorem 9.5.1, gives how the probability distribution of the prior "moves" according to the observations.
+
+% Fix of prior understanding.
+
+the Forward kolmogorov equation is mass conserving, given a prior distribution, it propagates the probability density function forward according to the SDE. This way, the slice at a current time t always integrates to 1.
+
+For the backward kolmogorov equation, a specific value in the future is fixed, and the operator describes how likelyhood is assigned to different
+
+/section(Stationary distributions)
+
+If the drift and diffusion functions do not depend on time, the diffusion is said to be stationary.
+
+/section(Detailed Balance)
+
+This is a first order equation that is easier to solve than the 2nd order PDE, and which describes the probability flow of the SDE.
+
+By proposition 9.9.1, all Ito diffusions satisfy detailed balance

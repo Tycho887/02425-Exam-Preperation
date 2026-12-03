@@ -1,0 +1,76 @@
+For linear systems, we can solve for the processes driven by white noise analytically.
+For nonlinear ones, a iterative procedure is required.
+
+/section(The Ito Integral and Its properties)
+
+For differential equations driven by white noise, the system can be rewritten as a integral equation w.r.t Brownian motion. This can be thought of as an infinitessimal version of the Euler-Mayurama scheme.
+
+A simple case of an SDE that has no analytical solution is the Double well, which on small time scales appears as a Ornstein Uhlenbeck process.
+
+/subsection(Iro Integral)
+
+Theorem 6.3.1 states existance for the Ito Integral under the assumption that a left-continous stochastic process in a Filtered probability space has finite L2 expectation accross the filtration.
+
+The Ito integral is the equivalent of left-side rectangular integration, but acts as an operator given an integrator (Noise process) and integrand (SDE)
+
+Theorem 6.3.2 gives some useful properties of Ito integrals:
+
+1. Additivity
+2. Linearity
+3. Measurability
+4. Continuity
+5. The martingale property
+6. Ito Isometry
+
+The martingale property means that the integral always has expectation 0
+while the isometry gives a way to compute the variance.
+
+/section(Cautonary tale of integration of brownian motion)
+
+As the total and quadratic variation of Brownian motion nonzero, it behaves differently in the limit compared to the Riemann integral. 
+
+Computation of stochastic integrals can be done analytically by use of Stratonovich integrals. 
+
+/section(Solutions to SDEs)
+
+definition 6.5.1: L2 form of Ito process.
+... write the full definition here
+
+the important note is that the processes must be adapted to the filtration, and that X0 must be F0 measurable (It must be known to complete confidence even at the earliest measurement- for instance deterministic).
+"Adapted to the filtration": They are measurable with respect to new observations -> new measurements give more information about the state of the hidden variables?
+
+proposition 6.5.1: Gives a value for the expectation of a solution to an SDE- the noteworthy is that the brownian motion term is not present in the expectation (the process is a martingale)- but is present in the quadratic variation.
+
+definition 6.5.2: ...
+
+definition 6.6.1: General Ito processes.
+The main difference between general Ito processes and L2 ito processes is that l2- require locally integrable variance, the general version relaxes this constraint.
+
+/section(Integration w.r.t Ito processes)
+
+Ito SD equations are really integral equations- it is therefore viable by rearranging the integrand to define integration w.r.t Ito processes in the Euler-Mayurama form. The definition can be further generalized to a class of "semi-martingales"- which can be decomposed into a martingale process and a finite total variation process.
+
+/section(Stratonovich integrals)
+
+The Ito integral evaluates each "block" at the left-point, whereas the Stratonovich integral evaluates at the center- thereby making it equivalent to the trapezoidal rule.
+
+Using the case of Brownian motion this gives:
+
+/int G_t dB_t = 1/2 /sum (G_t - G_(t-1))(B_t - B_(t-1))
+
+Choosing G_t = B_t gives:
+
+/sum (B_t - B_(t-1)(B_t - B_(t-1)
+/sum B_t^2 - B_(t-1)^2
+
+= 1/2 B_k^2
+
+This is the same value expected from normal analytical methods for standard integrals
+
+/def Cross-Variation.
+
+The difference between the Ito and Stratonovich integrals is the cross variation between the integrand process and integrtator process
+
+bounded total variation oof the integrand implies a CV of 0.
+
+/section(Calculus of cross variations.)
