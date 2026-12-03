@@ -1,76 +1,134 @@
-For linear systems, we can solve for the processes driven by white noise analytically.
-For nonlinear ones, a iterative procedure is required.
+\section*{Accumulating noise using the information available}
+Suppose \(B\) is Brownian motion relative to a filtration
+\((\mathcal F_t)\). At time \(t_i\) we choose an amplitude \(G_{t_i}\)
+using the information in \(\mathcal F_{t_i}\). The next increment
+\(\Delta B_i=B_{t_{i+1}}-B_{t_i}\) is independent of that information.
+Adding the contributions over a partition of \([0,T]\) gives the
+left-endpoint approximation to the It\^o integral,
+\[
+  I_T=\int_0^T G_s\,dB_s
+     =\lim_{|\pi|\to0}\sum_i G_{t_i}\Delta B_i .
+\]
+Here \(|\pi|\) is the longest time step and the limit is in mean square.
+For example, this construction applies to an adapted, mean-square
+continuous integrand on \([0,T]\). An adapted process with left-continuous
+paths is predictable. More generally the integral extends by
+mean-square approximation with adapted step processes to predictable
+\(G\) satisfying \(\E\int_0^T G_s^2\,ds<\infty\) (Thygesen, \S6.3).
+Predictability formalizes the requirement that the amplitude be chosen
+using the information available before the noise increment arrives.
 
-/section(The Ito Integral and Its properties)
+\section*{Which properties make the integral useful?}
+The integral is linear in \(G\) and additive over time intervals. The
+accumulated value \(I_t\) is \(\mathcal F_t\)-measurable and has a
+continuous version. For a square-integrable integrand, its martingale
+and second-moment identities are
+\[
+  \E[I_t\mid\mathcal F_s]=I_s \quad (s\le t),\qquad
+  \E[I_t^2]=\E\int_0^t G_r^2\,dr .
+\]
+The first identity makes \(I_t\) a martingale starting at zero. The
+second is the \emph{It\^o isometry}. In the discrete sum, conditioning on
+the past makes the cross terms vanish. Each squared term contributes
+\(\E[G_{t_i}^2](t_{i+1}-t_i)\).
 
-For differential equations driven by white noise, the system can be rewritten as a integral equation w.r.t Brownian motion. This can be thought of as an infinitessimal version of the Euler-Mayurama scheme.
+For instance, \(G_s=s\) gives a centred Gaussian integral with variance
+\(\int_0^t s^2\,ds=t^3/3\), since its approximating sums are linear
+combinations of Gaussian increments with deterministic weights.
 
-A simple case of an SDE that has no analytical solution is the Double well, which on small time scales appears as a Ornstein Uhlenbeck process.
+\newpage
+\section*{Brownian motion integrated against itself}
+Week~5, questions 2--4, use the same Brownian path with three choices
+of evaluation point. Expanding one square in the left sum gives the
+identity on the left below. Summing it yields the integral on the right.
+\[
+  2 B_{t_i}\Delta B_i
+    =B_{t_{i+1}}^2-B_{t_i}^2-(\Delta B_i)^2,\qquad
+  \int_0^T B_s\,dB_s=\tfrac12(B_T^2-T).
+\]
+The squares of successive positions telescope, and the sum of squared
+increments tends to the quadratic variation \([B]_T=T\). The answer
+has mean zero as required. Its variance is \(T^2/2\), either from the
+isometry \(\int_0^T \E[B_s^2]\,ds\) or from
+\(\Var(B_T^2)=2T^2\). Here the random integrand gives an integral with
+a shifted, scaled chi-squared distribution.
 
-/subsection(Iro Integral)
+\section*{What changes with the endpoint convention?}
+Replacing \(B_{t_i}\) by \(B_{t_{i+1}}\) adds
+\(\sum_i(\Delta B_i)^2\) to the left sum. Averaging the left and right
+endpoints gives the symmetric sum used for the Stratonovich integral.
+For the example, the three sums have limits
+\[
+ \underbrace{\tfrac12(B_T^2-T)}_{\text{left (It\^o)}},\qquad
+ \underbrace{\tfrac12 B_T^2}_{\text{symmetric (Stratonovich)}},\qquad
+ \underbrace{\tfrac12(B_T^2+T)}_{\text{right}} .
+\]
+The middle sum equals \(B_T^2/2\) on every grid because the difference of
+squares telescopes exactly.
 
-Theorem 6.3.1 states existance for the Ito Integral under the assumption that a left-continous stochastic process in a Filtered probability space has finite L2 expectation accross the filtration.
+For continuous It\^o processes \(G,X\), the \emph{cross-variation}
+\([G,X]_T\) measures how their small increments vary together. It
+enters the conversion formula with a factor of one half,
+\[
+  \int_0^T G_s\circ dX_s=\int_0^T G_s\,dX_s+\tfrac12[G,X]_T,\qquad
+  [G,X]_T=\lim_{|\pi|\to0}\sum_i\Delta G_i\,\Delta X_i
+\]
+with convergence of the cross-variation sums in probability. Independent
+Brownian components have zero cross-variation. A continuous process of
+finite variation, such as accumulated drift, also has zero cross-variation
+with a continuous It\^o process (Thygesen, \S\S6.4, 6.8--6.9).
 
-The Ito integral is the equivalent of left-side rectangular integration, but acts as an operator given an integrator (Noise process) and integrand (SDE)
+\newpage
+\section*{Solutions of SDEs and Euler--Maruyama}
+A scalar It\^o process has the decomposition
+\[
+  X_t=X_0+\int_0^t F_s\,ds+\int_0^t G_s\,dB_s .
+\]
+The initial value is \(\mathcal F_0\)-measurable and can itself be random.
+The coefficients are adapted. In the book's \(L^2\) setting they have
+left-continuous paths and \(\E\int_0^T(F_s^2+G_s^2)\,ds<\infty\) on
+each finite horizon. With \(\E|X_0|<\infty\),
+\[
+  \E X_t=\E X_0+\int_0^t\E F_s\,ds,\qquad
+  [X]_t=\int_0^t G_s^2\,ds.
+\]
+Noise can still affect the mean through the random drift \(F_s\). With
+only pathwise integrability of \(\int_0^T(|F_s|+G_s^2)\,ds\), stopping
+when this integral reaches a bound gives a local construction. The noise
+integral is then a local martingale. Taking expectations requires an
+additional integrability check (Thygesen, \S\S6.5--6.6).
 
-Theorem 6.3.2 gives some useful properties of Ito integrals:
+The decomposition also defines integration against \(X\). For a bounded
+predictable \(H\), substituting \(dX_s=F_s\,ds+G_s\,dB_s\) gives
+\[
+  \int_0^t H_s\,dX_s=\int_0^t H_s F_s\,ds+\int_0^t H_s G_s\,dB_s .
+\]
 
-1. Additivity
-2. Linearity
-3. Measurability
-4. Continuity
-5. The martingale property
-6. Ito Isometry
+A solution of \(dX_t=f(X_t,t)\,dt+g(X_t,t)\,dB_t\) satisfies this
+integral equation with \(F_s=f(X_s,s)\) and \(G_s=g(X_s,s)\). Freezing
+the coefficients at \(t_i\) gives the Euler--Maruyama step
+\[
+  X_{i+1}=X_i+f(X_i,t_i)h+g(X_i,t_i)\Delta B_i,\qquad
+  \Delta B_i=\sqrt h\,Z_i,\quad Z_i\sim N(0,1)\ \text{independently}.
+\]
 
-The martingale property means that the integral always has expectation 0
-while the isometry gives a way to compute the variance.
+\paragraph{Computing a noise integral along a simulated path.}
+Week~5, questions 5--7, use \(f(x)=(2-x)/2\), \(g(x)=\sqrt{|x|}\),
+\(X_0=2\), and \(h=0.01\). To see the arithmetic, take two illustrative
+increments \(0.10,-0.05\). The first step gives
+\(X_1=2+\sqrt2(0.10)\approx2.14142\). After two steps the noise sum is
+\[
+  \sqrt2(0.10)+\sqrt{2.14142}(-0.05)\approx0.06825.
+\]
+Adding both drift contributions gives \(X_2\approx2.06755\).
+On any grid the two cumulative sums reconstruct the Euler path to
+roundoff. To study time-step error, compare with a finer grid driven
+by the same Brownian path, summing fine increments for each coarse step.
 
-/section(Cautonary tale of integration of brownian motion)
-
-As the total and quadratic variation of Brownian motion nonzero, it behaves differently in the limit compared to the Riemann integral. 
-
-Computation of stochastic integrals can be done analytically by use of Stratonovich integrals. 
-
-/section(Solutions to SDEs)
-
-definition 6.5.1: L2 form of Ito process.
-... write the full definition here
-
-the important note is that the processes must be adapted to the filtration, and that X0 must be F0 measurable (It must be known to complete confidence even at the earliest measurement- for instance deterministic).
-"Adapted to the filtration": They are measurable with respect to new observations -> new measurements give more information about the state of the hidden variables?
-
-proposition 6.5.1: Gives a value for the expectation of a solution to an SDE- the noteworthy is that the brownian motion term is not present in the expectation (the process is a martingale)- but is present in the quadratic variation.
-
-definition 6.5.2: ...
-
-definition 6.6.1: General Ito processes.
-The main difference between general Ito processes and L2 ito processes is that l2- require locally integrable variance, the general version relaxes this constraint.
-
-/section(Integration w.r.t Ito processes)
-
-Ito SD equations are really integral equations- it is therefore viable by rearranging the integrand to define integration w.r.t Ito processes in the Euler-Mayurama form. The definition can be further generalized to a class of "semi-martingales"- which can be decomposed into a martingale process and a finite total variation process.
-
-/section(Stratonovich integrals)
-
-The Ito integral evaluates each "block" at the left-point, whereas the Stratonovich integral evaluates at the center- thereby making it equivalent to the trapezoidal rule.
-
-Using the case of Brownian motion this gives:
-
-/int G_t dB_t = 1/2 /sum (G_t - G_(t-1))(B_t - B_(t-1))
-
-Choosing G_t = B_t gives:
-
-/sum (B_t - B_(t-1)(B_t - B_(t-1)
-/sum B_t^2 - B_(t-1)^2
-
-= 1/2 B_k^2
-
-This is the same value expected from normal analytical methods for standard integrals
-
-/def Cross-Variation.
-
-The difference between the Ito and Stratonovich integrals is the cross variation between the integrand process and integrtator process
-
-bounded total variation oof the integrand implies a CV of 0.
-
-/section(Calculus of cross variations.)
+\paragraph{Local behaviour in a double well.}
+For \(dX=(X-X^3)\,dt+\sigma\,dB\), the stable deterministic equilibria
+are \(x_*=\pm1\). Near either one, \(Y=X-x_*\) has approximate drift
+\(-2Y\) since \(f'(\pm1)=-2\). Thus the fluctuations within a well
+resemble an Ornstein--Uhlenbeck process. Simulating the full nonlinear
+drift also captures noise-driven transitions between wells (Thygesen,
+\S6.2.2).

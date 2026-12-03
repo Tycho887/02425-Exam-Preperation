@@ -1,29 +1,126 @@
-For a given stochastic differential equation and initial value, does there exist an Ito process that satisfies the equation?
-If so- Is it unique?
-A unique solution is considered strong.
-I suppose that a process where superposition applies to solutions, then any individual solution would be considered weak.
+\section*{What does it mean for an SDE to have a solution?}
+Fix an initial value \(x_0\) and a Brownian motion \(B\). A
+\emph{strong solution} of \(dX=f(X,t)\,dt+g(X,t)\,dB\) is an adapted
+process constructed using the given initial data and driving noise
+that satisfies the integral equation. \emph{Pathwise uniqueness} means
+that two solutions driven by the same \(B\) from the same \(x_0\) agree
+for all times almost surely. In a \emph{weak solution} the probability
+space and driving Brownian motion are also part of what may be
+constructed (Thygesen, \S6.11.2 and \S8.1).
 
-Local Lipshitz continuity implies uniqueness.
-For f: X /to Y, f is globally Lipshitz if /exists K such that
-abs(f(x_1)-f(x_2)) /leq K abs(x_1 - x_2)
+\section*{Two sufficient conditions}
+Assume continuous coefficients and consider a finite horizon \(T\).
+The first condition controls how two nearby states respond to the same
+noise. On each ball \(|x|,|y|\le R\), assume a constant \(K_R\) gives
+\[
+ |f(x,t)-f(y,t)|+\|g(x,t)-g(y,t)\|_{\rm F}\le K_R|x-y|
+ \qquad(0\le t\le T).
+\]
+Local Lipschitz continuity in the state gives a unique strong solution
+up to explosion. The second condition controls escape to infinity.
+The bounds below involve the outward component of the drift,
+\[
+ x^\top f(x,t)\le C(1+|x|^2),\qquad
+ \|g(x,t)\|_{\rm F}^2\le C(1+|x|^2) .
+\]
+Here \(\|g\|_{\rm F}^2=\sum_{ij}g_{ij}^2\). Applying It\^o's lemma to
+\(|X|^2\) up to its first exit from a ball bounds the second moment
+uniformly in the ball radius. As the radius grows, the probability of
+exit before \(T\) tends to zero. Together the conditions give a unique
+global strong solution when they hold on every finite horizon
+(Thygesen, Thms.~8.2.1 and 8.3.2).
 
-theorem 8.2.1
+\paragraph{An inward cubic drift.}
+In Week~7, question 1, \(dX=-X^3\,dt+dB\) has a locally Lipschitz drift
+with unbounded derivative. Yet \(xf(x)=-x^4\le0\) and \(g^2=1\), so both
+conditions hold. A drift can grow rapidly in magnitude while pushing
+the state back towards the origin.
 
-This states that if both the drift and diffusion functions are locally Lipshitz continous, then there is at most one solution to the SDE.
+\newpage
+\section*{Two different ways a model can fail}
+\paragraph{Multiple paths from one initial value.}
+Thygesen's falling-ball example has \(\dot x=\sqrt{2\alpha x}\) on
+\(x\ge0\), \(x(0)=0\), with \(\alpha>0\). Both \(x(t)=0\) and
+\(x(t)=\tfrac12\alpha(t-c)_+^2\) solve it for every release time \(c\ge0\),
+where \(u_+=\max(u,0)\). The slope of the drift is unbounded near
+zero. Even with fixed initial data the equation leaves the departure
+time undetermined (Thygesen, \S8.2).
 
-SDEs can experience explosions- or divergent behaviour in finite time. An example of this is  (1 + x^2) dBt
+\paragraph{A unique path that ends in finite time.}
+The Stratonovich equation \(dX=(1+X^2)\circ dB\) with \(X_0=0\)
+has \(X_t=\tan B_t\) up to the first time \(|B_t|=\pi/2\), by the ordinary
+chain rule. Brownian motion reaches one of these levels in finite time
+almost surely. The solution is unique up to this explosion. Its equivalent
+It\^o drift is \(x(1+x^2)\), so the outward growth bound fails
+(Thygesen, \S8.3).
 
-Stratonovich SDEs assume the solution is well-behaved, we can get around this by introducing a stopping time /tau and define behaviour on a finite subinterval.
+Failure of a sufficient test alone leaves the question open. For the
+Cox--Ingersoll--Ross (CIR) equation
+\(dX=\lambda(\xi-X)\,dt+\gamma\sqrt X\,dB\) on \(x\ge0\), the noise
+coefficient fails the local Lipschitz test at zero. A sharper theorem
+establishes pathwise uniqueness for the nonnegative solution when the
+parameters are positive. A discrete Euler step can still cross below zero
+(Week~7, question 1).
 
-/subsections(Linear bounds to rule out explosions)
+\section*{Simulating the physical pendulum}
+Week~7, questions 2--3, measure the angle \(Q\) from the upward
+vertical. The equations are \(dQ=V\,dt\) and
+\(dV=(\sin Q-\lambda V)\,dt+\sigma\,dB\).
+The drift has bounded first derivatives and the noise is constant, so
+a unique global solution exists and the It\^o and Stratonovich forms
+coincide. From \((q_0,v_0)=(0,0)\), one Euler--Maruyama step is
+\[
+ q_{i+1}=q_i+v_i h,\qquad
+ v_{i+1}=v_i+(\sin q_i-\lambda v_i)h+\sigma\sqrt h\,Z_i,
+ \qquad Z_i\sim N(0,1).
+\]
+Draw independent \(Z_i\) at successive steps. The first step changes
+only the velocity. The next step carries that random velocity into the
+angle. When comparing time grids on one path, form each coarse Brownian
+increment by summing its corresponding fine increments.
 
-if x^T f(x) /leq C (1 + abs(x)^2)
-abs(g(x))^2 /leq C  (1 + abs(x)^2)
+\newpage
+\section*{What numerical convergence measures}
+Let \(X_T^h\) approximate \(X_T\) at a fixed terminal time. A strong
+error compares solutions driven by the same Brownian path, for example
+\((\E|X_T-X_T^h|^2)^{1/2}\). A weak error compares a statistic,
+\(\big|\E[\varphi(X_T^h)]-\E[\varphi(X_T)]\big|\), for a sufficiently
+smooth test function \(\varphi\). Under the usual Lipschitz, moment and
+smoothness assumptions, Euler--Maruyama has strong order \(1/2\) and
+weak order \(1\). Halving \(h\) then reduces the leading errors by
+factors of \(\sqrt2\) and \(2\), respectively (Thygesen, \S8.4).
 
-Then E(X_t)^2 /leq (x_0^2 + 3Ct) e^(3Ct)
+\paragraph{Choosing a higher-order step.}
+For an autonomous scalar It\^o equation with sufficiently smooth
+coefficients, the Milstein step retains the leading quadratic noise term,
+\[
+ X_{i+1}=X_i+f_i h+g_i\Delta B_i+
+              \tfrac12g_i g'_i\bigl((\Delta B_i)^2-h\bigr),
+ \qquad f_i=f(X_i),\quad g_i=g(X_i).
+\]
+The correction has conditional mean zero and gives strong order one
+under standard regularity assumptions. It vanishes for additive noise.
+For geometric Brownian motion \(g_i g'_i=\sigma^2 X_i\). Its explicit
+solution in Chapter~7 gives the exact value on the same Brownian path.
 
-This shows how linear bounds on the growth of f(x) implies that the solution has bounded variance for any given t- in the limit the variance diverges but not for any finite time.
+For an autonomous scalar \emph{Stratonovich} equation with drift \(b\),
+Heun uses a predictor \(Y=X_i+b(X_i)h+g(X_i)\Delta B_i\), followed by
+\[
+ X_{i+1}=X_i+\tfrac12\bigl(b(X_i)+b(Y)\bigr)h
+             +\tfrac12\bigl(g(X_i)+g(Y)\bigr)\Delta B_i .
+\]
+Use the same increment in both stages. For smooth coefficients and
+scalar noise Heun has strong order one. To compare Heun with an It\^o
+Euler scheme for multiplicative noise, convert the drift first
+(Week~7, questions 4--6).
 
-theorem 8.3.2 states conditions for proving a solution is unique and exists / doesn't explode.
-
-Bias variance tradeoff in Monte carlo methods
+\paragraph{Time-step bias and Monte Carlo scatter.}
+Suppose \(M\) independent paths estimate \(\E[\varphi(X_T)]\) by the
+sample mean at step \(h\). Its mean squared error is
+\[
+ \bigl(\E[\varphi(X_T^h)]-\E[\varphi(X_T)]\bigr)^2
+       +\frac{\Var(\varphi(X_T^h))}{M}.
+\]
+With first-order weak convergence the squared bias is \(O(h^2)\).
+Halving \(h\) targets that bias, while quadrupling \(M\) halves the
+sampling standard error. Refining one path only addresses discretization.

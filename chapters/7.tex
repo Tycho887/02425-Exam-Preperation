@@ -1,19 +1,134 @@
-/section(Ito's Lemma: Stochastic Chain rule)
+\section*{Why a second derivative enters the chain rule}
+Let \(dX_t=f\,dt+g\,dB_t\), and let \(h(t,x)\) have one continuous
+time derivative and two continuous space derivatives. It\^o's lemma
+gives the following differential for the transformed quantity \(h(t,X_t)\),
+\[
+  dh(t,X_t)=\bigl(h_t+fh_x+\tfrac12g^2h_{xx}\bigr)\,dt
+             +g h_x\,dB_t .
+\]
+The coefficients and derivatives are evaluated at the current time and
+state. A Brownian increment has typical size \(\sqrt{\Delta t}\).
+Consequently the quadratic Taylor term contributes at order \(\Delta t\)
+when the increments are summed. Its limit is
+\(\tfrac12 h_{xx}\,d[X]_t=\tfrac12 h_{xx}g^2\,dt\).
+The terms involving \(dt\,dB_t\) and \((dt)^2\) vanish in the limit
+(Thygesen, Thm.~7.3.1).
 
-% Why not call this lemma 7.3.1?
-Theorem 7.3.1: let h be a C1 process w.r.t time and C2 process with respect to space- then the lemma gives a 
+\paragraph{Verifying a proposed solution.}
+In Week~6, question 1, let \(Y_t=\sinh B_t\). The first two derivatives
+are \(\cosh\) and \(\sinh\), and \(\cosh B_t=\sqrt{1+Y_t^2}\).
+Substitution gives
+\[
+  dY_t=\tfrac12 Y_t\,dt+\sqrt{1+Y_t^2}\,dB_t,\qquad Y_0=0 .
+\]
+Thus a nonlinear SDE has the explicit solution \(Y_t=\sinh B_t\).
+The drift comes entirely from the curvature of the transformation.
 
-The Ornstein-Uhlenbeck process can be solved analytically using this lemma, and the variance found by the Ito isometry.
+\paragraph{Solving geometric Brownian motion.}
+For \(dX_t=\mu X_t\,dt+\sigma X_t\,dB_t\) and \(X_0=x>0\), apply
+the lemma to \(\log X_t\) while \(X_t>0\). The transformed coefficients
+are constant, so integration and exponentiation give
+\[
+  d\log X_t=(\mu-\tfrac12\sigma^2)\,dt+\sigma\,dB_t,\qquad
+  X_t=x\exp\bigl((\mu-\tfrac12\sigma^2)t+\sigma B_t\bigr).
+\]
+The expression stays positive at every finite time. The expected log
+growth rate is \(\mu-\sigma^2/2\), while \(\E X_t=xe^{\mu t}\) follows
+from the Gaussian exponential moment (Thygesen, \S7.4).
 
-/section(Coordinate transformations)
+\newpage
+\section*{Choosing coordinates to simplify the noise or drift}
+For a scalar, time-homogeneous diffusion on an interval with smooth
+\(g(x)\ne0\), choose \(H'(x)=1/g(x)\). Then \(Y_t=H(X_t)\) has unit
+noise coefficient until it leaves the transformed interval. This is the
+\emph{Lamperti transform}. Its drift follows from
+\(H''=-g'/g^2\), giving
+\[
+ dY_t=\left(\frac{f(X_t)}{g(X_t)}-\tfrac12g'(X_t)\right)dt+dB_t .
+\]
+To write an equation in \(Y_t\) alone, substitute \(X_t=H^{-1}(Y_t)\).
 
-If we can transform the process into a space where the noise is addative, we say that the transform is a Lamperti transform
+\paragraph{A logarithmic coordinate for stochastic logistic growth.}
+In Week~6, questions 2--4, \(f(x)=x(1-x)\), \(g(x)=\sigma x\),
+\(\sigma>0\), and \(X_0>0\). For positive \(x\), choose
+\(H(x)=\log(x)/\sigma\). The transformed equation is
+\[
+ dY_t=\left(\frac{1-e^{\sigma Y_t}}{\sigma}
+                   -\frac{\sigma}{2}\right)dt+dB_t .
+\]
+One way to check a simulation is to apply Euler--Maruyama to both
+coordinates with identical Brownian increments and compare \(X_i\)
+with \(e^{\sigma Y_i}\). The two continuous solutions are related
+exactly by this transformation. Their discretizations can differ on
+a finite grid.
 
-Driftless transforms-> conversion to a martingale.
+\paragraph{Removing the drift.}
+A \emph{scale function} \(s\) instead solves
+\(fs'+\tfrac12g^2s''=0\). One choice, up to a positive factor and an
+additive constant in \(s\), is determined by
+\[
+ s'(x)=\exp\!\left(-\int_{x_*}^{x}\frac{2f(z)}{g(z)^2}\,dz\right).
+\]
+Then \(ds(X_t)=s'(X_t)g(X_t)\,dB_t\), a local martingale. This
+transformation is useful for boundary questions. If the path starts
+at \(x\in(a,b)\) and exits the interval almost surely, continuity and
+optional stopping for the bounded stopped scale process give
+\[
+ \Prob_x(\text{hit }b\text{ before }a)
+       =\frac{s(x)-s(a)}{s(b)-s(a)}
+\]
+for regular endpoints with finite scale values (Thygesen, \S7.6).
 
-theorem 7.8.1: Chain rule of Stratonovich Calculus
+\paragraph{A time-dependent coordinate for a linear SDE.}
+For \(dX=-\lambda X\,dt+\sigma\,dB\) and \(X_0=x\), choose
+\(h(t,x)=e^{\lambda t}x\). Its time derivative cancels the drift and
+its second spatial derivative vanishes. Integrating
+\(d(e^{\lambda t}X_t)=\sigma e^{\lambda t}\,dB_t\) gives
+\[
+  X_t=e^{-\lambda t}x+\sigma\int_0^t e^{-\lambda(t-s)}\,dB_s .
+\]
+The isometry gives \(\Var(X_t)=\sigma^2(1-e^{-2\lambda t})/(2\lambda)\)
+for \(\lambda>0\), recovering the variance in Chapter~5 (Thygesen, \S7.4.1).
 
-Due to the formulation of derivatives and integrals in stratonovich calculus, the Chain rule is the exact same as that expected from deterministic calculus
+\newpage
+\section*{Several state variables and shared noise}
+Let \(dX_t=f\,dt+G\,dB_t\), where \(X_t\in\mathbb R^n\),
+\(B_t\) has \(m\) independent standard components, and \(G\) is
+\(n\times m\). Set \(a=GG^\top\). The entries
+\(d[X^i,X^j]_t=a_{ij}\,dt\) measure the noise shared by two state
+coordinates. For a scalar \(h(t,x)\), It\^o's lemma becomes
+\[
+ dh=\left(h_t+\nabla h^\top f+
+        \tfrac12\sum_{i,j=1}^{n}a_{ij}\,\partial_{ij}h\right)dt
+       +\nabla h^\top G\,dB_t .
+\]
+Mixed derivatives contribute when two coordinates respond to the same
+noise. Choosing \(h(x,y)=xy\) gives the product rule
+\(d(XY)=X\,dY+Y\,dX+d[X,Y]\).
 
-The scale function transforms a general Ito SDE into a driftless version, i.e. a martingale.
-The requirement is that g is bounded away from zero.
+\paragraph{Energy of a noisy oscillator.}
+In Week~6, questions 6--8, the state \((Q,V)\) has drift \((V,-Q)\)
+and independent noise of amplitude \(\sigma\) in each coordinate. Set
+\(S=Q^2+V^2\). Its gradient is \(2(Q,V)^\top\) and its Hessian is
+\(2I\). The drift contribution from the rotation is \(2QV-2VQ=0\).
+Each noise component contributes \(\sigma^2\,dt\), giving
+\[
+  dS_t=2\sigma^2\,dt+
+       2\sigma\bigl(Q_t\,dB_t^1+V_t\,dB_t^2\bigr),\qquad
+  \E S_t=S_0+2\sigma^2t
+\]
+for a fixed initial state. The deterministic motion preserves squared
+amplitude, while noise increases its mean at a constant rate.
+
+\section*{The Stratonovich chain rule}
+For \(dX=b\,dt+g\circ dB\) in one dimension the ordinary chain rule
+reads \(dh=h_t\,dt+h_x\circ dX\). Converting the SDE to It\^o form gives
+\[
+  dX=\bigl(b+\tfrac12g\,\partial_x g\bigr)dt+g\,dB .
+\]
+For geometric Brownian motion the equivalent Stratonovich drift is
+\((\mu-\sigma^2/2)X\). Applying the ordinary chain rule to \(\log X\)
+therefore gives the same log drift obtained on the first page. In
+several dimensions the correction added to the Stratonovich drift is
+\(\tfrac12\sum_{j=1}^m (Dg_j)g_j\), with \(g_j\) column \(j\) of \(G\)
+and \(Dg_j\) its spatial Jacobian (Thygesen, \S7.8).

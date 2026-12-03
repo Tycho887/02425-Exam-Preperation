@@ -1,55 +1,151 @@
-Definition 9.1.1: Markov process.
-A process is said to be markov w.r.t a filtration if:
-1. It is adapted to the filtration:
-2. For any bounded Borel-Measurable test function h: R^n to R, and s in (0,t), it holds that: 
-E(h(X_t) conditioned on F_s) = E(h(X_t) conditioned on X_s)
+\section*{The present state determines the transition law}
+An adapted process \(X\) is Markov relative to \((\mathcal F_t)\) if, for
+every bounded Borel function \(h\) and \(s<t\),
+\[
+  \E[h(X_t)\mid\mathcal F_s]=\E[h(X_t)\mid X_s] .
+\]
+For a well-posed SDE with deterministic coefficients depending only on
+state and time, restart the solution at \(s\) from \(X_s\). Pathwise
+uniqueness identifies the restarted path with the original continuation.
+Future Brownian increments are independent of \(\mathcal F_s\), so the
+current state and time suffice to predict the future distribution
+(Thygesen, \S\S9.1--9.3).
 
-Theorem 9.1.1 
-Let Bt be brownian motion w.r.t Filtration F_t, then B_t is a markov process w.r.t F_t
+Write \(P_{s,t}(x,A)=\Prob(X_t\in A\mid X_s=x)\). When this transition
+law admits a density, \(P_{s,t}(x,A)=\int_A p(s,x;t,y)\,dy\). It integrates
+to one over the arrival state \(y\) for a conservative process.
+Conditioning at an intermediate time \(s<r<t\) gives the
+Chapman--Kolmogorov identity
+\[
+  p(s,x;t,y)=\int p(s,x;r,z)\,p(r,z;t,y)\,dz .
+\]
+For time-homogeneous coefficients the kernel depends on \(t-s\) and the
+two states. Its dependence on elapsed time describes a transition even
+when the marginal law of \(X_t\) is changing.
 
-Theorem 9.2.1: Diffusions are Markov Processes
+\section*{The generator and the backward equation}
+For \(dX=f(X,t)\,dt+G(X,t)\,dB\), set \(a=GG^\top\). For a smooth
+state function \(h\), the generator \(L_t\) gives the drift in It\^o's
+formula for \(h(X_t)\) through
+\[
+   (L_t h)(x)=\sum_i f_i(x,t)\,\partial_i h(x)
+          +\tfrac12\sum_{i,j}a_{ij}(x,t)\,\partial_{ij}h(x).
+\]
+Fix a terminal time \(T\) and payoff \(h\). Averaging over destinations
+gives \(k(s,x)=\E[h(X_T)\mid X_s=x]\). For smooth data,
+\[
+   \partial_s k+L_s k=0,\qquad k(T,x)=h(x).
+\]
+The operator differentiates the starting state \(x\). Indeed,
+\(k(s,X_s)=\E[h(X_T)\mid\mathcal F_s]\) is a martingale, so its It\^o
+drift must vanish. An indicator payoff gives a terminal-event probability
+(Thygesen, \S9.4).
 
-Theorem 9.4.1: Backward Kolmogorov Equation
+\newpage
+\section*{The forward equation transports probability mass}
+Fix the starting point \((s,x)\) and write \(\rho(t,y)=p(s,x;t,y)\).
+The forward Kolmogorov or Fokker--Planck equation acts on the arrival
+state \(y\). With sufficient regularity it has the form
+\[
+ \partial_t\rho=L_t^*\rho
+ =-\sum_i\partial_{y_i}(f_i\rho)
+    +\tfrac12\sum_{i,j}\partial_{y_i y_j}(a_{ij}\rho),\qquad
+ \rho(s,\cdot)=\delta_x .
+\]
+The coefficients here are evaluated at \((y,t)\). A random initial
+state with density \(\rho_0\) gives the same equation with initial data
+\(\rho_0\). The forward operator is the adjoint of the backward
+generator. Under compatible boundary conditions,
+\(\int h L_t^*\rho=\int (L_t h)\rho\), so propagating the density or
+propagating the payoff gives the same expectation (Thygesen, \S\S9.4--9.6).
 
-Write up the definition of the differential L operator- which I assume is related to Ito's Lemma / Chain rule.
+\paragraph{Advection, diffusion and boundaries.}
+In one dimension let \(D=g^2/2\). The probability current is
+\[
+ \partial_t\rho=-\partial_y J,\qquad
+ J=f\rho-\partial_y(D\rho)=u\rho-D\,\partial_y\rho,\qquad
+ u=f-\partial_yD .
+\]
+Spatially varying diffusivity contributes to the advective velocity.
+For constant \(D\) this recovers Chapter~2 with \(u=f\). At a reflecting
+boundary \(J=0\), so total probability in the domain is conserved when
+both ends reflect. A time-homogeneous model admits a stationary density
+\(\rho_\infty\) if a normalized nonnegative solution of \(L^*\rho_\infty=0\)
+satisfies the boundary conditions. Starting in that law preserves it.
+In one dimension a stationary current is constant, and a reflecting end
+sets the constant to zero. Zero current is \emph{detailed balance}.
+Stationary currents can circulate on a circle or in higher dimensions
+(Thygesen, \S\S9.7--9.9).
 
-p(s,x,t,y) is a 4-dimensional object which encodes the transition probabilities for all possible prior distributions (s_0, x_0) into the future, this would be the backward case. If we instead fix the prior, (t_0, y_0), then the forward case tells us about the likelihood of different prior probabilities to transition into the observed state.
+\paragraph{Working back from an observation or a payoff.}
+With an observed endpoint \(y\), \(p(s,x;T,y)\) is a likelihood for
+the starting state \(x\). As a function of \((s,x)\), this density
+satisfies \(\partial_s p+L_s^{x}p=0\) for \(s<T\), with terminal data
+\(\delta_y\) in the starting coordinate. A posterior density for \(x\)
+is proportional to that likelihood times its prior density.
+For a European call under
+risk-neutral geometric Brownian motion, the terminal payoff is
+\(h(y)=(y-K)_+\). With constant interest rate \(r\), its price is
+\(e^{-r(T-s)}k(s,x)\), where \(k\) uses the risk-neutral drift \(rx\)
+(Thygesen, \S9.4).
 
-theoerem 9.4.1 gives this more precisely:
+\paragraph{A stationary angle.}
+In Week~9, question 1, \(d\theta=-\sin\theta\,dt+\sigma\,dB\) on the
+circle has \(D=\sigma^2/2>0\). Setting \(J=0\) gives
+\((\log\rho_\infty)'=-2\sin\theta/\sigma^2\), hence
+\(\rho_\infty(\theta)\propto\exp(2\cos\theta/\sigma^2)\), normalized
+over one revolution. The density peaks at the preferred direction
+\(\theta=0\). A constant angular drift \(v\ne0\) instead has uniform
+stationary density \(1/(2\pi)\) and current \(v/(2\pi)\).
 
-k(s,x) = E^(X_t = x) h(X_t)
+\newpage
+\section*{One transition probability computed both ways}
+Week~8, questions 1--8, use the nonnegative CIR diffusion
+\[
+ dX_t=\lambda(\xi-X_t)\,dt+\gamma\sqrt{X_t}\,dB_t,\qquad
+ (\lambda,\xi,\gamma)=(1/2,2,1).
+\]
+How likely is \(X_1\ge2\) starting at \(X_0=0.5\)? For these
+parameters \(D(x)=x/2\) and \(u(x)=(1-x)/2\). The course finite-volume
+routine \texttt{fvade} discretizes the flux \(u\rho-D\rho'\) on a grid
+of cells. Use reflecting ends at \(0\) and \(10\), and let \(G\) denote
+the resulting matrix with nonnegative off-diagonal transition rates and
+zero row sums (Thygesen, \S9.11.5).
 
-is defined in terms of the integral over all transition probabilities.
-the solution of this integral, then must satisfy the Kolmogorov equation:
+Let \(\mathbf p_0\) be a row of initial cell probabilities. Here \(0.5\)
+falls between two cell centres, so split its unit mass equally between
+them. Let \(\mathbf h\) be the column of terminal indicators, equal to
+one in cells with centre at least \(2\) and zero elsewhere.
+\begin{itemize}
+ \item \emph{Forward.} The row \(\mathbf p_T=\mathbf p_0 e^{TG}\)
+ gives the cell masses at \(T\). Add the masses in the event to get
+ \(\mathbf p_T\mathbf h\).
+ \item \emph{Backward.} The column
+ \(\mathbf k(s)=e^{(T-s)G}\mathbf h\) gives the event probability from
+ every starting cell. Average at the initial location to get
+ \(\mathbf p_0\mathbf k(0)\).
+\end{itemize}
+Both calculations evaluate \(\mathbf p_0e^{TG}\mathbf h\). At \(T=1\)
+the estimate changes by less than \(0.001\) across the three grids.
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+Number of cells & Cell width & \(\Prob_{0.5}(X_1\ge2)\) on the grid\\
+\hline
+100 & 0.100 & 0.1157\\
+200 & 0.050 & 0.1151\\
+400 & 0.025 & 0.1148\\
+\hline
+\end{tabular}
+\end{center}
+The probability is about \(11.5\%\). The finite upper boundary and
+spatial discretization are approximations. The two propagation
+directions agree on each grid.
 
-/frac(/partial k)(/partial s) + L k = 0
-k(t,x) = h(x)
-
-Here h are test functions with bounded support.
-
-/subsection(Likelihood estimation)
-
-If the state has been observed at some time t to attain value X_t, then solving the Kolmogorov equation gives a distribution of priors which could've ended at that observed state. Using maximum-likelihood estimation, a specific value can be assigned, and higher order statistical distributions generated.
-
-The Black-Sholes model assumes a Geometric brownian motion for an asset price. An option contract let's the holder buy the asset at a prespecified price P. The issuer of the contract then buys the asset and sells it to the contact holder at said price. The premium of the contract is pre-determined, and should be an amount such that either the contract issuer or holder has no risk-free return- essentially the profit is assumed to follow martingale.
-The model starts by defining the payoff function h, which is the expected profit at time t. the conversion from standard probability to risk-free probability measures, is done using Girsanov's theorem.
-
-/section(The forwrd Kolmogorov equation)
-
-Theorem 9.5.1, gives how the probability distribution of the prior "moves" according to the observations.
-
-% Fix of prior understanding.
-
-the Forward kolmogorov equation is mass conserving, given a prior distribution, it propagates the probability density function forward according to the SDE. This way, the slice at a current time t always integrates to 1.
-
-For the backward kolmogorov equation, a specific value in the future is fixed, and the operator describes how likelyhood is assigned to different
-
-/section(Stationary distributions)
-
-If the drift and diffusion functions do not depend on time, the diffusion is said to be stationary.
-
-/section(Detailed Balance)
-
-This is a first order equation that is easier to solve than the 2nd order PDE, and which describes the probability flow of the SDE.
-
-By proposition 9.9.1, all Ito diffusions satisfy detailed balance
+\paragraph{A stationary check.}
+On the half-line, setting \(J=0\) gives
+\(\rho_\infty'/\rho_\infty=u/D=1/x-1\), hence the normalized density
+\(\rho_\infty(x)=xe^{-x}\) for \(x>0\). This Gamma law has shape two,
+rate one and mean two. Its tail above \(2\) is \(3e^{-2}\approx0.406\).
+The smaller probability at \(T=1\) reflects the specified initial
+position below the threshold.
