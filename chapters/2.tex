@@ -1,79 +1,85 @@
-\section{Diffusive Transport}
+\section*{From mass balance to Fick's laws}
+Let \(C(x,t)\) be concentration and \(J(x,t)\) the flux to the right.
+With no sources or sinks, an interval gains exactly the amount entering
+at its left end minus the amount leaving at its right. In symbols,
+\[
+  \frac{d}{dt}\int_a^b C(x,t)\,dx=J(a,t)-J(b,t),
+  \qquad \partial_t C=-\partial_x J .
+\]
+Fick's first law gives the diffusive flux \(J_{\rm diff}=-D\,\partial_x C\).
+The minus sign means that material flows towards lower concentrations.
+For constant diffusivity \(D>0\), substitution gives Fick's second law,
+\(\partial_t C=D\,\partial_{xx}C\). A concentration peak with negative
+curvature therefore falls. More precisely, a spatial mode \(\cos(kx)\)
+decays by the factor \(e^{-Dk^2t}\), so short waves disappear fastest.
 
-Diffusions are a class of PDE which describe the macroscopic effects of diluting a substance in a substrate- like a chemical in water.
-on a microscopic level this can be viewed as Brownian motion of many molecules. 
+A current of velocity \(u\) carries an additional flux \(uC\). In one
+dimension the total flux and concentration satisfy
+\[
+  J=uC-D\,\partial_x C,\qquad
+  \partial_t C=-\partial_x(uC-D\,\partial_x C).
+\]
+For constant \(u,D\), this becomes
+\(\partial_t C+u\,\partial_x C=D\,\partial_{xx}C\).
+In several dimensions, \(\partial_t C=-\nabla\cdot\mathbf J\), with
+\(\mathbf J=\mathbf u C-D\nabla C\) for isotropic diffusion. The
+divergence theorem identifies the loss from a volume with the outward
+flux through its boundary. An impermeable wall has
+\(\mathbf J\cdot\mathbf n=0\), where \(\mathbf n\) is the outward normal.
 
-The driving factor in deriving diffusivity equations is conservation laws, typically conservation of mass. 
-This requires that the total flux be zero inside a bounded area. 
+\section*{The spread of a point release}
+Release one unit of mass at \(x_0\) on the infinite line. With constant
+\(u,D\), the concentration for \(t>0\) is the Gaussian density
+\[
+  C(x,t)=\frac{1}{\sqrt{4\pi Dt}}\,
+  \exp\!\left[-\frac{(x-x_0-ut)^2}{4Dt}\right].
+\]
+Its integral stays one, its centre moves to \(x_0+ut\), and its variance
+is \(2Dt\). Thus the particle SDE with this concentration as its density is
+\(dX_t=u\,dt+\sqrt{2D}\,dB_t\). The factor of two links the physical
+diffusivity \(D\) to the noise coefficient in the SDE.
+See Thygesen, \S\S2.1--2.3.
 
-\subsection{Fick's Laws}
+\newpage
+\section*{From a random walk to a diffusivity}
+Suppose a particle makes an independent, equally likely jump of \(+k\)
+or \(-k\) every \(h\) time units. After \(n=t/h\) jumps its displacement
+has mean zero and variance \(nk^2=t k^2/h\). To retain a finite,
+nonzero diffusivity as \(h,k\) shrink, keep \(k^2/(2h)=D\) fixed.
+The central limit theorem explains the Gaussian profile after many jumps.
+A histogram of independent particle positions at a fixed time estimates
+the concentration normalized to unit mass (Thygesen, \S\S2.5--2.6).
 
-Fick's first law
+\section*{When does the current dominate?}
+In time \(t\), advection carries the centre a distance \(|u|t\), while
+diffusion gives a root-mean-square spread \(\sqrt{2Dt}\) about it. The
+distances agree at \(t=2D/u^2\) for \(u\ne0\). On a prescribed length
+\(L\), the relative size of the advection and diffusion terms is the
+dimensionless \emph{P\'eclet number}
+\[
+  \mathrm{Pe}=\frac{|u|L}{D}.
+\]
+Small \(\mathrm{Pe}\) means diffusion smooths a concentration difference
+across \(L\) before the current carries it that far. At large
+\(\mathrm{Pe}\), transport across \(L\) is mainly advective.
+The same substance can have different P\'eclet numbers as the current
+speed or observation length changes (Thygesen, \S2.4).
 
-$$
-J(x,t) = -D\frac{\partial C}{\partial x}(x,t)
-$$
-
-or simply
-
-$$
-J = -DC'
-$$
-
-This states that the diffusive flux is proportional to the concentration gradient.
-
-Fick's second law
-
-$$
-C' = D C''
-$$
-
-This is the diffusion equation. The rate of incrase in concentration is proportional to the spatial curvature of the concentration.
-
-Fick's laws have applications in biology, as well as describing the diffusive attentiation of waves.
-
-\subsection{Advective and Diffusive transport}
-
-Advection can be broadly described as a net movement in the fluid medium, like fluid flow. The total movement of a substance can be described as a linear combination of two fluxies, advection and diffusion- giving rise to the advection-diffusion equation:
-
-$$
-C' = -(uC - DC')'
-$$
-
-\subsection{Multidimensional diffusion}
-
-The law of total flux being conserved, can be generalized to multiple dimensions in terms of Greens/Gauss' divergence theorem, which states that volume integrals are equivalent to surface integrals of flux. 
-
-$$
-\int_V \nabla \cdot J dx = \int_{\partial V} J \cdot ds
-$$
-
- \subsection{Relative Importance of Advection and Diffusion}
-
- The time scale of the two decoupled processes can be analyzed separately, the two length scales are equal when:
-
- $$
- t = \frac{2D}{u^2}
- $$
-
- The diffusive time scale is L^2 / 2D, the Peclet number is the ration between the two:
-
-2 Diffusive time scale / Advective time scale:
-
-$$
-Pe = \frac{Lu}{D}
-$$
-
-Where L is the length scale, D is the diffusivity constant of the medium and u is the concentration (please correct this)
-
-\subsection{The Motion of a single molecule}
-
-The motion of a diffusion process can be described by the Peclet number. Smaller Peclet numbers favour a dominantly diffusive process, whereas higher Peclet numbers reflect a more dominant drift / advective term, leading to "blobs" being smeared out over obstacles instead of spreading out.
-
-Salt in water: very low Peclet number, Oil in water- very high Peclet number.
-
-Einstein's formulation of Brownian motion relied on two hypotheses:
-
-Molecules take many small jumps, h and k are small, so that the central limit theorem applies.
-
-There is a large number of molecules present anbd they behave independently.
+\paragraph{A water column with reflecting ends.}
+In Week~1, questions 2--3, a particle in \(0\le z\le H\) has vertical
+drift \(v\), diffusivity \(D\) and zero flux at both ends. At equilibrium,
+mass balance gives \(J'(z)=0\), so the boundary condition fixes
+\(J=0\) throughout. Thus \(D C'(z)=vC(z)\). Integrating and requiring
+\(\int_0^H C(z)\,dz=1\) gives
+\[
+  C(z)=
+  \begin{cases}
+    \dfrac{v}{D}\dfrac{e^{vz/D}}{e^{vH/D}-1}, & v\ne0,\\[5pt]
+    1/H, & v=0 .
+  \end{cases}
+\]
+For \(v>0\), particles accumulate near the top until downward diffusion
+balances upward drift. The end-to-end concentration ratio is
+\(C(H)/C(0)=e^{vH/D}\). With \(H=D=1\) and \(v=2\) the top is
+\(e^2\) times as concentrated as the bottom. Reversing the drift reverses
+the profile.

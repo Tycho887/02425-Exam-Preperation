@@ -1,9 +1,40 @@
-In general SDEs can be informulated as a differential equation with a noise term
+A particle in moving water follows the local current and is continually
+displaced by molecular collisions. Its position at time \(t\) is a random
+variable \(X_t\). A stochastic differential equation (SDE) models both
+effects. In one dimension, the It\^o form is
+\[
+  dX_t=f(X_t)\,dt+g(X_t)\,dB_t, \qquad X_0=x .
+\]
+The \emph{drift} \(f(x)\) is the local mean displacement per unit time.
+The \emph{diffusion coefficient} \(g(x)\) sets the size of the random
+displacement. The local variance per unit time is \(g(x)^2\).
+The solution process \((X_t)_{t\ge0}\) is called a diffusion. Each
+realization of the driving motion produces a sample path of the state.
 
-$$
-\frac{dX_t}{dt} = f(X_t) + g(X_t) \xi, \quad X_0 = x
-$$
+\section*{What happens in one time step?}
+Over an interval of length \(h\), standard Brownian motion contributes an
+increment \(\Delta B=B_{t+h}-B_t\) with distribution \(N(0,h)\),
+independent of the past. Freezing both coefficients at the current
+position gives the Euler--Maruyama step
+\[
+  X_{t+h}\approx X_t+f(X_t)h+g(X_t)\sqrt h\,Z,
+  \qquad Z\sim N(0,1).
+\]
+Use a fresh independent \(Z\) at each step. Halving the step halves the
+drift displacement and divides the noise standard deviation by \(\sqrt2\).
+The notation \(\dot B_t\) for white noise is formal. The SDE uses the
+accumulated noise \(B_{t+h}-B_t\) over each interval.
 
-Here X_t is the state of the dynamical system at a time t. the solution of a SDE is called a diffusion.
-
-The f term is called the drift, while the g term is called the diffusion function. $\xi = B_{t+h} - B_t$ where B is a stochastic process, Brownian motion in particular.
+\paragraph{A particle in a uniform current.}
+Take \(f(x)=u\) and \(g(x)=\sigma\) constant. Summing the increments gives
+the exact solution. Since \(B_t\sim N(0,t)\) for \(t>0\),
+\[
+  X_t=x+ut+\sigma B_t,\qquad
+  \E X_t=x+ut,\qquad \Var(X_t)=\sigma^2t .
+\]
+The mean position moves with velocity \(u\). The width of the cloud,
+measured by a standard deviation, grows as \(|\sigma|\sqrt t\).
+Four times the observation time gives four times the mean displacement
+and twice the spread.
+The particle model is adapted from Thygesen, \emph{Stochastic Differential
+Equations for Science and Engineering}, Ch.~1, pp.~3--5.

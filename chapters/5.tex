@@ -1,66 +1,122 @@
-/section(Deterministic linear systems)
+\section*{How a linear system transmits an input}
+Consider a state vector \(x(t)\in\mathbb R^n\), a constant system matrix
+\(A\), and an input \(u(t)\) entering through \(G\). The solution of
+\(\dot x=Ax+Gu\) is
+\[
+  x(t)=e^{At}x(0)+\int_0^t e^{A(t-s)}G u(s)\,ds .
+\]
+The first term propagates the initial state. In the second, each past
+input is weighted by the impulse response \(e^{A(t-s)}G\). A sinusoidal
+input with angular frequency \(\omega\) has frequency response
+\(H(\omega)=(i\omega I-A)^{-1}G\). The system is exponentially stable
+when every eigenvalue of \(A\) has strictly negative real part. Then the
+influence of the initial state decays (Thygesen, \S\S5.1--5.2).
 
-For a general linear system
+\section*{From a rapidly fluctuating input to an SDE}
+A force whose correlation time is short compared with the response time
+of the system can have an approximately flat spectrum over the
+frequencies the system transmits. Gaussian white noise idealizes that
+force by a constant spectrum. Unit white noise has covariance
+\(\delta(t-s)\) in the distributional sense. Its accumulated input over
+\([s,t]\) is \(B_t-B_s\), with variance \(t-s\).
 
-dX_t / dt = A X_t
+With \(m\) independent standard Brownian components and an \(n\times m\)
+matrix \(G\), a \emph{narrow-sense linear} SDE has linear drift and
+additive noise. For deterministic \(X_0=x\), the solution is
+\[
+  dX_t=AX_t\,dt+G\,dB_t,\qquad
+  X_t=e^{At}x+\int_0^t e^{A(t-s)}G\,dB_s .
+\]
+The stochastic integral weights independent centred Gaussian increments
+by a deterministic matrix. Thus \(X_t\) is Gaussian. From an observed
+state \(X_s\), the same formula applies over the interval of length
+\(t-s\), with fresh noise independent of the past.
 
-X_t = X_0 exp(At) % Matrix exponential
+\newpage
+\section*{Mean, covariance and stationarity}
+The noise has mean zero, so \(m(t)=\E X_t=e^{At}x\). Let
+\(\Sigma(t)=\Cov(X_t,X_t)\). Adding the covariances of independent
+increments gives
+\[
+  \Sigma(t)=\int_0^t e^{Ar}GG^\top e^{A^\top r}\,dr,\qquad
+  \dot\Sigma=A\Sigma+\Sigma A^\top+GG^\top,\quad \Sigma(0)=0 .
+\]
+The differential equation is the \emph{differential Lyapunov equation}.
+For \(0\le s\le t\), only noise accumulated up to \(s\) is shared, so
+\(\Cov(X_s,X_t)=\Sigma(s)e^{A^\top(t-s)}\). The transition law over
+lag \(h>0\), given \(X_s=x_s\), is \(N(e^{Ah}x_s,\Sigma(h))\).
 
-/section(Linear systems in the frequency domain)
+A process is \emph{second-order stationary} when its second moments are
+finite, its mean is constant, and its covariance depends only on the lag.
+If \(A\) is stable, the limiting covariance \(\Sigma_\infty\) is the
+unique solution of the \emph{algebraic Lyapunov equation}
+\[
+  A\Sigma_\infty+\Sigma_\infty A^\top+GG^\top=0.
+\]
+Noise supplies variance at rate \(GG^\top\), and the stable dynamics
+dissipate it. Starting with \(X_0\sim N(0,\Sigma_\infty)\) independent
+of future noise gives the stationary solution from time zero. Starting
+at a fixed \(x\) gives a transient that approaches this law.
 
-Laplace transforms can be used to convert linear systems into arithmetic equations in the frequency domain, allowing for analysis of major modes from the Bode plot- and thereby characterize the system response for all possible inputs at the same time. 
-Eigenvalue analysis can also be used to establish stability properties of the system.
+\section*{From autocovariance to variance spectrum}
+Use the book's lag convention
+\(\rho_X(h)=\Cov(X_t,X_{t+h})\) in stationarity. For \(h\ge0\),
+\(\rho_X(h)=\Sigma_\infty e^{A^\top h}\), and
+\(\rho_X(-h)=\rho_X(h)^\top\). Its Fourier transform \(S_X\) distributes
+variance across angular frequencies according to
+\[
+  S_X(\omega)=\int_{\mathbb R}\rho_X(h)e^{-i\omega h}\,dh,\qquad
+  \Sigma_\infty=\frac{1}{2\pi}\int_{\mathbb R} S_X(\omega)\,d\omega .
+\]
+With this lag convention, filtering a stationary input of spectrum
+\(S_U\) gives
+\[
+  S_X(\omega)=H(-\omega)S_U(\omega)H(\omega)^\top .
+\]
+For independent unit white noises \(S_U(\omega)=I\).
+In a scalar system the formula becomes \(S_X=|H|^2 S_U\), so frequencies
+with large gain contribute most for a flat input spectrum
+(Thygesen, \S\S5.4--5.9).
 
-/section(Linear system driven by noise)
+\newpage
+\section*{The Ornstein--Uhlenbeck process}
+In Week~4, questions 1--2 (Thygesen, \S5.10), the scalar Langevin
+equation is \(dX_t=-\lambda X_t\,dt+\sigma\,dB_t\), with \(\lambda>0\).
+Displacing \(X_t\) above zero makes its drift negative. For a fixed
+starting value \(x\), the mean and variance satisfy
+\(\dot m=-\lambda m\) and \(\dot\Sigma=-2\lambda\Sigma+\sigma^2\).
+Their solutions are
+\[
+  m(t)=xe^{-\lambda t},\qquad
+  \Sigma(t)=\frac{\sigma^2}{2\lambda}(1-e^{-2\lambda t}).
+\]
+For \(x=\lambda=\sigma=1\) the mean starts at one and decays to zero.
+The variance starts at zero and grows to \(1/2\). The curves
+\(m(t)\pm\sqrt{\Sigma(t)}\) bound one standard deviation about the mean
+at each time.
 
-Certain systems have deterministic behaviour but can be affected by a noise term as an exogeneous input. An example might be a quantum harmonic oscillator in a double well, here the deterministic model would be "boring" but the stochastic representation could approximate quantum effects.
+In stationarity the Langevin equation gives the Ornstein--Uhlenbeck
+process with variance \(\sigma^2/(2\lambda)\). Its covariance and
+two-sided variance spectrum are
+\[
+  \rho_X(h)=\frac{\sigma^2}{2\lambda}e^{-\lambda |h|},\qquad
+  S_X(\omega)=\frac{\sigma^2}{\lambda^2+\omega^2}.
+\]
+After a lag \(1/\lambda\), the correlation has fallen to \(e^{-1}\).
+At angular frequency \(|\omega|=\lambda\) the spectrum falls to half its
+zero-frequency value. Thus a mean-reverting
+state acts as a low-pass filter on the driving noise.
 
-/section(Stationary processes in the time domain)
-
-second order stationary process: 
-
-A stochastic process taking values in R^n is said to be second order stationary if E(X_t)^2 /leq /infty for all t/geq 0.
-
-E X_s = E X_t 
-E X_s X_(s+k)^T = E X_t X_(t+k)^T
-
-For all s,t,k. Second order stationary are referred to as weak stationary process or wide-sense stationary. For such processes, the autocovariance depends only on the time lag.
-
-/section(Stationary processes in the frequency domain)
-
-given an equation like d/dt x(t) = Ax(t) + G u(t)
-the system can be solved uniquely for each initial condition
-
-The solution to a system driven by a noise exogenenous input term can therefore be described as an integral.
-
-If the system is stable, then we can use the fact that convolution in the time domain is multiplication in the frequency domain. 
-
-This gives a very simple representation of the forced system.
-
-/section(Integrated white noise is Brownian motion)
-
-White noise is approximated as having a constant frequency space representation:
-
-S_U(/omega) = 2 sigma^2 /tau
-
-This simplifies the solution of the exogenenous stable system in frequency space.
-
-However we can now
-
-... help write some concise versions of the material here.
-
-/section(Ornstein-Uhlenbeck Process)
-
-For a linear scalar system driven by white noise:
-
-X' = -lambda X + sigma U
-
-Written in SDE form gives:
-
-dX = -lambda X dt + /sigma dB
-
-For the scalar case this is called the Langevin equation. The variance satisfies the differential Lyapunov equation.
-
-The stationary solution to this equation is called the Ornstein Uhlenbeck process. It has analytic autocovariance. The OU-process is called a low-pass filtered white noise, which can also apply to other processes.
-
-The decorrelation time is Equivalently, in the frequency domain, the reciprocal $1/\tau$ is the cut-off angular frequency in the variance spectrum $S_X(\omega) = \frac{2\sigma_{\text{stat}}^2 \tau}{1 + \omega^2 \tau^2}$, marking the transition between slow (low-frequency) and fast (high-frequency) fluctuations
+\paragraph{A two-state example.}
+In Week~4, questions 4--6, a mass \(m\) with spring constant \(k\) and
+damping \(c\) is driven by a white force of intensity \(\sigma^2\).
+Taking position and velocity as the state \(X=(Q,V)^\top\) gives
+\[
+  A=\begin{pmatrix}0&1\\-k/m&-c/m\end{pmatrix},\qquad
+  G=\begin{pmatrix}0\\\sigma/m\end{pmatrix}.
+\]
+Only the velocity receives a direct noise increment. For \(m,k,c>0\),
+the stationary Lyapunov equation first gives \(2\Cov(Q,V)=0\), then
+\(\Var(V)=\sigma^2/(2mc)\) and \(\Var(Q)=\sigma^2/(2kc)\).
+With \(m=1,\ k=0.5,\ c=0.2,\ \sigma^2=100\), the stationary variances
+are \(250\) for velocity and \(500\) for position.

@@ -1,7 +1,13 @@
-\documentclass{report}
+\documentclass[a4paper,11pt]{report}
+\usepackage[margin=30mm]{geometry}
 \usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
 
-\title{02425-Exam-Preperation}
+\title{02425 Diffusions and Stochastic Differential Equations\\Exam Preparation}
 \author{Michael Ruben Johansen}
 \date{November 2026}
 
@@ -11,23 +17,23 @@
 
 \chapter{Introduction}
 
-\include{chapters/1}
+\input{chapters/1}
 
-\chapter{Diffusive Transport and Random Processes}
+\chapter{Diffusive Transport and Random Walks}
 
-\include{chapters/2}
+\input{chapters/2}
 
-\chapter{Stochasticity and Probability Spaces}
+\chapter{Stochastic Experiments and Probability Spaces}
 
-\include{chapters/3}
+\input{chapters/3}
 
 \chapter{Brownian Motion}
 
-\include{chapters/4}
+\input{chapters/4}
 
 \chapter{Linear Dynamical Systems}
 
-\include{chapters/5}
+\input{chapters/5}
 
 \chapter{Stochastic Integrals}
 
