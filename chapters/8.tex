@@ -29,6 +29,12 @@ uniformly in the ball radius. As the radius grows, the probability of
 exit before \(T\) tends to zero. Together the conditions give a unique
 global strong solution when they hold on every finite horizon
 (Thygesen, Thms.~8.2.1 and 8.3.2).
+In detail, if \(\tau_R=\inf\{s:|X_s|\ge R\}\), the stopped It\^o
+estimate and Gr\"onwall's inequality give
+\(\E |X_{T\wedge\tau_R}|^2\le C_T(1+|x_0|^2)\), uniformly in \(R\).
+Continuity makes the squared norm \(R^2\) on \(\{\tau_R\le T\}\) at
+the stopping time. The exit probability is therefore at most
+\(C_T(1+|x_0|^2)/R^2\).
 
 \paragraph{An inward cubic drift.}
 In Week~7, question 1, \(dX=-X^3\,dt+dB\) has a locally Lipschitz drift
@@ -36,7 +42,6 @@ with unbounded derivative. Yet \(xf(x)=-x^4\le0\) and \(g^2=1\), so both
 conditions hold. A drift can grow rapidly in magnitude while pushing
 the state back towards the origin.
 
-\newpage
 \section*{Two different ways a model can fail}
 \paragraph{Multiple paths from one initial value.}
 Thygesen's falling-ball example has \(\dot x=\sqrt{2\alpha x}\) on
@@ -79,7 +84,19 @@ only the velocity. The next step carries that random velocity into the
 angle. When comparing time grids on one path, form each coarse Brownian
 increment by summing its corresponding fine increments.
 
-\newpage
+A second scheme for this pendulum is stochastic Heun. Write
+\(z=(q,v)^\top\), \(F(z)=(v,\sin q-\lambda v)^\top\), and
+\(G=(0,\sigma)^\top\). With one draw \(\Delta B\) compute
+\[
+ z^*=z+hF(z)+G\Delta B,\qquad
+ z_{\rm next}=z+\tfrac h2[F(z)+F(z^*)]+G\Delta B .
+\]
+Heun uses two drift evaluations and feeds the predicted velocity into
+the angle update. For this smooth additive-noise model even Euler
+attains strong order one. Heun's extra evaluation changes the drift
+approximation; for general multiplicative noise the interpretation
+of the stochastic integral also matters.
+
 \section*{What numerical convergence measures}
 Let \(X_T^h\) approximate \(X_T\) at a fixed terminal time. A strong
 error compares solutions driven by the same Brownian path, for example

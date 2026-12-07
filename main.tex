@@ -1,56 +1,66 @@
 \documentclass[a4paper,11pt]{report}
 \usepackage[margin=30mm]{geometry}
-\usepackage{graphicx} % Required for inserting images
+\usepackage{graphicx}
 \usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={02425 Diffusions and Stochastic Differential Equations | Exam Notes},
+  pdfauthor={Michael Ruben Johansen}}
+\definecolor{examink}{HTML}{135C64}
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{%
+  {\raggedright\normalfont\color{examink}\bfseries\chaptername~\thechapter\par}%
+  \nobreak\vspace{5pt}%
+  {\raggedright\normalfont\huge\bfseries #1\par}%
+  \nobreak\vspace{15pt}}
+\makeatother
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Cov}{Cov}
-
+\input{exam-questions}
+\newcommand{\questionrow}[1]{%
+  \noindent\hyperref[exam:#1]{\textcolor{examink}{\makebox[2.4em][l]{#1.}\questiontitle{#1}}}%
+  \dotfill\pageref{exam:#1}\par\medskip}
+\newcommand{\examchapter}[3]{%
+  \chapter{#2}\label{exam:#1}%
+  \noindent{\color{examink}\bfseries Exam question #1}\par\smallskip
+  \noindent\emph{\questionprompt{#1}}\par\medskip
+  \noindent\textbf{At the board.} \boardargument{#1}\par
+  \input{chapters/#3}}
 \title{02425 Diffusions and Stochastic Differential Equations\\Exam Preparation}
 \author{Michael Ruben Johansen}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
-
+\hypersetup{pageanchor=false}
 \maketitle
+\hypersetup{pageanchor=true}
+\chapter*{Exam question index}
+\pdfbookmark[0]{Exam question index}{question-index}
+\noindent Each question links to its chapter. The opening paragraph gives the
+final E2026 prompt, followed by an argument to practise at the board.\par\bigskip
+\questionrow{1}\questionrow{2}\questionrow{3}\questionrow{4}\questionrow{5}
+\questionrow{6}\questionrow{7}\questionrow{8}\questionrow{9}\questionrow{10}
+\bigskip\noindent\textbf{Course sources.}
+Uffe H{\o}gsbro Thygesen, \emph{Stochastic Differential Equations for Science and
+Engineering}, and the 02425 weekly exercises and solutions. Section and
+exercise references accompany the examples.
 
 \chapter{Introduction}
-
 \input{chapters/1}
-
 \chapter{Diffusive Transport and Random Walks}
-
 \input{chapters/2}
-
 \chapter{Stochastic Experiments and Probability Spaces}
-
 \input{chapters/3}
-
-\chapter{Brownian Motion}
-
-\input{chapters/4}
-
-\chapter{Linear Dynamical Systems}
-
-\input{chapters/5}
-
-\chapter{Stochastic Integrals}
-
-\input{chapters/6}
-
-\chapter{Stochastic Chain Rule}
-
-\input{chapters/7}
-
-\chapter{Existence, Uniqueness and Numerics}
-
-\input{chapters/8}
-
-\chapter{The Kolmogorov Equations}
-
-\input{chapters/9}
-
-\chapter{State Estimation}
-
+\examchapter{1}{Brownian Motion}{4}
+\examchapter{2}{Linear Dynamical Systems}{5}
+\examchapter{3}{Stochastic Integrals}{6}
+\examchapter{4}{Stochastic Chain Rule}{7}
+\examchapter{5}{Existence, Uniqueness and Numerics}{8}
+\examchapter{6}{The Kolmogorov Equations}{9}
+\examchapter{7}{State Estimation}{10}
+\examchapter{8}{Expectations to the Future}{11}
+\examchapter{9}{Stochastic Stability Theory}{12}
+\examchapter{10}{Dynamic Optimization}{13}
 \end{document}

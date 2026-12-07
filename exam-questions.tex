@@ -1,0 +1,48 @@
+% Titles and prompts from the final E2026 question sheet.
+\newcommand{\declarequestion}[4]{%
+  \expandafter\def\csname examtitle#1\endcsname{#2}%
+  \expandafter\def\csname examprompt#1\endcsname{#3}%
+  \expandafter\def\csname examboard#1\endcsname{#4}}
+\newcommand{\questiontitle}[1]{\csname examtitle#1\endcsname}
+\newcommand{\questionprompt}[1]{\csname examprompt#1\endcsname}
+\newcommand{\boardargument}[1]{\csname examboard#1\endcsname}
+
+\declarequestion{1}{Brownian motion}
+{Describe the role of Brownian motion in the theory of stochastic differential equations; define it, and describe its key properties. Use Brownian motion as an example to describe key concepts in stochastic processes, e.g., filtrations, the martingale and the Markov property, and transition probabilities.}
+{Split \(B_t\) into its observed value and a fresh increment. Use that one decomposition to obtain the conditional mean and the entire transition law.}
+
+\declarequestion{2}{Linear systems}
+{For the multivariate narrow-sense linear system of stochastic differential equations, state the solution and characterize it in different ways; eg., in terms of mean, variance, autocovariance function and the variance spectrum. Use example(s) to describe typical forms of linear equations and their solutions. Give examples where the linear theory gives tractable solutions which are unavailable in the general nonlinear case.}
+{Multiply the SDE by \(e^{-At}\) and integrate. Use the resulting Gaussian integral to explain where the transition covariance comes from.}
+
+\declarequestion{3}{The It\^o integral}
+{Define the It\^o integral, point out its role in the theory of stochastic differential equations, and present its key properties. Compare with the Stratonovich integral. Discuss its relationship to the Euler--Maruyama method. Give one or more examples of It\^o integrals which can be solved analytically, and give an example of an It\^o integral that is computed numerically.}
+{Expand the square of a left-endpoint sum to prove the isometry. Then telescope increments of \(B^2\) to evaluate the integral of \(B\) against itself.}
+
+\declarequestion{4}{It\^o's lemma}
+{Present It\^o's lemma and give examples of its use for different purposes -- e.g., for establishing analytical solutions, and for coordinate transformations. Include diffusion in more than one dimension. Point out differences between It\^o and Stratonovich calculus.}
+{Keep the quadratic Taylor term for a Brownian increment. Apply the result to a logarithm, then to the product of two coordinates driven by a shared noise.}
+
+\declarequestion{5}{Existence and uniqueness; numerics}
+{State sufficient conditions for existence and uniqueness and discuss their importance in the modeling process. Give examples of systems that satisfy these conditions, and also where the conditions and/or the properties fail to hold. Using an example, present algorithms for numerical simulation of sample paths, and discuss the properties of the algorithms.}
+{Stop a locally unique solution on a ball and bound its probability of escape. Use the pendulum to explain how to compare coarse and fine simulations on one Brownian path.}
+
+\declarequestion{6}{Transition probabilities}
+{Define Markov processes, and explain why the Markov property is important. Argue why the solution of stochastic differential equations are Markov processes (a rigorous proof is not required). Present the forward and backward Kolmogorov equations and point out their relationship to advection/diffusion equations. Present an example where the transition probabilities are found numerically.}
+{Propagate a density forward and an indicator backward. Show that their pairing is constant and use it to read off an event probability.}
+
+\declarequestion{7}{State estimation}
+{Describe how the problem of state estimation in a stochastic differential equation can be solved using recursive filtering, and explain the \textquotedblleft time update\textquotedblright{} and the \textquotedblleft data update\textquotedblright. Describe which form the recursions take in the linear-Gaussian (Kalman) case. Present an example of a filtering problem and its solution. Describe how the likelihood of the model can be computed from the filter.}
+{Factor the joint law of the next observation and the hidden state. Integrate once to obtain the predictive likelihood, then normalize to get the posterior.}
+
+\declarequestion{8}{Applications of Dynkin's formula}
+{State Dynkin's formula. Give examples of applications of this lemma; e.g., hitting probabilities and hitting times. Give an example of the use of the scale function for investigating a singular boundary point. Give an example involving expectations of discounted future rewards.}
+{Stop It\^o's formula at the first exit. Derive the equation and boundary data twice, once for a right-exit indicator and once for the time spent inside.}
+
+\declarequestion{9}{Stochastic stability theory}
+{Use one or more examples to motivate and conduct stochastic stability analysis. Define stochastic Lyapunov exponents and stochastic Lyapunov functions. Describe parallels and differences between the different approaches to stochastic stability theory, and compare with the deterministic theory.}
+{For geometric Brownian motion, apply It\^o's lemma first to the logarithm of the sensitivity and then to the squared state. Compare the two growth rates.}
+
+\declarequestion{10}{Optimal control}
+{State the problem of optimal control for stochastic differential equations, both in generality and for a specific example. Explain the role of the Hamilton--Jacobi--Bellman equation for the solution. Discuss, using examples, different methods for solving this equation which apply in different situations.}
+{Take one short dynamic-programming step to derive the HJB equation. Explain the verification inequality, then find the maximizing harvest in the fisheries model.}

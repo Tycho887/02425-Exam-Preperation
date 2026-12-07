@@ -1,55 +1,118 @@
-Remembering that L is the backward Kolmogorov equation:
+\section{The generator and Dynkin's formula}
+Let \(dX=f(X)\,dt+G(X)\,dB\) be a time-homogeneous diffusion starting
+at \(x\). For a smooth test function \(h\), its \emph{generator} is the
+instantaneous rate of change of its expected value,
+\[
+ Lh(x)=\lim_{t\downarrow0}\frac{\E_x h(X_t)-h(x)}{t}
+      = f^\top\nabla h+\tfrac12\operatorname{tr}(GG^\top\nabla^2 h).
+\]
+A stopping time \(\tau\) is a time at which the decision to stop uses only
+observations up to that time. Dynkin's formula gives
+\[
+ \boxed{\E_x h(X_\tau)=h(x)+\E_x\int_0^\tau Lh(X_s)\,ds.}
+\]
+For example, take \(h\in C^2\) up to the boundary of a bounded interval,
+bounded coefficients there, and a first exit time with \(\E_x\tau<\infty\).
+To prove the formula, apply It\^o's lemma up to \(\tau\wedge t\). The
+noise term is an integral with integrand \(\nabla h^\top G\).
+Its mean is zero, and its stopped second moment is bounded by
+\(\sup|\nabla h^\top G|^2\E_x\tau\). Thus it converges in \(L^2\) as
+\(t\to\infty\). Boundedness of \(h\) and integrability of \(\tau\) justify
+passing to the limit in the other two terms. More generally one checks
+these integrability conditions for the chosen stopping time and function.
+(Thygesen, \S11.1.)
 
-Theorem 11.1.1: Dynkin's Formula can be seen as the stochastic equilalent of the 
-Let h ∈ C2
-0 (Rn) and let τ be a
-stopping time such that Exτ< ∞. Then
-Exh(Xτ )= h(x)+ Ex
- τ
-0
-Lh(Xs) ds.
+\section{Two questions about the same exit}
+In Week~11 the particle satisfies \(dX=-X\,dt+\sqrt{2}\,dB\), and we stop
+at \(\tau=\inf\{t:|X_t|=\ell\}\), with \(|x|<\ell\). Its generator is
+\(Lh=h''-xh'\). Smooth coefficients and strictly positive diffusivity on
+this bounded interval give finite mean exit time. Two choices of payoff
+lead to two different boundary value problems.
+\begin{align*}
+ p(x)&=\Prob_x(X_\tau=\ell),&
+ Lp&=0,&p(-\ell)&=0,\quad p(\ell)=1,\\
+ m(x)&=\E_x\tau,&
+ Lm&=-1,&m(-\ell)&=m(\ell)=0 .
+\end{align*}
+For the first row, \(p(X_\tau)\) is the indicator of a right exit and
+the accumulated generator term is zero. For the second, the terminal
+payoff vanishes and \(-Lm=1\) counts one unit for each unit of elapsed
+time. Dynkin's formula verifies both identifications.
 
+Multiply \(h''-xh'\) by \(e^{-x^2/2}\) to obtain
+\((e^{-x^2/2}h')'\). One integration and the endpoint values give
+\[
+ p(x)=\frac{\int_{-\ell}^{x}e^{y^2/2}\,dy}
+             {\int_{-\ell}^{\ell}e^{y^2/2}\,dy},\qquad
+ m(x)=\int_{|x|}^{\ell}e^{y^2/2}\!
+                     \int_0^y e^{-z^2/2}\,dz\,dy .
+\]
+For \(m\), symmetry gives \(m'(0)=0\), fixing the first integration
+constant. Starting at the centre gives \(p(0)=1/2\), whereas \(m(0)\)
+increases with the distance to the boundary. These quadratures can be
+compared directly with exit frequencies and sample mean exit times.
+(Thygesen, \S\S11.2--11.4 and Week~11, questions 1--3.)
 
+\section{Can a square-root diffusion reach zero?}
+For \(dX=f\,dt+g\,dB\) with \(g>0\) in the interior, a strictly increasing
+\emph{scale function} solves \(Ls=0\). Dividing by \(g^2s'/2\) gives
+\((\log s')'=-2f/g^2\). For the CIR model
+\(dX=\lambda(\xi-X)\,dt+\gamma\sqrt X\,dB\), all parameters positive,
+write \(\alpha=2\lambda\xi/\gamma^2\). Up to a positive constant,
+\[
+ s'(x)=x^{-\alpha}\exp(2\lambda x/\gamma^2).
+\]
+Stop first at \(a\) or \(b\), where \(0<a<x<b\). Applying Dynkin to
+\(s\) and solving for the probability of the lower exit gives
+\[
+ \Prob_x(\tau_a<\tau_b)=\frac{s(b)-s(x)}{s(b)-s(a)} .
+\]
+If \(\alpha\ge1\), then \(s(a)\to-\infty\) as \(a\downarrow0\)
+(logarithmically at equality). The probability tends to zero. Reaching
+zero before any finite upper level is therefore impossible, and every
+path reaching zero in finite time would have a finite maximum before
+that hit.
 
-Theorem 11.2.1: Dynkin's theorem:
+If \(0<\alpha<1\), the scale distance to zero is finite. To check
+\emph{finite-time} accessibility, the one-dimensional boundary test also
+checks \(\int_0^\epsilon (s(y)-s(0))\,2/[g^2(y)s'(y)]\,dy\).
+Here the scale difference is of order \(y^{1-\alpha}\) and the speed
+density is of order \(y^{\alpha-1}\). Their product stays bounded, so
+zero is accessible. For the Week~10 parameters
+\(\lambda=\xi=\gamma=1\), \(\alpha=2\) and a positive population never hits
+zero in the continuous model. (Thygesen, \S\S7.6 and 11.7.)
 
-Given the PDE:
+For comparison, geometric Brownian motion has \(f=rx,\ g=\sigma x\).
+Its scale density is \(x^{-2r/\sigma^2}\). Even if \(2r<\sigma^2\)
+and the scale distance to zero is finite, the accessibility integrand
+is proportional to \(1/y\), so its integral diverges. The explicit
+solution stays positive at every finite time while tending to zero
+almost surely in this parameter regime. This explains why finite scale
+distance alone cannot establish a finite hitting time.
 
-Lh + 1 = 0 with boundary condition h being 0 on the domain boundary. The solution of the PDE- h is the Expected hitting time for a given point on the boundary:
+\newpage
+\section{Discounted rewards before exit}
+Let \(r(x)\) be a reward rate, \(k\) an exit payoff and \(\rho>0\) a
+constant discount rate. For a regular bounded domain and bounded data,
+\[
+ v(x)=\E_x\!\left[\int_0^\tau e^{-\rho t}r(X_t)\,dt
+                   +e^{-\rho\tau}k(X_\tau)\right],\qquad
+ (L-\rho)v=-r,\quad v|_{\partial D}=k .
+\]
+To verify a smooth solution, apply the product rule to
+\(e^{-\rho t}v(X_t)\) up to exit. Its drift is
+\(e^{-\rho t}(Lv-\rho v)\). Adding the accumulated reward cancels that
+drift. Taking expectations leaves the two payoffs above. This is the
+stopped, discounted form of the Feynman--Kac argument (Thygesen, \S11.8).
 
-...
-
-For brownian motion, this can be written compactly by taking normalizing the dimension in terms of Peclet numbers. 
-
-For theorem 11.2.2
-
-For completing 11.7.1
-The main missing argument is to show that the state dependent drift term is negligable near x = 0.
-This can be done using a epsilon proof.
-Let /epsilon > 0, then the behaviour is bounded:
-
-/lambda(/epsilon - b) < /lambda(/epsilon - x) < /lambda(/epsilon)
-
-For b /to 0, this becomes:
-
-/lambda(/epsilon - b) < /lambda(/epsilon)
-
-Which shows the inequality is strictly held for all values of x close to 0, and therefore the reachability argument holds.
-
-for completing 11.7.2:
-
-The scale transform is given by the formula in section 7.6
-
-exp(int 2f(y)/g^2(y) dy
-
-f = r x
-g = s x
-
-- int 2r / s^2 y dy
-
-exp(- 2r/s^2 log(y))
-y^(-2r/s^2)
-
-s(x) = int^x y^(-2r/s^2) dx
-
-This is the same as the scale function earlier. The arguments about the probability distribution of exit times therefore holds.
+For standard Brownian motion in \((-\ell,\ell)\), earn one unit per unit
+time until exit and receive zero at the endpoints. Then
+\(\tfrac12v''-\rho v=-1\). The constant particular solution is \(1/\rho\).
+Symmetry eliminates the odd homogeneous solution, and \(v(\ell)=0\) gives
+\[
+ v(x)=\frac1\rho\left(1-
+ \frac{\cosh(\sqrt{2\rho}\,x)}{\cosh(\sqrt{2\rho}\,\ell)}\right).
+\]
+Expanding \(\cosh z=1+z^2/2+O(z^4)\) shows that \(v(x)\to\ell^2-x^2\)
+as \(\rho\downarrow0\). This recovers the undiscounted mean exit time
+and checks both the sign and the factor \(1/2\) in the equation.

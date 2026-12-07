@@ -1,113 +1,119 @@
-Stability of deterministic dynamical systems is specified by their sensitivity to initial conditions. If a small perturbation is applied to the initial condition, does the system still converge to the same equillibrium point.
+\section{Stability of an equilibrium and sensitivity to the initial state}
+In a deterministic system an equilibrium \(x_*\) has \(f(x_*)=0\).
+For an It\^o diffusion it takes \(f(x_*)=0\) and \(G(x_*)=0\) for the
+constant path to solve the equation. Stability in probability means
+that for every radius \(a>0\),
+\(\Prob_x(\sup_{t\ge0}|X_t-x_*|\ge a)\to0\) as \(x\to x_*\).
+Attraction asks in addition whether the path approaches the equilibrium.
+For sensitivity of a moving trajectory, run two initial states with the
+\emph{same} noise. This isolates the effect of the initial perturbation.
 
-Stochastic flow: Phi(x), Phi(t,x,w)
-d Phi_t(x) = f(Phi(x),t) dt + g (Phi(x),t) dBt, Phi_0(x) = x
+Write \(\Phi_t(x)\) for the solution from \(x\) on this noise realization.
+Assume the coefficients and flow permit differentiation in the initial
+state. Differentiating the integral equation gives the linear
+\emph{sensitivity equation} for \(S_t=D_x\Phi_t(x)\),
+\[
+ dS_t=Df(X_t)S_t\,dt+\sum_j Dg_j(X_t)S_t\,dB_t^j,\qquad S_0=I,
+\]
+where \(g_j\) is column \(j\) of \(G\). For \(dX=AX\,dt+G\,dB\)
+with constant \(G\), noise cancels from the difference of trajectories
+and \(S_t=e^{At}\). Thus an additively forced stable linear system can
+forget its initial condition while continuing to fluctuate.
+(Thygesen, \S\S12.1--12.3.)
 
-We assume that Phi is differentiable in x.
+\section{The sample Lyapunov exponent}
+The largest finite-time exponent is \(\lambda_t=t^{-1}\log\|S_t\|\),
+using the operator norm. Its asymptotic upper exponent is
+\(\lambda=\limsup_{t\to\infty}\lambda_t\). A negative value means
+infinitesimal perturbations decay exponentially along that realization.
+For geometric Brownian motion \(dX=rX\,dt+\sigma X\,dB\), the sensitivity
+equals \(X_t/x\) for \(x>0\) and is positive. It\^o's lemma gives
+\[
+ d\log S_t=(r-\tfrac12\sigma^2)\,dt+\sigma\,dB_t,\qquad
+ \frac{\log S_t}{t}=r-\tfrac12\sigma^2+\sigma\,\frac{B_t}{t}.
+\]
+Since \(B_t/t\to0\) almost surely, \(\lambda=r-\sigma^2/2\).
+The exponent is \(r\) for the deterministic equation. For the stochastic
+equation there are parameter values with positive drift and almost-sure
+decay. The exponent also gives the exact growth of any finite initial
+displacement here because the solution is linear in \(x\).
 
-sensitivity: dPhi_t/dx = S_t(x)
+\paragraph{The Week 12 population model.}
+In the Pella--Tomlinson model,
+\(f(x)=rx[1-(x/K)^p]\), \(g(x)=\sigma x\), where \(r,K,p,\sigma>0\).
+At the zero solution, \(f'(0)=r\) (from the right) and \(g'(0)=\sigma\).
+The sensitivity is therefore the same geometric Brownian motion. Along
+a positive trajectory, \(f'(x)=r[1-(p+1)(x/K)^p]\) gives instead
+\[
+ \log S_t=(r-\tfrac12\sigma^2)t
+   -\frac{r(p+1)}{K^p}\int_0^t X_s^p\,ds+\sigma B_t .
+\]
+Crowding contributes a negative term to the finite-time exponent.
+(Thygesen, \S\S12.3 and 12.6, and Week~12, questions 1--4.)
 
-dS_t = Del f(Phi,t,S) dt + /sum Del g(Phi, S) dB_t
+\section{A Lyapunov function and an exit bound}
+A stochastic Lyapunov function near zero is a continuous positive
+definite \(V\) with \(V(0)=0\), smooth enough away from zero to apply
+It\^o's lemma, and with \(LV\le0\). The generator replaces the
+deterministic orbital derivative \(\nabla V^\top f\). It measures the
+conditional drift of \(V\); individual paths can move uphill.
 
-Example: dX = AX dt + G dB, dS = AS_t dt
+For a scalar positive state, let \(\tau_a\) be its first hit of the outer
+level \(a>x\). The nonnegative stopped process \(V(X_{t\wedge\tau_a})\)
+is a supermartingale under the generator condition. At a singular
+endpoint one first stops away from it and passes to the limit. Since
+\(V(X_{\tau_a})=V(a)\), taking expectations gives
+\[
+ V(a)\Prob_x(\tau_a\le t)\le \E_x V(X_{t\wedge\tau_a})\le V(x).
+\]
+Let \(t\to\infty\), then \(x\downarrow0\). This proves stability in
+probability. In several dimensions use the minimum of \(V\) on the
+sphere of radius \(a\) around the equilibrium.
 
-dX_t = r X_t dt + gamma X_t dBt, dSt = rSt dt + sigma St dBt
+For the Week~12 model choose \(V(x)=x^q\), \(q>0\), on \(x\ge0\).
+It is continuous at zero and \(C^2\) on the positive interior. Direct
+differentiation gives
+\[
+ LV=qx^q\left[r\{1-(x/K)^p\}+\tfrac12(q-1)\sigma^2\right].
+\]
+If \(0<q<1-2r/\sigma^2\), the bracket is bounded above by a strictly
+negative constant everywhere on \(x>0\). Such a \(q\) exists precisely
+when the exponent at zero is negative. The exit bound is then
+\(\Prob_x(\tau_a<\infty)\le(x/a)^q\). The sensitivity calculation uses
+the linearization at zero, while the generator inequality holds across
+the positive state space. (Thygesen, \S12.7 and Week~12, question 5.)
 
-Finite time Lyapunov exponent.
-Lambda:t = 1/t log Norm(S(x))
-S_t is here a matrix, the selected norm measures the largest singular value of the matrix.
+\newpage
+\section{Almost-sure and mean-square decay}
+Asymptotic mean-square stability of zero requires small initial
+perturbations to stay small in mean square and \(\E_x|X_t|^2\to0\).
+For geometric Brownian motion, use It\^o's lemma on \(X^2\):
+\[
+ d(X^2)=(2r+\sigma^2)X^2\,dt+2\sigma X^2\,dB,\qquad
+ \E_x X_t^2=x^2e^{(2r+\sigma^2)t}.
+\]
+Hence mean-square decay requires \(2r+\sigma^2<0\). For \(r=1/4\),
+\(\sigma=1\), the almost-sure exponent is \(-1/4\), yet the second moment
+grows as \(x^2e^{3t/2}\). Rare large values carry enough weight in the
+average to produce this difference. With \(\sigma=0\), both tests give
+\(r<0\).
 
-lambda_infty = lim_t sup(Lambda t)
+For the nonlinear population model, taking \(q=2\) in the preceding
+section gives \(LV/x^2=2r[1-(x/K)^p]+\sigma^2\), positive near zero.
+This quadratic test therefore cannot establish exponential mean-square
+decay for positive \(r\). The explicit second-moment formula above
+belongs to the linear geometric model. (Thygesen, \S12.8 and Week~12,
+question 6.)
 
-The solution Phi_t(x) is stochastically stble if lambda < 0.
-
-St(x)
-
-potential functions:
-
-dXt = -u'(x) dt + sigma dBt
-
-# Bifurctions happen when an equillibrium changes qualitative behaviour.
-
-%%% lalala
-
-Theorem 12.7.1: Stochastic Lyuapunov function.
-
-Supermartingale property:
-
-same as for a martingale, but now property three is an inequality such that the energy is strictly decreasing over time.
-
-% Exercise problems
-
-For problem 2:
-
-The sensitivity equation is given in 12.6
-
-dS = dX_t / dx
-
-dS = r(1-2X/k) S_t dt + sigma S_t dBt
-
-dS = f' S dt + g' S dBt % this comes from a combination of chapter 12 and Ito's lemma.
-
-Writing in integral form:
-
-example 12.3.3:
-
-The stochastic Lyapunov exponent can be found as:
-
-dS = r S dt + sigma S dBt
-
-Using Ito's Lemma with h(y) = log(y)
-We get:
-
-h' = 1/y
-h'' = -1/y^2
-
-d(log S) = (r dt + sigma dBt) - 1/sigma^2 dt
-d(log S) = (r - 1/sigma^2) dt + sigma dBt
-
-Integrating from 0 to t gives:
-
-log S = (r - 1/sigma^2) t + sigma Bt
-
-/lambda = lim 1/t abs(log S)
-/lambda = lim (r - 1/sigma^2) + sigma Bt / t
-
-/lambda = (r - 1/sigma^2)
-
-The system is stable when (r - 1/sigma^2) < 0
-or r < 1/sigma^2
-
-For the nontrivial case, we use a similar argument as example 12.3.3. However now the p exponent makes the integrals slightly different.
-
-Using the same idea of Ito's lemma gives:
-
-log St = (r - sigma^2/K^p) t + 2r/K /int^t X^p dt + 
-
-% I believe there is an error here, namely I used the result of the examples instead of using the pth exponeent, as such the 2 should actually be p+1 and the exponent be p.
-
-$$\ln S_t = \left(r - \frac{1}{2}\sigma^2\right)t - \frac{r(p+1)}{K^p}\int_0^t X_s^p\,ds + \sigma B_t,$$
-
-For the zero solution. the case is the same as before since X = 0
-Namely r < 1/2 sigma^2
-
-For problem 5, definition 1 is obvious since x^p is twice differentiable for all p.
-the functions a and b can simply be 0.5 x^p and 2 x^p
-
-The backward Kolmogorov operator takes the pre-exisitng drift and diffusion functions and applies:
-
-LV = f(x)V'(x) + 1/2 g^2(x)V''(x)
-
-The result being:
-
-LV(x) = x^q [r(1-(x/K)^p) + 1/2(q-1)/sigma^2]
-
-For x > 0, the constant (x/K)^p is always positive. As such:
-
-LV(x) < x^q [r + 1/2(q-1)sigma^2]
-
-For LV < 0
-it must hold that the r.h.s must also be negative.
-This gives the inequality stated in problem 5.
-
-Problem 6, here the Lyapunov function can never be fully negative due to the g^2 term becoming quadratic, with x^2 V''= 2 and it cannot be factored as before, and remains positive definite. Therefore the Lyapunov function is impossiblle
+\paragraph{An equilibrium of the drift under additive noise.}
+For \(dX=-U'(X)\,dt+\sigma\,dB\) with constant \(\sigma>0\), a local
+minimum of the potential \(U\) attracts the deterministic dynamics.
+Noise continues to move the state even at that minimum. When the
+stationary density is normalizable with zero flux, Chapter~9 gives
+\(\rho_\infty(x)\propto e^{-2U(x)/\sigma^2}\), so its peaks lie at
+potential minima. In the same-noise sensitivity equation the constant
+noise coefficient has zero derivative, giving
+\(t^{-1}\log|S_t|=-t^{-1}\int_0^t U''(X_s)\,ds\).
+The locations most often visited and the rate at which nearby paths
+separate thus answer two different stability questions.
+(Thygesen, \S\S12.3.1--12.4.)

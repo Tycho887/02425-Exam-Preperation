@@ -41,7 +41,6 @@ The operator differentiates the starting state \(x\). Indeed,
 drift must vanish. An indicator payoff gives a terminal-event probability
 (Thygesen, \S9.4).
 
-\newpage
 \section*{The forward equation transports probability mass}
 Fix the starting point \((s,x)\) and write \(\rho(t,y)=p(s,x;t,y)\).
 The forward Kolmogorov or Fokker--Planck equation acts on the arrival
@@ -58,6 +57,12 @@ state with density \(\rho_0\) gives the same equation with initial data
 generator. Under compatible boundary conditions,
 \(\int h L_t^*\rho=\int (L_t h)\rho\), so propagating the density or
 propagating the payoff gives the same expectation (Thygesen, \S\S9.4--9.6).
+To derive the forward equation, take expectations of It\^o's lemma
+for a smooth compactly supported test function \(h\). Then
+\(\tfrac{d}{dt}\int h\rho=\int(L_th)\rho\). Moving the first and
+second derivatives onto the density by integration by parts gives the
+displayed \(L_t^*\). For a backward payoff \(k\),
+\(\tfrac{d}{dt}\int k\rho=\int[-(L_tk)\rho+kL_t^*\rho]=0\).
 
 \paragraph{Advection, diffusion and boundaries.}
 In one dimension let \(D=g^2/2\). The probability current is
@@ -98,7 +103,6 @@ over one revolution. The density peaks at the preferred direction
 \(\theta=0\). A constant angular drift \(v\ne0\) instead has uniform
 stationary density \(1/(2\pi)\) and current \(v/(2\pi)\).
 
-\newpage
 \section*{One transition probability computed both ways}
 Week~8, questions 1--8, use the nonnegative CIR diffusion
 \[

@@ -28,11 +28,17 @@ additive noise. For deterministic \(X_0=x\), the solution is
   X_t=e^{At}x+\int_0^t e^{A(t-s)}G\,dB_s .
 \]
 The stochastic integral weights independent centred Gaussian increments
-by a deterministic matrix. Thus \(X_t\) is Gaussian. From an observed
+by a deterministic matrix. To derive the formula, apply the product rule:
+\(d(e^{-At}X_t)=e^{-At}G\,dB_t\). The time derivative of the matrix
+cancels the drift, and the deterministic factor has zero quadratic
+covariation with \(X\). Integration followed by multiplication by
+\(e^{At}\) gives the displayed solution. Every projection of the noise
+integral is a mean-square limit of Gaussian sums with deterministic
+weights and convergent variances.
+Thus \(X_t\) is Gaussian. From an observed
 state \(X_s\), the same formula applies over the interval of length
 \(t-s\), with fresh noise independent of the past.
 
-\newpage
 \section*{Mean, covariance and stationarity}
 The noise has mean zero, so \(m(t)=\E X_t=e^{At}x\). Let
 \(\Sigma(t)=\Cov(X_t,X_t)\). Adding the covariances of independent
@@ -42,6 +48,11 @@ increments gives
   \dot\Sigma=A\Sigma+\Sigma A^\top+GG^\top,\quad \Sigma(0)=0 .
 \]
 The differential equation is the \emph{differential Lyapunov equation}.
+For a random initial state independent of future noise, propagate its
+mean by \(e^{At}\) and add \(e^{At}\Sigma(0)e^{A^\top t}\) to the
+integral for \(\Sigma(t)\). Closure of the moment equations is specific
+to this structure: for \(dX=-X^3\,dt+dB\), even the mean equation
+\(\dot m=-\E[X^3]\) already needs a higher moment.
 For \(0\le s\le t\), only noise accumulated up to \(s\) is shared, so
 \(\Cov(X_s,X_t)=\Sigma(s)e^{A^\top(t-s)}\). The transition law over
 lag \(h>0\), given \(X_s=x_s\), is \(N(e^{Ah}x_s,\Sigma(h))\).
@@ -78,7 +89,6 @@ In a scalar system the formula becomes \(S_X=|H|^2 S_U\), so frequencies
 with large gain contribute most for a flat input spectrum
 (Thygesen, \S\S5.4--5.9).
 
-\newpage
 \section*{The Ornstein--Uhlenbeck process}
 In Week~4, questions 1--2 (Thygesen, \S5.10), the scalar Langevin
 equation is \(dX_t=-\lambda X_t\,dt+\sigma\,dB_t\), with \(\lambda>0\).

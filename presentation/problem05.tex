@@ -1,0 +1,41 @@
+\intro{5}{Does a model specify one path for each realization of the noise?}
+
+\begin{frame}{Two tests give a global strong solution}
+Assume continuous coefficients, locally Lipschitz in state uniformly on
+each finite time interval. Given the same initial state and Brownian
+motion, the solution is pathwise unique up to explosion.
+
+\medskip If \(x^\top f\le C(1+|x|^2)\) and
+\(\|G\|_{\rm F}^2\le C(1+|x|^2)\), It\^o's formula for the stopped
+squared norm bounds the probability of escape before \(T\) by \(C_T/R^2\).
+
+\medskip\key{Example.} In \(dX=-X^3dt+dB\), the drift is locally Lipschitz
+and \(xf(x)=-x^4\). The inward drift prevents explosion.
+\end{frame}
+
+\begin{frame}{What can happen when a hypothesis fails?}
+\key{Nonuniqueness.} The ODE \(\dot x=\sqrt{2x}\) from zero admits
+\(x(t)=\tfrac12(t-c)_+^2\) for every delay \(c\ge0\), as well as \(x=0\).
+
+\medskip\key{Explosion.} \(dX=(1+X^2)\circ dB\) from zero has
+\(X=\tan B\) until \(|B|=\pi/2\), reached in finite time almost surely.
+
+\medskip\key{A sufficient test can be inconclusive.} The CIR coefficient
+\(\sqrt x\) fails local Lipschitz continuity at zero, yet the model with
+positive parameters has a unique nonnegative strong solution.
+\end{frame}
+
+\begin{frame}{Two steps for the noisy pendulum}
+Write \(z=(q,v)\), \(F=(v,\sin q-\lambda v)\), \(G=(0,\sigma)\).
+With \(\Delta B\sim N(0,h)\), compute the Euler--Maruyama prediction
+\(z^*=z+hF(z)+G\Delta B\).
+
+\medskip\key{Heun.} Reuse that increment and average the two drifts:
+\[
+ z_{\rm next}=z+\tfrac h2[F(z)+F(z^*)]+G\Delta B .
+\]
+\key{Strong error} compares endpoints on the same Brownian path.
+\key{Weak error} compares expected observables. Euler generally has
+orders \(1/2\) and \(1\) under regularity assumptions. For this pendulum,
+smooth coefficients and additive noise give Euler strong order one.
+\end{frame}

@@ -1,89 +1,137 @@
-/section(Dynamic programming)
+\section{Dynamic programming and the value of waiting}
+At decision time \(i\), observe state \(x\), choose a feasible action \(u\),
+earn \(h_i(x,u)\), and move according to \(P_i(dy\mid x,u)\).
+Given terminal reward \(k\), the best expected reward from \(i\) onward is
+\[
+ V_N(x)=k(x),\qquad
+ V_i(x)=\sup_u\left[h_i(x,u)+\int V_{i+1}(y)P_i(dy\mid x,u)\right].
+\]
+Condition on the next state. Any continuation policy earns at most
+\(V_{i+1}(y)\) there; choosing an optimal continuation attains that
+bound when maximizers exist. Backward induction gives the recursion.
 
-this is a branch of optimization which seeks to optimize value function as it evolves over time.
+Why can taking the largest immediate reward fail? Suppose one fish
+can be sold today for 1, or kept until tomorrow, when it survives with
+probability \(0.8\) and sells for 2. Selling leaves zero continuation
+value. Waiting gives \(0+0.8\cdot2=1.6\), so the Bellman decision is
+to wait. The transition term prices the opportunity lost by harvesting
+today. (Thygesen, \S13.1.)
 
-A Markov decision problem is one where the time value is discrete and the decisions are independent of prior states.
-The state space is discrete and the goal is to select the optimal control strategy which is a continous function based on the current state- and independent of prior states and control. The reward function is then based on the state, strategy and time- and is continous for all u.
+\section{Controlled diffusions and the objective}
+With full state observation let
+\(dX_s=f(X_s,U_s,s)\,ds+G(X_s,U_s,s)\,dB_s\). An admissible control
+uses the available information, belongs to the allowed action set,
+respects state constraints, and gives well-defined dynamics and expected
+payoffs. A feedback policy has \(U_s=\mu(X_s,s)\). For terminal time \(T\)
+or earlier domain exit, let \(\tau\) be the earlier of those times. With
+running reward \(h\) and terminal or exit reward \(k\), define
+\[
+ J^U(t,x)=\E_{t,x}\!\left[\int_t^\tau h(X_s,U_s,s)\,ds+
+                          k(\tau,X_\tau)\right],\qquad
+ V(t,x)=\sup_{U} J^U(t,x).
+\]
+Specifying the horizon, boundary behaviour and reward determines what
+a policy optimizes. For example, maximizing catch over one season can
+reward depleting a stock if biomass has no terminal value.
+(Thygesen, \S13.2.)
 
-Total reward is:
+\newpage
+\section{The Hamilton--Jacobi--Bellman equation and verification}
+For a fixed action \(u\), let \(L^u v=f^\top\nabla v+
+\tfrac12\operatorname{tr}(GG^\top\nabla^2 v)\) with the coefficients
+evaluated at \(u\). In the interior, optimize the reward earned over a
+short interval plus the continuation value. Applying It\^o's formula to
+that value, dividing by the time step, and taking its limit gives
+\[
+ V_t+\sup_{u}\{h(x,u,t)+L^uV\}=0 .
+\]
+At the horizon \(V(T,x)=k(T,x)\), and on an exit boundary
+\(V(t,x)=k(t,x)\).
+For minimum cost replace the supremum by an infimum. These signs follow
+from the direction of the optimization and the terminal condition.
 
-sum_t h(u, x, t)
+\paragraph{Verifying a proposed feedback.}
+Let \(v\in C^{1,2}\) solve the equation and match its terminal and exit
+data. Along any admissible control,
+\(v_t+L^u v+h\le0\). Integrate It\^o's formula up to \(\tau\), assuming
+the stopped stochastic integral has mean zero and the payoffs are
+integrable. Then \(J^U(t,x)\le v(t,x)\). If an admissible feedback
+attains the supremum at every visited state, the drift inequality is
+an equality, so \(J^\mu=v=V\). This argument checks a candidate policy
+even when it was found by guessing the form of \(v\).
+(Thygesen, \S13.3.)
 
-The goal is to maximize:
+\section{Linear-quadratic control}
+Take \(dX=(AX+FU)\,dt+G\,dB\) and minimize an expected running cost
+\((x^\top Qx+u^\top Ru)/2\) and terminal cost \(x^\top Hx/2\), with
+\(Q,H\) symmetric positive semidefinite and \(R\) positive definite.
+Use \(V(t,x)=\tfrac12x^\top W(t)x+w(t)\), \(W=W^\top\).
+The action-dependent terms are
+\(\tfrac12u^\top Ru+u^\top F^\top Wx\). Completing the square gives
+\[
+ u^*=-R^{-1}F^\top Wx .
+\]
+Substitution into the minimum-cost HJB and matching the quadratic
+and constant coefficients gives
+\begin{align*}
+ -\dot W&=Q+A^\top W+WA-WFR^{-1}F^\top W, & W(T)&=H,\\
+ -\dot w&=\tfrac12\operatorname{tr}(GG^\top W), & w(T)&=0 .
+\end{align*}
+One backward matrix ODE and a scalar integration therefore solve the
+finite-horizon problem. Additive process noise enters the cost offset.
+For instance, \(A=0,\ F=Q=R=H=1\) gives \(W(t)=1\), \(u^*=-x\) and
+\(w(t)=G^2(T-t)/2\). Substitution yields a closed-loop OU process.
 
-max(E^mu sum_t h(u, x, t))
+For constant coefficients, stabilizability of \((A,F)\) and detectability
+of \((Q^{1/2},A)\) give a stabilizing positive semidefinite solution
+to the continuous-time algebraic Riccati equation obtained by setting
+\(\dot W=0\). Persistent noise yields a stationary \emph{average} cost
+rate \(\tfrac12\operatorname{tr}(GG^\top W)\). Integrating a positive
+stationary rate over an infinite horizon gives infinite total cost.
+(Thygesen, \S\S13.5--13.6.)
 
-this indicates that the reward distribution function is dependent on the strategy- we then optimize in function space.
-As this space is very large (even infinite dimensional) the decision problem is non-trivial
+\newpage
+\section{Fisheries management}
+Let biomass follow \(dX=[X(1-X)-U]\,dt+\sigma X\,dB\) from \(x>0\).
+The fleet earns \(\sqrt{u}\) per unit time, \(u\ge0\), and actions must
+preserve nonnegative biomass. Consider first the long-run average
+reward for \(0<\sigma^2<2\). With relative value \(v(x)\) and optimal
+rate \(\eta\), the stationary HJB is
+\[
+ \eta=\sup_{u\ge0}\left\{\sqrt{u}+
+    [x(1-x)-u]v'(x)+\tfrac12\sigma^2x^2v''(x)\right\}.
+\]
+Try \(v(x)=\tfrac12\log x\). The \(u\)-terms are strictly concave and
+their derivative is \(1/(2\sqrt u)-v'(x)\). Thus \(u^*(x)=x^2\).
+Using \(v''(x)=-1/(2x^2)\), the right side becomes
+\[
+ x+\frac{x(1-x)-x^2}{2x}-\frac{\sigma^2}{4}
+   =\tfrac12-\tfrac14\sigma^2=\eta .
+\]
+The feedback has positive biomass at finite times from positive initial
+stock. For a long-run verification within policies with integrable
+payoffs and \(\E[v(X_T)]/T\to0\), integrate the HJB inequality, divide
+by \(T\), and let \(T\to\infty\). Every such policy earns at most
+\(\eta\); the maximizing feedback achieves equality. Under this feedback
+the drift is \(x(1-2x)\); its stationary density is proportional to
+\(x^{2/\sigma^2-2}e^{-4x/\sigma^2}\). Its stationary mean biomass, and
+hence mean reward \(\E\sqrt{X^2}\), is \((2-\sigma^2)/4=\eta\).
+(Thygesen, \S13.8 and Week~13, question 1.)
 
-Dynamic programming breaks the high dimensional problem into several small-dimensional problems.
-Essentially the problem is discretized in time and we solve for the control setting that.
-What precisely is meant by tractable?
-Could we perhaps use a series of basis functions and optimize using a newton like method given the problem is convex?
-My current issue with the proposed algorithm is that it appears to be greedy, meaning suboptimal solutions may be chosen.
-
-The value function V(x,t) specifies the maximum value which is obtained from a given initial state.
-
-/theorem(13.1.1: Dynamic programming) the value function is the unique solution to the recursion:
-
-/controlled diffusions and performance objectives
-
-controlled diffusion takes as input two vectors:
-
-dXt = f(Xt, Ut, t) dt + g(Xt, Ut, t) dBt
-
-U is an example of state feedback control. Ut = mu(Xt, t)
-This then becomes closed-loop:
-
-dXt = f(Xt, mu(Xt, t)) dt + g(Xt, mu(Xt, t)) dBt
-
-Since it is fully independent of any lookup table and can adapt to the state online. The function u must be chosen such that it satisfies the existance and uniqueness theorems of chapter 8.
-The control terminates when the state exists a set or reaches a stopping time.
-A reward is then modelled as the reward function for each timestep integrated over time.
-
-Final performance is measured as the combination of a final reward and a accumulated running reward.
-
-/section(Verification and Bellman equation)
-
-Theorem 13.3.1
-
-The equation:
-
-(partial V)(partial t) + sup_u (L^u + h) = 0
-V = k on the boundary. mu* is the optimizer of the supremum operator. Then- the selected control strategy satisfies theorem 8.3.2 for uniqueness and existance, and is verifiably the optimal strategy to the dynamic optimization problem.
-
-Since this is the verifiable optimum, it means we can either come up with an algorithm to find a strategy, then later solve the bellman equation to verify optimality. OR we can solve the PDE and get the strategy for free.
-
-/section(Linear Quadratic Control)
-
-Here the dynamics are all linear:
-
-dXt = A Xt dt + F Ut dt + G dBt
-
-The Jacobi-Bellman equation then becomes a linear functional.
-
-The value function is assumed to be quadratic:
-
-V(x,t) = 1/2 x^T W_t x + w_t
-
-The optimization problem becomes convex- and can be shown that the functional can be reduced to an unconstrained QP problem.
-
-this is formalized in theorem 13.5.1
-
-/section(Infinite horizon control)
-
-in some situations the control horizon is much larger than the time constant, in this case we might seek stationary / time independent solutions.
-
-In this case the dV/dt term is assumed to be zero.
-An example of solving this is given in example 13.6.1
-
-here a integral is converted using the HBT equation to get:
-
-minimize L^u V + h
-
-Since this is quadratic, it is convex.
-Solving for the 1st order optimality condition is therefore a sufficient condition to solve the Dynamic optimization problem.
-
-Importantly, the stationary problem is not unique- the control signal can be shifted along the time axis and therefore allows for an infinite number of solutions.
-
-Theorem 13.6.1 states that the solution to an DARE gives the optimum solution to the time invariant LQR problem under certain assumptions of observability and stability.
+\paragraph{Solving on a grid.}
+For a fixed fishing season and specified terminal stock value \(k(x)\),
+initialize \(V_N(x_j)=k(x_j)\) on a biomass grid. For each allowed
+catch \(u\), approximate the controlled diffusion by transition
+probabilities \(P^u_{jk}\) over a short step \(\Delta t\). Work backwards:
+\[
+ V_i(x_j)=\max_{u}\left\{\Delta t\sqrt{u}
+                           +\sum_k P^u_{jk} V_{i+1}(x_k)\right\}.
+\]
+Store the maximizing action at each state and time. Use a feasible
+action grid, enforce zero harvest at zero stock, and check sensitivity
+to the space and time steps, upper stock cutoff, and action resolution.
+This method also works when a terminal reward changes the policy near
+the season's end. Week~13 instead computes the stationary solution by
+policy iteration: evaluate a fixed policy on the grid, improve the
+action using its value, and repeat. The analytical curve \(u=x^2\)
+provides a check in the interior of that grid.

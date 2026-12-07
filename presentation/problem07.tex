@@ -1,0 +1,55 @@
+\intro{7}{What does an empty sample tell us about an unobserved population?}
+
+\begin{frame}{Predict the state, then condition on the measurement}
+For transition density \(p\), last posterior \(\psi_{i-1}\), and
+measurement likelihood \(\ell_i(x)=p(y_i\mid x)\),
+\[
+ \phi_i(x)=\int p(t_{i-1},z;t_i,x)\psi_{i-1}(z)\,dz,\qquad
+ \psi_i(x)=\frac{\ell_i(x)\phi_i(x)}{c_i}.
+\]
+The time update propagates the diffusion. The data update uses Bayes' rule.
+
+\medskip\key{Model likelihood.}
+\(c_i=\int\ell_i\phi_i=p(y_i\mid y_{1:i-1})\).
+The log-likelihood of the observations is \(\sum_i\log c_i\).
+\end{frame}
+
+\begin{frame}{The first bacterial count is zero}
+In Week 10, \(dX=(1-X)\,dt+\sqrt X\,dB\) and
+\(Y\mid X=x\sim\operatorname{Poisson}(x/2)\).
+The stationary prior has density \(4xe^{-2x}\), \(x>0\).
+
+\medskip\begin{columns}[c,onlytextwidth]
+\column{.51\linewidth}
+For \(Y=0\), multiply by \(e^{-x/2}\) and divide by \(c_1=16/25\).
+The posterior density is \(\tfrac{25}{4}xe^{-5x/2}\).
+
+\medskip\key{Update.} The mean drops from \(1\) to \(0.8\).
+\column{.45\linewidth}
+\begin{tikzpicture}[x=1.33cm,y=2cm]
+ \draw[->] (0,0)--(3.25,0) node[below] {\small \(x\)};
+ \draw[->] (0,0)--(0,1.1) node[above right] {\small Density};
+ \foreach \v in {1,2,3} \draw (\v,.025)--(\v,-.025) node[below]{\small \v};
+ \draw[ink,thick,dashed,domain=0:3.15,samples=65] plot (\x,{4*\x*exp(-2*\x)});
+ \draw[accent,very thick,domain=0:3.15,samples=65] plot (\x,{6.25*\x*exp(-2.5*\x)});
+ \draw[ink,thick,dashed] (1.45,.90)--(1.78,.90) node[right]{\small Prior};
+ \draw[accent,very thick] (1.45,.70)--(1.78,.70) node[right]{\small Posterior};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Gaussian conditioning gives the Kalman recursions}
+For \(dX=(AX+b)\,dt+G\,dB\) and independent Gaussian measurement
+noise with covariance \(R\) in \(Y=CX+\epsilon\), start from a Gaussian prior.
+
+\medskip\key{Time update.}
+\(\dot m=Am+b,\quad \dot P=AP+PA^\top+GG^\top.\)
+
+\medskip\key{Data update.}
+With \(S=CP^-C^\top+R\) and \(K=P^-C^\top S^{-1}\),
+\[
+ m^+=m^-+K(y-Cm^-),\qquad P^+=P^- - KSK^\top .
+\]
+The innovation \(y-Cm^-\) has predictive covariance \(S\).
+Its Gaussian density supplies the same likelihood factor \(c_i\).
+\end{frame}

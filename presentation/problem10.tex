@@ -1,1 +1,43 @@
-\section{}
+\intro{10}{How much fish should be harvested when today's catch changes tomorrow's stock?}
+
+\begin{frame}{One decision step gives the HJB equation}
+For \(dX=f(X,u,t)\,dt+G(X,u,t)\,dB\), maximize expected running reward
+\(h\) plus terminal reward \(k\) over admissible controls:
+\[
+ V(t,x)=\sup_U\E_{t,x}\!\left[\int_t^T h(X_s,U_s,s)\,ds+k(X_T)\right].
+\]
+Optimize over a short first step and apply It\^o to the continuation value:
+\[
+ V_t+\sup_u\{h+L^uV\}=0,\qquad V(T,x)=k(x).
+\]
+For a smooth solution, accumulated reward plus value has nonpositive
+drift under any control. A feasible maximizing feedback makes it zero.
+\end{frame}
+
+\begin{frame}{The fishery has an analytical steady-state policy}
+Biomass satisfies \(dX=[X(1-X)-u]\,dt+\sigma X\,dB\).
+Earn \(\sqrt u\) per unit time, keep \(X\ge0\), and take \(0<\sigma^2<2\).
+For long-run reward rate \(\eta\), try relative value \(v(x)=\tfrac12\log x\).
+\[
+ \eta=\max_{u\ge0}\bigl\{\sqrt u+[x(1-x)-u]v'
+                             +\tfrac12\sigma^2x^2v''\bigr\}.
+\]
+\key{Optimal catch.} \(1/(2\sqrt u)=v'=1/(2x)\) gives \(u^*=x^2\).
+Substitution gives the constant rate \(\eta=1/2-\sigma^2/4\).
+\end{frame}
+
+\begin{frame}{Choose the HJB solution method to fit the model}
+\key{Linear dynamics, quadratic cost.} A quadratic value
+\(V=\tfrac12x^\top W(t)x+w(t)\) yields linear feedback
+\(u^*=-R^{-1}F^\top Wx\). Match quadratic coefficients to solve a
+Riccati ODE backward from the terminal weight.
+
+\bigskip\key{Finite fishing season.} On a biomass grid, start from the
+terminal stock value and work backward:
+\[
+ V_i(x_j)=\max_{u\ \mathrm{feasible}}
+ \left[\Delta t\sqrt u+\sum_k P^u_{jk} V_{i+1}(x_k)\right].
+\]
+Store the maximizing catch at each stock and time. The terminal value
+can change the optimal harvest near the season's end.
+\end{frame}

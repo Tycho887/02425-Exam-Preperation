@@ -1,4 +1,10 @@
 \section*{Brownian motion from its increments}
+A diffusion \(dX=f\,dt+g\,dB\) uses Brownian motion to accumulate
+unpredictable disturbances. Over a short interval of length \(h\), freezing
+the coefficients at the observed state \(x\) gives a mean displacement
+\(f(x)h\) and a variance \(g(x)^2h\). This scaling keeps the accumulated
+noise finite as the time grid is refined.
+
 A stochastic process \((X_t)_{t\ge0}\) is a family of random variables on
 one probability space. Fix \(t\) to ask how values vary across outcomes.
 Fix an outcome \(\omega\) to obtain one sample path \(t\mapsto X_t(\omega)\).
@@ -36,7 +42,6 @@ iterated logarithm gives
   \quad\text{almost surely}.
 \]
 
-\newpage
 \section*{Predicting from an observed path}
 A filtration \((\mathcal F_t)\) describes accumulating information, with
 \(\mathcal F_s\subseteq\mathcal F_t\) for \(s\le t\). The natural
@@ -90,7 +95,6 @@ Stopping a continuous martingale gives the martingale
 In particular \(\E M_\tau=\E M_0\) for a bounded stopping time
 (Thygesen, \S4.5).
 
-\newpage
 \section*{Rough paths and quadratic variation}
 For a partition \(P\) with \(0=t_0<\cdots<t_n=t\), write \(h_i=t_i-t_{i-1}\),
 \(\Delta_i B=B_{t_i}-B_{t_{i-1}}\), and let \(|P|=\max_i h_i\).

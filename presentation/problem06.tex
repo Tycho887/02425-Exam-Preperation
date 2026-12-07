@@ -1,0 +1,42 @@
+\intro{6}{If the population starts at \(0.5\), what is the chance it is at least \(2\) at time \(1\)?}
+
+\begin{frame}{Restart the diffusion from its current state}
+A well-posed SDE with deterministic state-and-time coefficients restarts
+from \(X_s\) using fresh Brownian increments independent of its past.
+For a measurable set \(A\), the Markov property gives
+\[
+ \Prob(X_t\in A\mid\mathcal F_s)=P_{s,t}(X_s,A).
+\]
+\key{Consequence.} To predict, propagate the current state distribution.
+For scalar \(dX=f\,dt+g\,dB\), the generator acting on a smooth payoff
+is \(Lh=fh'+Dh''\), with \(D=g^2/2\).
+\end{frame}
+
+\begin{frame}{One equation moves mass, the other moves a payoff}
+\key{Forward from an initial state.}
+For arrival density \(\rho\) and probability flux \(J\),
+\[
+ \partial_t\rho=L^*\rho=-\partial_y J,\qquad
+ J=(f-D')\rho-D\partial_y\rho,\qquad \rho(0,\cdot)=\delta_x .
+\]
+\key{Backward from a terminal event.}
+For \(k(s,x)=\E[h(X_T)\mid X_s=x]\),
+\[
+ \partial_s k+Lk=0,\qquad k(T,x)=h(x).
+\]
+The pairing \(\int k\rho\) is constant under compatible boundary
+conditions. Reflecting ends have zero probability flux.
+\end{frame}
+
+\begin{frame}{Two grid calculations agree on the event probability}
+Use \(dX=(2-X)\,dt/2+\sqrt X\,dB\). Discretize the flux on \([0,10]\)
+with reflecting ends. Let \(G\) be the row generator, \(p_0\) the initial
+cell masses near \(0.5\), and \(h_j=\mathbf 1_{\{x_j\ge2\}}\).
+\[
+ \underbrace{(p_0e^{G})h}_{\text{forward}}
+  =\underbrace{p_0(e^Gh)}_{\text{backward}}
+  \simeq \mathbf{0.115}.
+\]
+Estimates for 100, 200 and 400 cells are \(0.1157,\ 0.1151,\ 0.1148\).
+At time one the threshold event occurs with probability about \(11.5\%\).
+\end{frame}

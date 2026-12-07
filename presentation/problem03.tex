@@ -1,0 +1,41 @@
+\intro{3}{Why does the point where we evaluate an integrand change the answer?}
+
+\begin{frame}{Choose the weight before the next increment}
+For an adapted step process with weight \(G_i\) on \((t_i,t_{i+1}]\),
+\[
+ I_T=\sum_i G_i\Delta B_i,\qquad
+ \E[I_T^2]=\sum_i \E[G_i^2]\Delta t_i .
+\]
+Cross terms vanish by conditioning just before the later increment.
+This \key{isometry} extends the integral by mean-square approximation
+to predictable \(G\) with \(\E\int_0^T G_s^2\,ds<\infty\).
+
+\medskip The accumulated integral \(I_t=\int_0^t G_s\,dB_s\) is a continuous
+martingale and supplies the noise term in an It\^o SDE.
+\end{frame}
+
+\begin{frame}{Same Brownian path, two answers}
+Expand a squared increment of position:
+\[
+ B_{i+1}^2-B_i^2=2B_i\Delta B_i+(\Delta B_i)^2 .
+\]
+\key{It\^o.} Left-endpoint sums telescope after subtracting quadratic
+variation. Hence \(\displaystyle\int_0^T B_s\,dB_s=(B_T^2-T)/2\).
+
+\medskip\key{Stratonovich.} Symmetric endpoint averages give
+\(\displaystyle\int_0^T B_s\circ dB_s=B_T^2/2\).
+The difference is half the quadratic variation.
+\end{frame}
+
+\begin{frame}{An Euler step computes a left-endpoint noise sum}
+For \(dX=(2-X)\,dt/2+\sqrt{|X|}\,dB\), freeze both coefficients at \(X_i\):
+\[
+ X_{i+1}=X_i+(2-X_i)h/2+\sqrt{|X_i|}\,\Delta B_i .
+\]
+Start at \(X_0=2\), take \(h=0.01\) and use illustrative increments
+\(0.10,-0.05\). The first gives \(X_1\simeq2.14142\).
+
+\medskip\key{Numerical integral.}
+\(\sqrt2(0.10)+\sqrt{2.14142}(-0.05)\simeq0.06825\).
+Adding the drift gives \(X_2\simeq2.06755\).
+\end{frame}

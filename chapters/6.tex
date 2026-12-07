@@ -31,12 +31,17 @@ The first identity makes \(I_t\) a martingale starting at zero. The
 second is the \emph{It\^o isometry}. In the discrete sum, conditioning on
 the past makes the cross terms vanish. Each squared term contributes
 \(\E[G_{t_i}^2](t_{i+1}-t_i)\).
+Indeed for \(i<j\), the product \(G_{t_i}\Delta B_iG_{t_j}\) is
+\(\mathcal F_{t_j}\)-measurable and
+\(\E[\Delta B_j\mid\mathcal F_{t_j}]=0\). For \(i=j\) use
+\(\E[(\Delta B_i)^2\mid\mathcal F_{t_i}]=t_{i+1}-t_i\).
+This proves the isometry for step processes; mean-square approximation
+then carries it to every square-integrable predictable integrand.
 
 For instance, \(G_s=s\) gives a centred Gaussian integral with variance
 \(\int_0^t s^2\,ds=t^3/3\), since its approximating sums are linear
 combinations of Gaussian increments with deterministic weights.
 
-\newpage
 \section*{Brownian motion integrated against itself}
 Week~5, questions 2--4, use the same Brownian path with three choices
 of evaluation point. Expanding one square in the left sum gives the
@@ -78,7 +83,6 @@ Brownian components have zero cross-variation. A continuous process of
 finite variation, such as accumulated drift, also has zero cross-variation
 with a continuous It\^o process (Thygesen, \S\S6.4, 6.8--6.9).
 
-\newpage
 \section*{Solutions of SDEs and Euler--Maruyama}
 A scalar It\^o process has the decomposition
 \[

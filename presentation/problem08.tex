@@ -1,0 +1,44 @@
+\intro{8}{How long until a particle leaves an interval, and which end will it reach?}
+
+\begin{frame}{Stop the process at its first exit}
+For \(dX=-X\,dt+\sqrt2\,dB\), let \(\tau\) be the first exit from
+\((-\ell,\ell)\). Then \(Lh=h''-xh'\). Stopped It\^o and a mean-zero
+noise integral give Dynkin's formula:
+\[
+ \E_x h(X_\tau)=h(x)+\E_x\int_0^\tau Lh(X_s)\,ds .
+\]
+\key{Right exit.} \(Lp=0\), with \(p(-\ell)=0,\ p(\ell)=1\).
+
+\medskip\key{Mean exit time.} \(Lm=-1\), with \(m(-\ell)=m(\ell)=0\).
+The source counts elapsed time; the boundary values specify the payoff.
+\end{frame}
+
+\begin{frame}{A scale function tests a singular boundary}
+For \(dX=\lambda(\xi-X)\,dt+\gamma\sqrt X\,dB\), solve \(Ls=0\).
+Writing \(\alpha=2\lambda\xi/\gamma^2\) gives
+\[
+ s'(x)=x^{-\alpha}e^{2\lambda x/\gamma^2},\qquad
+ \Prob_x(\tau_a<\tau_b)=\frac{s(b)-s(x)}{s(b)-s(a)},\quad 0<a<x<b .
+\]
+If \(\alpha\ge1\), \(s(a)\to-\infty\) as \(a\downarrow0\). The probability
+of hitting zero before \(b\) therefore vanishes.
+
+\medskip\key{Example.} For \(\lambda=\xi=\gamma=1\), a positive
+population cannot reach zero in finite time.
+\end{frame}
+
+\begin{frame}{Discounted time earns less than elapsed time}
+Earn one unit per unit time until standard Brownian motion exits
+\((-\ell,\ell)\). With discount rate \(\rho>0\),
+\[
+ v(x)=\E_x\int_0^\tau e^{-\rho t}\,dt,\qquad
+ \tfrac12v''-\rho v=-1,\quad v(\pm\ell)=0.
+\]
+The extra term comes from differentiating the discount factor.
+Symmetry and the boundary values give
+\[
+ v(x)=\frac1\rho\left(1-
+    \frac{\cosh(\sqrt{2\rho}\,x)}{\cosh(\sqrt{2\rho}\,\ell)}\right).
+\]
+As \(\rho\downarrow0\), this tends to the mean exit time \(\ell^2-x^2\).
+\end{frame}

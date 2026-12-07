@@ -1,2 +1,51 @@
-Linear systems.
+\intro{2}{How does a linear system turn white noise into correlated motion?}
 
+\begin{frame}{The matrix exponential propagates each noise impulse}
+For \(dX=AX\,dt+G\,dB\) with \(X_0=x\) and constant matrices,
+the integrating factor gives \(d(e^{-At}X_t)=e^{-At}G\,dB_t\). Hence
+\[
+ X_t=e^{At}x+\int_0^t e^{A(t-s)}G\,dB_s .
+\]
+\key{Gaussian transition.} The weights are deterministic. The integral
+is Gaussian with zero mean and covariance
+\(\Sigma(t)=\int_0^t e^{Ar}GG^\top e^{A^\top r}\,dr\).
+The mean is \(e^{At}x\).
+\end{frame}
+
+\begin{frame}{Stationary covariance from one matrix equation}
+If \(A\) has all eigenvalues in the open left half-plane, the stationary
+covariance solves
+\[
+ A\Sigma_\infty+\Sigma_\infty A^\top+GG^\top=0 .
+\]
+In stationarity, fresh noise is independent of the present state.
+For lag \(h\ge0\), \(\Cov(X_t,X_{t+h})=\Sigma_\infty e^{A^\top h}\).
+Its Fourier transform is the variance spectrum.
+
+\medskip\key{Why linearity helps.} For drift \(-X^3\), already
+\(d\E[X]/dt=-\E[X^3]\). The mean equation needs a higher moment.
+\end{frame}
+
+\begin{frame}{An Ornstein--Uhlenbeck process favours low frequencies}
+For \(dX=-\lambda X\,dt+\sigma\,dB\), \(\lambda>0\), the stationary curves are
+\[
+ \rho(h)=\frac{\sigma^2}{2\lambda}e^{-\lambda|h|},
+ \qquad S(\omega)=\frac{\sigma^2}{\lambda^2+\omega^2}.
+\]
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}\centering
+\begin{tikzpicture}[x=1.05cm,y=1.15cm]
+ \draw[->] (0,0)--(3.35,0) node[right] {\small \(\lambda h\)};
+ \draw[->] (0,0)--(0,1.22) node[above right] {\small \(\rho(h)/\rho(0)\)};
+ \draw[accent,very thick,domain=0:3.1,samples=50] plot (\x,{exp(-\x)});
+ \draw[dotted] (1,0) node[below] {\small 1}--(1,.368)--(0,.368);
+\end{tikzpicture}\par\small Correlation falls to \(1/e\).
+\column{.48\linewidth}\centering
+\begin{tikzpicture}[x=1.05cm,y=1.15cm]
+ \draw[->] (0,0)--(3.35,0) node[right] {\small \(\omega/\lambda\)};
+ \draw[->] (0,0)--(0,1.22) node[above right] {\small \(S(\omega)/S(0)\)};
+ \draw[accent,very thick,domain=0:3.1,samples=50] plot (\x,{1/(1+\x*\x)});
+ \draw[dotted] (1,0) node[below] {\small 1}--(1,.5)--(0,.5);
+\end{tikzpicture}\par\small Spectral power falls to half its peak.
+\end{columns}
+\end{frame}

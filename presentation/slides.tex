@@ -1,0 +1,48 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{amsmath,amssymb,tikz}
+\makeatletter
+\def\input@path{{presentation/}{../}}
+\makeatother
+\input{exam-questions}
+\definecolor{ink}{HTML}{18343C}
+\definecolor{accent}{HTML}{006E70}
+\definecolor{mint}{HTML}{9BE4CE}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par}
+\setbeamertemplate{footline}{\hspace{9mm}\textcolor{accent}{\insertsectionhead}%
+  \hfill\insertframenumber\hspace{9mm}\vskip3mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\key}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\intro}[2]{%
+  \section{Q#1. \questiontitle{#1}}%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=ink}%
+  \begin{frame}[plain]
+    \vfill
+    {\color{mint}\large Exam question #1\par}\vspace{4mm}
+    {\color{white}\LARGE\bfseries\questiontitle{#1}\par}\vspace{5mm}
+    {\color{mint}\rule{14mm}{1.3pt}\par}\vspace{4mm}
+    {\color{white}\large #2\par}
+    \vfill
+  \end{frame}
+  \endgroup}
+\hypersetup{pdftitle={02425 | Oral exam presentations},pdfauthor={Michael Ruben Johansen}}
+\begin{document}
+\input{problem01}
+\input{problem02}
+\input{problem03}
+\input{problem04}
+\input{problem05}
+\input{problem06}
+\input{problem07}
+\input{problem08}
+\input{problem09}
+\input{problem10}
+\end{document}

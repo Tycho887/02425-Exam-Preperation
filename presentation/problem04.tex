@@ -1,0 +1,42 @@
+\intro{4}{How can a change of coordinates create a drift?}
+
+\begin{frame}{Curvature turns quadratic variation into drift}
+Let \(dX=f\,dt+g\,dB\). For \(h(t,x)\) with one continuous time
+derivative and two continuous space derivatives,
+\[
+ dh=\big(h_t+fh_x+\tfrac12g^2h_{xx}\big)\,dt+gh_x\,dB .
+\]
+The second Taylor term survives summation because \(d[X]_t=g^2\,dt\).
+
+\medskip\key{Stratonovich form.} For \(dX=b\,dt+g\circ dB\), the ordinary
+chain rule applies. The equivalent It\^o drift is \(f=b+\tfrac12gg_x\).
+\end{frame}
+
+\begin{frame}{A logarithm solves geometric Brownian motion}
+For \(dX=\mu X\,dt+\sigma X\,dB\) from \(x>0\), take \(h(x)=\log x\).
+The noise coefficient becomes constant and the curvature contributes
+\(-\sigma^2/2\) to the drift.
+\[
+ d\log X=(\mu-\sigma^2/2)\,dt+\sigma\,dB,\qquad
+ X_t=x\,e^{(\mu-\sigma^2/2)t+\sigma B_t}.
+\]
+\key{Check.} The solution stays positive and
+\(\E X_t=xe^{\mu t}\) by the Gaussian exponential moment.
+\end{frame}
+
+\begin{frame}{Shared noise creates a mixed-derivative term}
+For \(dX=f\,dt+G\,dB\), put \(a=GG^\top\). Then
+\[
+ dh=\big(h_t+\nabla h^\top f+\tfrac12\textstyle\sum_{ij}a_{ij}\partial_{ij}h\big)dt
+      +\nabla h^\top G\,dB .
+\]
+
+Let \(X,Y\) be driftless Brownian coordinates with
+\(d[X,Y]=c\,dt\). For the coordinate \(V=XY\), both mixed derivatives
+equal one, so
+\[
+ dV=X\,dY+Y\,dX+c\,dt .
+\]
+\key{Prediction.} From fixed \(X_0,Y_0\), the mean product grows
+as \(X_0Y_0+ct\). Independent drivers give \(c=0\).
+\end{frame}

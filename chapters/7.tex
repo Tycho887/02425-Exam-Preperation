@@ -36,7 +36,6 @@ The expression stays positive at every finite time. The expected log
 growth rate is \(\mu-\sigma^2/2\), while \(\E X_t=xe^{\mu t}\) follows
 from the Gaussian exponential moment (Thygesen, \S7.4).
 
-\newpage
 \section*{Choosing coordinates to simplify the noise or drift}
 For a scalar, time-homogeneous diffusion on an interval with smooth
 \(g(x)\ne0\), choose \(H'(x)=1/g(x)\). Then \(Y_t=H(X_t)\) has unit
@@ -90,7 +89,6 @@ its second spatial derivative vanishes. Integrating
 The isometry gives \(\Var(X_t)=\sigma^2(1-e^{-2\lambda t})/(2\lambda)\)
 for \(\lambda>0\), recovering the variance in Chapter~5 (Thygesen, \S7.4.1).
 
-\newpage
 \section*{Several state variables and shared noise}
 Let \(dX_t=f\,dt+G\,dB_t\), where \(X_t\in\mathbb R^n\),
 \(B_t\) has \(m\) independent standard components, and \(G\) is
@@ -105,6 +103,18 @@ coordinates. For a scalar \(h(t,x)\), It\^o's lemma becomes
 Mixed derivatives contribute when two coordinates respond to the same
 noise. Choosing \(h(x,y)=xy\) gives the product rule
 \(d(XY)=X\,dY+Y\,dX+d[X,Y]\).
+
+For a worked change of coordinates, take \(dX=dB^1\),
+\(dY=c\,dB^1+\sqrt{1-c^2}\,dB^2\) with independent drivers and
+\(|c|\le1\). Use \((U,V)=(X,XY)\) on \(X>0\), stopping before \(X=0\).
+The mixed derivatives of \(xy\) both equal one. Thus
+\[
+ dU=dB^1,\qquad
+ dV=c\,dt+(V/U+cU)\,dB^1+U\sqrt{1-c^2}\,dB^2 .
+\]
+The drift \(c\) is the covariance rate of the original coordinates.
+Setting \(c=0\) removes that drift even though both original coordinates
+continue to fluctuate. (Product rule, Thygesen, \S\S6.9 and 7.3.)
 
 \paragraph{Energy of a noisy oscillator.}
 In Week~6, questions 6--8, the state \((Q,V)\) has drift \((V,-Q)\)
@@ -128,7 +138,7 @@ reads \(dh=h_t\,dt+h_x\circ dX\). Converting the SDE to It\^o form gives
 \]
 For geometric Brownian motion the equivalent Stratonovich drift is
 \((\mu-\sigma^2/2)X\). Applying the ordinary chain rule to \(\log X\)
-therefore gives the same log drift obtained on the first page. In
+therefore gives the same log drift obtained above. In
 several dimensions the correction added to the Stratonovich drift is
 \(\tfrac12\sum_{j=1}^m (Dg_j)g_j\), with \(g_j\) column \(j\) of \(G\)
 and \(Dg_j\) its spatial Jacobian (Thygesen, \S7.8).

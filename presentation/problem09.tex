@@ -1,0 +1,47 @@
+\intro{9}{Can almost every path decay while the second moment grows?}
+
+\begin{frame}{Perturb the initial state on the same noise realization}
+For \(dX=rX\,dt+\sigma X\,dB\), sensitivity to the initial state
+\(S_t=\partial X_t/\partial x\) solves the same SDE, with \(S_0=1\).
+The sample Lyapunov exponent measures its exponential growth:
+\[
+ \lambda=\limsup_{t\to\infty}\frac{\log|S_t|}{t}
+   =\lim_{t\to\infty}\left(r-\frac{\sigma^2}{2}
+                 +\sigma\frac{B_t}{t}\right)=r-\frac{\sigma^2}{2}
+   \quad\text{a.s.}
+\]
+\key{Comparison.} The deterministic exponent is \(r\). Multiplicative
+noise can make the zero solution attracting even with \(r>0\).
+\end{frame}
+
+\begin{frame}{A Lyapunov function bounds the chance of escape}
+Choose \(V(0)=0,\ V(x)>0\) away from zero, with \(LV\le0\).
+Stopped \(V(X_t)\) is a nonnegative supermartingale. For a positive
+population starting below \(a\),
+\[
+ \Prob_x(\tau_a<\infty)\le V(x)/V(a).
+\]
+For Week 12 logistic-type growth \(f=rx[1-(x/K)^p]\), \(g=\sigma x\),
+choose \(V=x^q\). Then
+\[
+ LV=qx^q\left[r(1-(x/K)^p)+\tfrac12(q-1)\sigma^2\right].
+\]
+Choosing \(0<q<1-2r/\sigma^2\) gives the bound \((x/a)^q\).
+\end{frame}
+
+\begin{frame}{Typical growth and mean-square growth can disagree}
+For geometric Brownian motion, It\^o's formula for \(X^2\) gives
+\(\E X_t^2=x^2 e^{(2r+\sigma^2)t}\). Choose \(r=1/4,\ \sigma=1\).
+
+\bigskip
+\begin{columns}[T,onlytextwidth]
+\column{.47\linewidth}
+\key{Along almost every path}\\[2mm]
+\(\displaystyle \frac{1}{t}\log|X_t/x|\to-\frac14.\)\\[2mm]
+A typical path decays.
+\column{.47\linewidth}
+\key{Across all paths}\\[2mm]
+\(\displaystyle \frac1t\log(\E X_t^2/x^2)=\frac32.\)\\[2mm]
+Rare large values drive the second moment upward.
+\end{columns}
+\end{frame}

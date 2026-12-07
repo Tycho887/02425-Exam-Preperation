@@ -1,25 +1,40 @@
-\section{Brownian Motion}
+\intro{1}{What can an observed path tell us about its next step?}
 
-Brownian motion may be considered the central building block of stochastic processes.
+\begin{frame}{A process built from independent increments}
+Standard Brownian motion starts at \(B_0=0\), has continuous paths
+almost surely, and has independent increments over disjoint intervals.
+\[
+ B_{t+h}-B_t\sim N(0,h),\qquad h>0.
+\]
+\key{Physical scale.} In \(dX=f\,dt+g\,dB\), the typical noise
+displacement in time \(h\) is \(|g|\sqrt h\). The drift displacement is
+\(fh\) to first order.
+\end{frame}
 
-One dimensional BM as defined by definition 4.2.1.
-My understanding:
-Brownian motion is a zero-mean stochastic variable with variance given by the timestep.
-As this limit approaches zero, brownian motion attains a fractal / self similar structure. The existence of this limit is given in theorem (...)
-The fractal nature of BM, like that of the Waierstrass function, means that it is continous everywhere (*) but differentiable nowhere.
+\begin{frame}{One decomposition gives two predictions}
+The natural filtration \(\mathcal F_s=\sigma(B_r:0\le r\le s)\) records
+the observed history. \(B_s\) is measurable from it.
+\[
+ B_t=\underbrace{B_s}_{\text{observed}}
+       +\underbrace{(B_t-B_s)}_{\text{independent of }\mathcal F_s}.
+\]
+\key{Martingale.} The conditional mean is \(\E[B_t\mid\mathcal F_s]=B_s\).
 
-Brownian motion is however the simplest case of a larger case of objects called stochastic processes. These are characterized by having.
+\medskip\key{Markov transition.} The entire conditional law is
+\(N(B_s,t-s)\). From \(B_s=x\), the chance of being above \(x+a\) after
+time \(h\) is \(1-\Phi(a/\sqrt h)\).
+\end{frame}
 
-For a single stochastic experiment, the information required to fully determined it can be modelled as a sigma algebra, or the minimum set of yes-no questions to fully determine (measure) the outcome of a stochastic experiment.
+\begin{frame}{Why squared increments survive}
+On a time grid ending at \(T\), form \(Q=\sum_i(\Delta B_i)^2\).
+For independent Gaussian increments,
+\[
+ \E Q=T,\qquad \operatorname{Var}(Q)=2\sum_i(\Delta t_i)^2
+                 \le 2T\max_i\Delta t_i .
+\]
+Thus \(Q\to T\) in mean square as the grid is refined. Brownian paths
+are continuous and almost surely nowhere differentiable, yet their
+quadratic variation is exactly \([B]_T=T\).
 
-A filtration is the equivalent with a time component, a stochastic process evolves over time, a filtration is a time-dependent sigma algebra which allows the value of the stochastic process to be measured (fully) determined at each time-step.
-
-A key property of filtrations / time dependent sigma algebras adapted to some process- is that the set is strictly bigger for larger time values.
-
-The central stochastic process of interest is the Martingale.
-This is a pair of a stochastic process and filtration,  the process is non-divergent and has the martingale property:
-
-Namely being if we have information up to time s, and know the value at Ms, then the future expected value at t > s will simply be Ms- this is due to the zero mean and markov property.
-
-The markov property is central, and essentially states that the future transition probability is only dependent on the current state and time- and not on earlier states.
-
+\medskip\key{Consequence.} The quadratic Taylor term contributes a drift in It\^o's lemma.
+\end{frame}
