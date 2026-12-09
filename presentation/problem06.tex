@@ -82,12 +82,9 @@ with effective advection velocity
 \[
  dX_t = \tfrac{1}{2}(2 - X_t)\,dt + \sqrt{X_t}\,dB_t
 \]
-on \([0,10]\) with reflecting ends (\(J=0\)), initial row distribution \(p_0\) near \(x_0 = 0.5\), and target indicator \(h_j = \mathbf{1}_{\{x_j \ge 2\}}\):
-\[
- \Prob(X_1 \ge 2 \mid X_0 \approx 0.5)
- \approx \underbrace{(p_0 e^G)h}_{\text{forward density}}
- = \underbrace{p_0(e^G h)}_{\text{backward expectation}}
- \approx 0.115.
-\]
-Refining the grid across \(100, 200, 400\) cells gives \(0.1157,\ 0.1151,\ 0.1148\).
+
+\begin{frame}{Simulation}
+
+\includegraphics{presentation/cir_transition_probability.png}
+
 \end{frame}
