@@ -1,53 +1,88 @@
-\intro{9}{Can almost every path decay while the second moment grows?}
+\intro{9}{Stochastic stability theory}
 
-% Here I want to add tables / sections comparing the deterministic and stochastic sensitivity analysis methods
-% How do equillibrium points behave in the two settings, how do Lyapunov functions behave.
-% Eigenvalue analysis for linear systems is a clear ease for deterministic systems
-% Do these carry over into the stochastic sense?
-% We can mention that the Lyapunov exponent expression is a generalization of eigenvalues for nonlinear systesms.
+\begin{frame}{Equilibrium points and notions of stability}
+Compare the deterministic ODE \(\dot{x} = f(x)\) with an autonomous It\^o diffusion \(dX_t = f(X_t)\,dt + g(X_t)\,dB_t\).
 
-\begin{frame}{Perturb the initial state on the same noise realization}
-For \(dX=rX\,dt+\sigma X\,dB\), sensitivity to the initial state
-\(S_t=\partial X_t/\partial x\) solves the same SDE, with \(S_0=1\).
-The sample Lyapunov exponent measures its exponential growth:
-\[
- \lambda=\limsup_{t\to\infty}\frac{\log|S_t|}{t}
-   =\lim_{t\to\infty}\left(r-\frac{\sigma^2}{2}
-                 +\sigma\frac{B_t}{t}\right)=r-\frac{\sigma^2}{2}
-   \quad\text{a.s.}
-\]
-\key{Comparison.} The deterministic exponent is \(r\). Multiplicative
-noise can make the zero solution attracting even with \(r>0\).
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.21\linewidth} p{0.33\linewidth} p{0.35\linewidth}}
+\hline
+\textbf{Concept} & \textbf{Deterministic ODE} & \textbf{Stochastic SDE} \\
+\hline
+Equilibrium \(x^*\) & \(f(x^*) = 0\) & \(f(x^*) = 0\) \textbf{and} \(g(x^*) = 0\) \\
+When \(g(x^*) \neq 0\) & Not applicable & No point equilibrium; described by a stationary density \(\phi(x)\) \\
+Stability notions & Single asymptotic convergence \(x(t) \to x^*\) & Distinct modes: almost sure, in probability, and \(p\)-th mean (\(\E|X_t - x^*|^p \to 0\)) \\
+\hline
+\end{tabular}}
 \end{frame}
 
-\begin{frame}{A Lyapunov function bounds the chance of escape}
-Choose \(V(0)=0,\ V(x)>0\) away from zero, with \(LV\le0\).
-Stopped \(V(X_t)\) is a nonnegative supermartingale. For a positive
-population starting below \(a\),
-\[
- \Prob_x(\tau_a<\infty)\le V(x)/V(a).
-\]
-For Week 12 logistic-type growth \(f=rx[1-(x/K)^p]\), \(g=\sigma x\),
-choose \(V=x^q\). Then
-\[
- LV=qx^q\left[r(1-(x/K)^p)+\tfrac12(q-1)\sigma^2\right].
-\]
-Choosing \(0<q<1-2r/\sigma^2\) gives the bound \((x/a)^q\).
+\begin{frame}{Linear stability and eigenvalue analysis}
+Linearizing around \(x^*\) gives the sensitivity process \(S_t = \partial X_t / \partial x_0\) solving \(dS_t = A S_t\,dt + \sum_k G_k S_t\,dB_t^{(k)}\) with \(A = \nabla f(x^*)\) and \(G_k = \nabla g_{\cdot,k}(x^*)\).
+
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.21\linewidth} p{0.33\linewidth} p{0.35\linewidth}}
+\hline
+\textbf{Property} & \textbf{Deterministic (\(\dot{x} = Ax\))} & \textbf{Stochastic Linear SDE} \\
+\hline
+Additive noise (\(G_k = 0\), const. \(G\)) & \(\max_i \operatorname{Re}(\lambda_i(A)) < 0\) gives asymptotic stability & \(\max_i \operatorname{Re}(\lambda_i(A)) < 0\) stabilizes mean and stationary variance (\(A\Sigma + \Sigma A^\top + GG^\top = 0\)) \\
+Multiplicative noise (\(G_k \neq 0\)) & Eigenvalues of \(A\) fully determine growth rates & Eigenvalues of \(A\) alone are \textbf{insufficient}; \(A, G_k\) need not commute and It\^o terms shift growth \\
+\hline
+\end{tabular}}
 \end{frame}
 
-\begin{frame}{Typical growth and mean-square growth can disagree}
-For geometric Brownian motion, It\^o's formula for \(X^2\) gives
-\(\E X_t^2=x^2 e^{(2r+\sigma^2)t}\). Choose \(r=1/4,\ \sigma=1\).
+\begin{frame}{Nonlinear stability and Lyapunov exponents}
+Along a trajectory \(X_t\), the sensitivity matrix \(S_t = \partial X_t / \partial x_0\) satisfies
+\[
+ dS_t = \nabla f(X_t)S_t\,dt + \sum_{k=1}^d \nabla g_{\cdot,k}(X_t)S_t\,dB_t^{(k)}, \qquad S_0 = I.
+\]
+The \key{top sample Lyapunov exponent} measures asymptotic exponential divergence:
+\[
+ \lambda = \limsup_{t\to\infty} \frac{1}{t}\log\|S_t\|.
+\]
 
-\bigskip
-\begin{columns}[T,onlytextwidth]
-\column{.47\linewidth}
-\key{Along almost every path}\\[2mm]
-\(\displaystyle \frac{1}{t}\log|X_t/x|\to-\frac14.\)\\[2mm]
-A typical path decays.
-\column{.47\linewidth}
-\key{Across all paths}\\[2mm]
-\(\displaystyle \frac1t\log(\E X_t^2/x^2)=\frac32.\)\\[2mm]
-Rare large values drive the second moment upward.
-\end{columns}
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.21\linewidth} p{0.33\linewidth} p{0.35\linewidth}}
+\hline
+\textbf{Setting} & \textbf{Deterministic} & \textbf{Stochastic} \\
+\hline
+Linear systems & \(\lambda = \max_i \operatorname{Re}(\lambda_i(A))\) & Includes It\^o diffusion shift (e.g., \(\lambda = r - \sigma^2/2\)) \\
+Nonlinear / chaotic systems & Generalizes eigenvalues; \(\lambda > 0\) characterizes chaos (sensitive dependence on \(x_0\)) & Perturbs \(x_0\) on the same noise realization; noise can stabilize (\(\lambda < 0\)) or destabilize (\(\lambda > 0\)) \\
+\hline
+\end{tabular}}
+\end{frame}
+
+\begin{frame}{Lyapunov functions and supermartingales}
+Let \(V(x) \ge 0\) be a smooth energy-like function with \(V(x^*) = 0\) and \(V(x) > 0\) for \(x \neq x^*\). It\^o's lemma gives \(dV(X_t) = LV(X_t)\,dt + \nabla V(X_t)g(X_t)\,dB_t\).
+
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.21\linewidth} p{0.33\linewidth} p{0.35\linewidth}}
+\hline
+\textbf{Feature} & \textbf{Deterministic Lyapunov} & \textbf{Stochastic Lyapunov} \\
+\hline
+Stability condition & \(\dot{V}(x) = \nabla V(x)f(x) \le 0\) & \(LV(x) = \nabla V f + \tfrac{1}{2}\operatorname{tr}(gg^\top H_V) \le 0\) \\
+Path behavior & \(V(x(t))\) decreases monotonically & \(V(X_t)\) is a non-negative \textbf{supermartingale}; paths can fluctuate upward, but \(\E[V(X_t)\mid\mathcal{F}_s] \le V(X_s)\) \\
+Escape bounds & Sublevel sets are positively invariant & Martingale inequality bounds escape: \(\Prob_x(\tau_a < \infty) \le V(x)/V(a)\) \\
+\hline
+\end{tabular}}
+\end{frame}
+
+\begin{frame}{Examples: Bifurcations, moments, and escape bounds}
+\key{1. Noise-induced bifurcation (P\'eclet scaling).} In 1D, stationary density modes solve \(f(x) - g(x)g'(x) = 0\) rather than \(f(x) = 0\). Lowering the P\'eclet ratio \(\mathrm{Pe} \sim \text{drift}/\text{diffusion}\) (increasing noise) can split a single peak into two modes without altering \(f(x)\).
+
+\medskip
+\key{2. Geometric Brownian motion (\(dX_t = rX_t\,dt + \sigma X_t\,dB_t\)).} For \(r = 1/4,\ \sigma = 1\):
+\begin{itemize}
+ \item \textbf{Almost every path decays:} \(\tfrac{1}{t}\log|X_t/x| \to r - \tfrac{\sigma^2}{2} = -\tfrac{1}{4} < 0\) a.s.
+ \item \textbf{Second moment grows:} \(\E X_t^2 = x^2 e^{(2r+\sigma^2)t} \implies \tfrac{1}{t}\log(\E X_t^2/x^2) = \tfrac{3}{2} > 0\).
+\end{itemize}
+
+\medskip
+\key{3. Logistic growth (\(f = rx[1-(x/K)^p],\ g = \sigma x\)).} Choosing \(V(x) = x^q\) with \(0 < q < 1 - 2r/\sigma^2\) yields \(LV \le 0\) and \(\Prob_x(\tau_a < \infty) \le (x/a)^q\).
 \end{frame}

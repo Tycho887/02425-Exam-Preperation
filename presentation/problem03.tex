@@ -1,45 +1,91 @@
-\intro{3}{Why does the point where we evaluate an integrand change the answer?}
+\intro{3}{The It\^o integral}
 
-% We can make this less exciting.
-% Simply show theorem 6.3.2 which describes the properties of Ito integrals.
-% The Ito isometry is the clear advantage as it gives a simple way to compute the variance.
+\begin{frame}{Definition and role in stochastic differential equations}
+Let \((\Omega, \mathcal{F}, \{\mathcal{F}_t : t \ge 0\}, P)\) be a filtered probability space with Brownian motion \(\{B_t\}\), and let \(\{G_t : S \le t \le T\}\) be adapted, left-continuous, and satisfy \(\int_S^T \E|G_t|^2\,dt < \infty\).
 
-\begin{frame}{Choose the weight before the next increment}
-For an adapted step process with weight \(G_i\) on \((t_i,t_{i+1}]\),
+\medskip
+\key{Theorem 6.3.1 (It\^o integral; \(\mathcal{L}_2\) version).}
+Over partitions \(\Delta = \{S = t_0 < t_1 < \dots < t_n = T\}\) with mesh \(|\Delta| = \max_i(t_i - t_{i-1})\), the mean-square limit defines the It\^o integral:
 \[
- I_T=\sum_i G_i\Delta B_i,\qquad
- \E[I_T^2]=\sum_i \E[G_i^2]\Delta t_i .
+ \int_S^T G_t\,dB_t = \lim_{|\Delta|\to 0} \sum_{i=1}^n G_{t_{i-1}}(B_{t_i} - B_{t_{i-1}})
+ \quad \text{(limit in }\mathcal{L}_2\text{)}.
 \]
-Cross terms vanish by conditioning just before the later increment.
-This \key{isometry} extends the integral by mean-square approximation
-to predictable \(G\) with \(\E\int_0^T G_s^2\,ds<\infty\).
 
-\medskip The accumulated integral \(I_t=\int_0^t G_s\,dB_s\) is a continuous
-martingale and supplies the noise term in an It\^o SDE.
+\medskip
+\key{Role in SDEs.}
+White noise \(\xi_t = \dot{B}_t\) does not exist as an ordinary stochastic process. Rewriting \(dX_t = f(X_t,t)\,dt + g(X_t,t)\,dB_t\) in integral form,
+\[
+ X_t = X_0 + \int_0^t f(X_s,s)\,ds + \int_0^t g(X_s,s)\,dB_s,
+\]
+%defines diffusion dynamics rigorously via non-anticipating left-endpoint sums.
 \end{frame}
 
-\begin{frame}{Same Brownian path, two answers}
-Expand a squared increment of position:
-\[
- B_{i+1}^2-B_i^2=2B_i\Delta B_i+(\Delta B_i)^2 .
-\]
-\key{It\^o.} Left-endpoint sums telescope after subtracting quadratic
-variation. Hence \(\displaystyle\int_0^T B_s\,dB_s=(B_T^2-T)/2\).
+\begin{frame}{Properties of the It\^o integral (Theorem 6.3.2)}
+For \(\mathcal{L}_2\) It\^o-integrable processes \(\{F_t\}, \{G_t\}\) on \([0,U]\) and \(0 \le S \le T \le U\):
+\begin{enumerate}
+ \item \textbf{Additivity:} \(\int_S^U G_t\,dB_t = \int_S^T G_t\,dB_t + \int_T^U G_t\,dB_t\).
+ \item \textbf{Linearity:} \(\int_S^T (aF_t + bG_t)\,dB_t = a\int_S^T F_t\,dB_t + b\int_S^T G_t\,dB_t\) for \(a,b \in \mathbb{R}\).
+ \item \textbf{Measurability:} \(\int_S^T G_t\,dB_t\) is \(\mathcal{F}_T\)-measurable.
+ \item \textbf{Continuity:} \(I_t = \int_0^t G_s\,dB_s\) is \(\mathcal{L}_2\)-continuous and admits continuous sample paths.
+ \item \textbf{Martingale property:} \(\{I_t : 0 \le t \le U\}\) is an \(\{\mathcal{F}_t\}\)-martingale (\(\E[\int_S^T G_t\,dB_t \mid \mathcal{F}_S] = 0\)).
+ \item \textbf{It\^o isometry:} \(\E\!\left|\int_S^T G_t\,dB_t\right|^2 = \int_S^T \E|G_t|^2\,dt\).
+\end{enumerate}
 
-\medskip\key{Stratonovich.} Symmetric endpoint averages give
-\(\displaystyle\int_0^T B_s\circ dB_s=B_T^2/2\).
-The difference is half the quadratic variation.
+\medskip
+\key{Advantage of the It\^o isometry.}
+Because \(\E[G_{t_{i-1}}G_{t_{j-1}}\Delta B_i \Delta B_j] = 0\) for \(i < j\), cross terms vanish and the variance of a stochastic integral reduces directly to a deterministic integral.
 \end{frame}
 
-\begin{frame}{An Euler step computes a left-endpoint noise sum}
-For \(dX=(2-X)\,dt/2+\sqrt{|X|}\,dB\), freeze both coefficients at \(X_i\):
+\begin{frame}{Comparison with the Stratonovich integral}
+Evaluating the integrand via the trapezoidal rule defines the \key{Stratonovich integral}:
 \[
- X_{i+1}=X_i+(2-X_i)h/2+\sqrt{|X_i|}\,\Delta B_i .
+ \int_0^T G_s \circ dB_s = \lim_{|\Delta|\to 0} \sum_{i=1}^n \frac{G_{t_{i-1}} + G_{t_i}}{2}(B_{t_i} - B_{t_{i-1}})
+ = \int_0^T G_s\,dB_s + \frac{1}{2}\langle G, B \rangle_T,
 \]
-Start at \(X_0=2\), take \(h=0.01\) and use illustrative increments
-\(0.10,-0.05\). The first gives \(X_1\simeq2.14142\).
+where \(\langle G, B \rangle_T = \lim_{|\Delta|\to 0}\sum_{i=1}^n (G_{t_i} - G_{t_{i-1}})(B_{t_i} - B_{t_{i-1}})\) is the cross-variation.
 
-\medskip\key{Numerical integral.}
-\(\sqrt2(0.10)+\sqrt{2.14142}(-0.05)\simeq0.06825\).
-Adding the drift gives \(X_2\simeq2.06755\).
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.22\linewidth} p{0.33\linewidth} p{0.34\linewidth}}
+\hline
+\textbf{Feature} & \textbf{It\^o Integral (\(\int G_s\,dB_s\))} & \textbf{Stratonovich Integral (\(\int G_s \circ dB_s\))} \\
+\hline
+Evaluation rule & Left endpoint \(G_{t_{i-1}}\) & Trapezoidal midpoint \(\tfrac{1}{2}(G_{t_{i-1}} + G_{t_i})\) \\
+Mean \& variance & Zero-mean martingale; It\^o isometry holds & Generally \(\E[\int G_s \circ dB_s] \neq 0\); no isometry \\
+Calculus rules & Second-order It\^o correction term & Obeys classical chain and product rules \\
+Typical origin & Discrete-time models, finance, filtering & Limit of smooth / band-limited physical noise \\
+\hline
+\end{tabular}}
+\end{frame}
+
+\begin{frame}{Relationship to the Euler--Maruyama method}
+\key{Explicit Euler discretization.}
+Partitioning \([0,T]\) into \(0 = t_0 < t_1 < \dots < t_n = T\) with \(\Delta t_i = t_i - t_{i-1}\) and \(\Delta B_i = B_{t_i} - B_{t_{i-1}}\), the Euler--Maruyama scheme freezes both coefficients at the left endpoint:
+\[
+ X_{t_i} = X_{t_{i-1}} + f(X_{t_{i-1}}, t_{i-1})\Delta t_i + g(X_{t_{i-1}}, t_{i-1})\Delta B_i.
+\]
+Summing over \(i = 1, \dots, n\) reproduces the Riemann--It\^o sum \(\sum_{i=1}^n g(X_{t_{i-1}}, t_{i-1})\Delta B_i\), converging to the It\^o SDE solution as \(|\Delta| \to 0\).
+
+\medskip
+\key{Simulating Stratonovich SDEs with Euler--Maruyama.}
+For a 1D Stratonovich SDE \(dX_t = f(X_t)\,dt + g(X_t)\circ dB_t\), the cross-variation gives \(d\langle g(X), B \rangle_t = g'(X_t)g(X_t)\,dt\). Converting to It\^o form adds the drift correction \(\tfrac{1}{2}g'(X_{t_{i-1}})g(X_{t_{i-1}})\Delta t_i\) to the Euler--Maruyama step.
+\end{frame}
+
+\begin{frame}{Analytical and numerical examples}
+\key{1. Analytical: \(\int_0^T B_s\,dB_s\) via \(\mathcal{L}_2\) quadratic variation.}
+Expanding \(B_{t_i}^2 - B_{t_{i-1}}^2 = 2B_{t_{i-1}}\Delta B_i + (\Delta B_i)^2\) and summing over a partition yields
+\[
+ \sum_{i=1}^n B_{t_{i-1}}\Delta B_i = \frac{1}{2}B_T^2 - \frac{1}{2}\sum_{i=1}^n (\Delta B_i)^2
+ \xrightarrow{\mathcal{L}_2} \frac{1}{2}B_T^2 - \frac{1}{2}T,
+\]
+whereas the Stratonovich integral telescopes directly to \(\int_0^T B_s \circ dB_s = \frac{1}{2}B_T^2\).
+
+\medskip
+\key{2. Analytical: Deterministic integrand.}
+For \(G_s = \sigma e^{-\lambda(t-s)}\), the It\^o isometry directly gives \(\int_0^t G_s\,dB_s \sim \mathcal{N}\!\bigl(0,\, \tfrac{\sigma^2}{2\lambda}(1 - e^{-2\lambda t})\bigr)\).
+
+\medskip
+\key{3. Numerical: Left-endpoint quadrature.}
+When \(G_s = \sqrt{|X_s|}\) in \(dX_t = \tfrac{1}{2}(2-X_t)\,dt + \sqrt{|X_t|}\,dB_t\), approximate \(\int_0^T G_s\,dB_s \approx \sum_{i=1}^n G_{t_{i-1}}\Delta B_i\). From \(X_0 = 2\) with \(h = 0.01\) and \(\Delta B_0 = 0.10,\ \Delta B_1 = -0.05\), \(X_1 \approx 2.14142\) and the two-step integral is \(\sqrt{2}(0.10) + \sqrt{2.14142}(-0.05) \approx 0.06825\).
 \end{frame}

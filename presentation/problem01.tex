@@ -1,40 +1,100 @@
-\intro{1}{Brownian Motion}
+\intro{1}{Brownian motion}
 
-\begin{frame}{A process built from independent increments}
-Standard Brownian motion starts at \(B_0=0\), has continuous paths
-almost surely (*), and has independent increments over disjoint intervals.
-\[
- B_{t+h}-B_t\sim N(0,h),\qquad h>0.
-\]
-\key{Physical scale.} In \(dX=f\,dt+g\,dB\), the typical noise
-displacement in time \(h\) is \(|g|\sqrt h\). The drift displacement is
-\(fh\) to first order.
+\begin{frame}{Definition, probability space, and role in SDEs}
+A continuous-time stochastic process \(\{B_t : t \ge 0\}\) on a probability space \((\Omega, \mathcal{F}, P)\) assigns a Borel-measurable random variable \(B_t : \Omega \to \mathbb{R}\) (\(\{B_t \in A\} \in \mathcal{F}\) for all \(A \in \mathcal{B}(\mathbb{R})\)) to each time \(t\).
+
+\medskip
+\key{Definition (Standard Brownian motion / Wiener process).}
+\begin{enumerate}
+ \item \(B_0 = 0\).
+ \item \textbf{Independent increments:} For \(0 \le t_0 < t_1 < \dots < t_n\), \(\Delta B_i = B_{t_i} - B_{t_{i-1}}\) are independent.
+ \item \textbf{Gaussian increments:} \(B_t - B_s \sim \mathcal{N}(0, t-s)\) for all \(0 \le s \le t\).
+ \item \textbf{Continuous sample paths:} \(t \mapsto B_t(\omega)\) is continuous almost surely (realized via Wiener measure on \(\Omega = C([0,\infty), \mathbb{R})\)).
+\end{enumerate}
+
+\medskip
+\key{Role in SDEs.} Solves the simplest SDE \(dX_t = dB_t\) and acts as the driving noise process in general It\^o equations \(dX_t = f(X_t,t)\,dt + g(X_t,t)\,dB_t\).
 \end{frame}
 
-\begin{frame}{One decomposition gives two predictions}
-The natural filtration \(\mathcal F_s=\sigma(B_r:0\le r\le s)\) records
-the observed history. \(B_s\) is measurable from it.
-\[
- B_t=\underbrace{B_s}_{\text{observed}}
-       +\underbrace{(B_t-B_s)}_{\text{independent of }\mathcal F_s}.
-\]
-\key{Martingale.} The conditional mean is \(\E[B_t\mid\mathcal F_s]=B_s\).
+\begin{frame}{Scaling, quadratic variation, and hitting times}
+\key{Physical dimension and self-similarity.}
+\(B_t\) carries units of \(\sqrt{\text{time}}\), and \(\alpha^{-1} B_{\alpha^2 t}\) is standard Brownian motion for any \(\alpha > 0\).
 
-\medskip\key{Markov transition.} The entire conditional law is
-\(N(B_s,t-s)\). From \(B_s=x\), the chance of being above \(x+a\) after
-time \(h\) is \(1-\Phi(a/\sqrt h)\).
+\medskip
+\key{Variation and regularity.}
+Sample paths have infinite total variation and are nowhere differentiable almost surely, yet possess deterministic \textbf{quadratic variation}:
+\[
+ [B]_t = \lim_{|\Delta|\to 0} \sum_{i} (\Delta B_i)^2 = t \quad \text{in }\mathcal{L}_2,
+\]
+which generates the second-order drift term in It\^o's lemma.
+
+\medskip
+\key{Hitting times (Reflection principle).}
+For \(S_t = \max_{0 \le s \le t} B_s\) and the first hitting time \(\tau_x = \inf\{t > 0 : B_t = x\}\) (\(x \neq 0\)),
+\[
+ \Prob(\tau_x \le t) = \Prob(S_t \ge |x|) = 2\Prob(B_t \ge |x|) = 2\Phi(-|x|/\sqrt{t}),
+\]
+so \(\Prob(\tau_x < \infty) = 1\) while \(\E[\tau_x] = \infty\) (null-recurrence in 1D).
 \end{frame}
 
-\begin{frame}{Why squared increments survive}
-On a time grid ending at \(T\), form \(Q=\sum_i(\Delta B_i)^2\).
-For independent Gaussian increments,
-\[
- \E Q=T,\qquad \operatorname{Var}(Q)=2\sum_i(\Delta t_i)^2
-                 \le 2T\max_i\Delta t_i .
-\]
-Thus \(Q\to T\) in mean square as the grid is refined. Brownian paths
-are continuous and almost surely nowhere differentiable, yet their
-quadratic variation is exactly \([B]_T=T\).
+\begin{frame}{Filtrations and the martingale property}
+\key{Filtrations as evolving information.}
+A filtration \(\{\mathcal{F}_t : t \ge 0\}\) is an increasing family of sub-\(\sigma\)-algebras (\(\mathcal{F}_s \subset \mathcal{F}_t\) for \(s < t\)). Under the natural filtration \(\mathcal{F}_t = \sigma(B_s : 0 \le s \le t)\), \(B_t\) is adapted (\(\mathcal{F}_t\)-measurable), and hitting times \(\tau_x\) are stopping times (\(\{\tau_x \le t\} \in \mathcal{F}_t\)).
 
-\medskip\key{Consequence.} The quadratic Taylor term contributes a drift in It\^o's lemma.
+\medskip
+\key{Increment decomposition.} For \(0 \le s \le t\),
+\[
+ B_t = \underbrace{B_s}_{\mathcal{F}_s\text{-measurable}} + \underbrace{(B_t - B_s)}_{\text{independent of }\mathcal{F}_s}.
+\]
+
+\medskip
+\key{Martingale property.}
+Since \(\E|B_t| < \infty\) and \(\E[B_t - B_s \mid \mathcal{F}_s] = 0\),
+\[
+ \E[B_t \mid \mathcal{F}_s] = B_s,
+\]
+%formalizing an unbiased continuous-time random walk (similarly, \(B_t^2 - t\) is a martingale).
+\end{frame}
+
+\begin{frame}{The Markov property and transition probabilities}
+\key{Gaussian process structure.}
+All finite-dimensional distributions of \(\{B_t\}\) are jointly Gaussian with mean \(0\) and covariance \(\operatorname{Cov}(B_s, B_t) = s \wedge t = \min(s,t)\).
+
+\medskip
+\key{Markov property.}
+Because \(B_t - B_s \sim \mathcal{N}(0, t-s)\) is independent of \(\mathcal{F}_s\), the conditional distribution of \(B_t\) given the full history \(\mathcal{F}_s\) depends only on the current state \(B_s\):
+\[
+ B_t \mid \mathcal{F}_s \sim \mathcal{N}(B_s, t-s), \qquad t > s.
+\]
+
+\medskip
+\key{Transition density.}
+For \(t > s\), the transition p.d.f.\ solves the heat equation \(\partial_t \phi = \tfrac{1}{2}\partial_{yy}\phi\):
+\[
+ \phi(s,x;t,y) = \frac{1}{\sqrt{2\pi(t-s)}}\exp\!\left(-\frac{(y-x)^2}{2(t-s)}\right),
+ \qquad
+ \Prob(B_t > x + a \mid B_s = x) = 1 - \Phi(a/\sqrt{t-s}).
+\]
+\end{frame}
+
+\begin{frame}{Brownian motion as integrated white noise}
+Continuous-time white noise \(\xi_t\) does not exist as an ordinary stochastic process (having infinite variance), but Brownian motion is formally its time integral, \(B_t = \int_0^t \xi_s\,ds\).
+
+\medskip
+\key{Difference-quotient approximation.}
+Define \(X_t^{(k)} = \frac{1}{k}(B_{t+k} - B_t)\) for step \(k > 0\). As \(k \downarrow 0\):
+\begin{itemize}
+ \item \textbf{Time domain (autocovariance):}
+ \[
+  \rho_{X^{(k)}}(h) = \frac{k - |h|}{k^2} \vee 0 \xrightarrow{k \downarrow 0} \delta(h) \quad (\text{uncorrelated at distinct times}).
+ \]
+ \item \textbf{Frequency domain (variance spectrum):}
+ \[
+  S_{X^{(k)}}(\omega) = \frac{2(1 - \cos \omega k)}{\omega^2 k^2} \xrightarrow{k \downarrow 0} S_\xi(\omega) = 1 \quad (\text{flat spectrum across all }\omega).
+ \]
+\end{itemize}
+
+\medskip
+\key{Spectral interpretation.}
+Integration corresponds to division by \(i\omega\) in frequency space, attenuating high frequencies (\(\sim 1/\omega^2\)) so that \(B_t\) has continuous paths despite white noise having flat power at all frequencies.
 \end{frame}

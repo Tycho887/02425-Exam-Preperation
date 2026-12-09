@@ -1,49 +1,71 @@
-\intro{8}{How long until a particle leaves an interval, and which end will it reach?}
+\intro{8}{Applications of Dynkin's formula}
 
-% This has many of the same issues as chapter 7, namely formulas are being used without us defining them first
-% On the third slide we derive equations that build upon theorems / lemmas not mentioned up to that point.
-% The discussion on singularities is completely absent in the current draft, again invoking undefined formulas and lemmas.
-% We are also clearly missing the discounting formula
+\begin{frame}{Dynkin's formula and the backward generator}
+Consider an autonomous It\^o diffusion \(dX_t = f(X_t)\,dt + g(X_t)\,dB_t\) on a domain \(D \subset \mathbb{R}^n\), with exit time \(\tau = \inf\{t \ge 0 : X_t \notin D\}\) satisfying \(\E_x[\tau] < \infty\).
 
-\begin{frame}{Stop the process at its first exit}
-For \(dX=-X\,dt+\sqrt2\,dB\), let \(\tau\) be the first exit from
-\((-\ell,\ell)\). Then \(Lh=h''-xh'\). Stopped It\^o and a mean-zero
-noise integral give Dynkin's formula:
+\medskip
+\key{Backward Kolmogorov generator.} For \(h \in C^2(D)\),
 \[
- \E_x h(X_\tau)=h(x)+\E_x\int_0^\tau Lh(X_s)\,ds .
+ Lh(x) = \nabla h(x)f(x) + \frac{1}{2}\operatorname{tr}\!\bigl[g(x)g^\top(x)H_h(x)\bigr].
 \]
-\key{Right exit.} \(Lp=0\), with \(p(-\ell)=0,\ p(\ell)=1\).
 
-\medskip\key{Mean exit time.} \(Lm=-1\), with \(m(-\ell)=m(\ell)=0\).
-The source counts elapsed time; the boundary values specify the payoff.
+\key{Dynkin's formula.} Stopping It\^o's lemma at \(\tau\) eliminates the zero-mean martingale integral, yielding
+\[
+ \E_x\bigl[h(X_\tau)\bigr] = h(x) + \E_x\!\left[\int_0^\tau Lh(X_s)\,ds\right].
+\]
 \end{frame}
 
-\begin{frame}{A scale function tests a singular boundary}
-For \(dX=\lambda(\xi-X)\,dt+\gamma\sqrt X\,dB\), solve \(Ls=0\).
-Writing \(\alpha=2\lambda\xi/\gamma^2\) gives
-\[
- s'(x)=x^{-\alpha}e^{2\lambda x/\gamma^2},\qquad
- \Prob_x(\tau_a<\tau_b)=\frac{s(b)-s(x)}{s(b)-s(a)},\quad 0<a<x<b .
-\]
-If \(\alpha\ge1\), \(s(a)\to-\infty\) as \(a\downarrow0\). The probability
-of hitting zero before \(b\) therefore vanishes.
+\begin{frame}{Exit distributions and hitting times as BVPs}
+Dynkin's formula converts pathwise expectations into deterministic boundary value problems (ODEs in 1D):
 
-\medskip\key{Example.} For \(\lambda=\xi=\gamma=1\), a positive
-population cannot reach zero in finite time.
+\medskip
+\begin{itemize}
+ \item \textbf{Exit distribution (\(Lh = 0\)):} Solving \(Lh = 0\) in \(D\) with \(h = \psi\) on \(\partial D\) gives
+ \[
+  h(x) = \E_x\bigl[\psi(X_\tau)\bigr].
+ \]
+ In 1D on \((a,b)\), \(Lp = 0\) with \(p(a)=0,\ p(b)=1\) gives \(p(x) = \Prob_x(\tau_b < \tau_a)\).
+
+ \item \textbf{Poisson equation and exit time (\(Lm = -c\)):} Solving \(Lm = -c\) in \(D\) with \(m = 0\) on \(\partial D\) gives
+ \[
+  m(x) = \E_x\!\left[\int_0^\tau c(X_s)\,ds\right].
+ \]
+ Taking \(c \equiv 1\) yields the mean exit time \(m(x) = \E_x[\tau]\) via \(Lm = -1\).
+\end{itemize}
 \end{frame}
 
-\begin{frame}{Discounted time earns less than elapsed time}
-Earn one unit per unit time until standard Brownian motion exits
-\((-\ell,\ell)\). With discount rate \(\rho>0\),
+\begin{frame}{Scale function and singular boundary points}
+\key{Natural scale.} In 1D, solving \(Ls = fs' + \tfrac{1}{2}g^2s'' = 0\) removes the advective drift so \(Y_t = s(X_t)\) is a local martingale:
 \[
- v(x)=\E_x\int_0^\tau e^{-\rho t}\,dt,\qquad
- \tfrac12v''-\rho v=-1,\quad v(\pm\ell)=0.
+ s'(x) = \exp\!\left(-\int_{x_0}^x \frac{2f(y)}{g^2(y)}\,dy\right),
+ \qquad
+ \Prob_x(\tau_a < \tau_b) = \frac{s(b) - s(x)}{s(b) - s(a)} \quad (a < x < b).
 \]
-The extra term comes from differentiating the discount factor.
-Symmetry and the boundary values give
+
+\key{Singular boundary in the CIR process.} For \(dX_t = \lambda(\xi - X_t)\,dt + \gamma\sqrt{X_t}\,dB_t\) (\(\lambda,\xi,\gamma > 0\)),
 \[
- v(x)=\frac1\rho\left(1-
-    \frac{\cosh(\sqrt{2\rho}\,x)}{\cosh(\sqrt{2\rho}\,\ell)}\right).
+ s'(x) = x^{-\alpha}e^{2\lambda x/\gamma^2},
+ \qquad \alpha = \frac{2\lambda\xi}{\gamma^2}.
 \]
-As \(\rho\downarrow0\), this tends to the mean exit time \(\ell^2-x^2\).
+\begin{itemize}
+ \item \textbf{Deterministic (\(\gamma = 0\)):} Inward drift \(\lambda\xi > 0\) at \(x=0\) prevents reaching zero.
+ \item \textbf{Stochastic (P\'eclet ratio \(\alpha\)):} If \(\alpha \ge 1\), \(s(0^+) = -\infty\) and \(\Prob_x(\tau_0 < \tau_b) = 0\). If \(0 < \alpha < 1\), \(s(0^+) > -\infty\) and diffusion drives paths to hit \(0\) with positive probability.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Discounting and the Feynman--Kac subgenerator}
+For economic valuation and pricing with discount rate \(\rho > 0\), applying It\^o's product rule to \(e^{-\rho t}v(X_t)\) introduces the \key{subgenerator} \(L - \rho\):
+\[
+ d\bigl(e^{-\rho t}v(X_t)\bigr) = e^{-\rho t}(L - \rho)v(X_t)\,dt + e^{-\rho t}\nabla v(X_t)g(X_t)\,dB_t.
+\]
+Stopping at \(\tau\) solves the discounted BVP \((L - \rho)v = -c\) in \(D\), \(v = k\) on \(\partial D\):
+\[
+ v(x) = \E_x\!\left[e^{-\rho\tau}k(X_\tau) + \int_0^\tau e^{-\rho s}c(X_s)\,ds\right].
+\]
+
+\key{Example (discounted exit reward).} For Brownian motion on \((-\ell,\ell)\) with \(c \equiv 1,\ k \equiv 0\), solving \(\tfrac{1}{2}v'' - \rho v = -1\) with \(v(\pm\ell)=0\) yields
+\[
+ v(x) = \frac{1}{\rho}\!\left(1 - \frac{\cosh(\sqrt{2\rho}\,x)}{\cosh(\sqrt{2\rho}\,\ell)}\right)
+ \xrightarrow{\rho \downarrow 0} \ell^2 - x^2.
+\]
 \end{frame}

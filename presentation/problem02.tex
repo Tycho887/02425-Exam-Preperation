@@ -1,51 +1,100 @@
-\intro{2}{How does a linear system turn white noise into correlated motion?}
+\intro{2}{Linear systems}
 
-\begin{frame}{The matrix exponential propagates each noise impulse}
-For \(dX=AX\,dt+G\,dB\) with \(X_0=x\) and constant matrices,
-the integrating factor gives \(d(e^{-At}X_t)=e^{-At}G\,dB_t\). Hence
+\begin{frame}{Narrow-sense linear SDE and closed-form solution}
+Consider the multivariate \key{narrow-sense linear SDE} with constant matrices \(A \in \mathbb{R}^{n\times n}\), \(G \in \mathbb{R}^{n\times d}\), and initial state \(X_0 = x_0\):
 \[
- X_t=e^{At}x+\int_0^t e^{A(t-s)}G\,dB_s .
+ dX_t = A X_t\,dt + G\,dB_t.
 \]
-\key{Gaussian transition.} The weights are deterministic. The integral
-is Gaussian with zero mean and covariance
-\(\Sigma(t)=\int_0^t e^{Ar}GG^\top e^{A^\top r}\,dr\).
-The mean is \(e^{At}x\).
+Here the drift \(AX_t\) is linear in the state and the noise enters additively.
+
+\medskip
+\key{Variation-of-constants solution.} Applying It\^o's lemma to \(e^{-At}X_t\) gives \(d(e^{-At}X_t) = e^{-At}G\,dB_t\). Integrating yields:
+\[
+ X_t = e^{At}x_0 + \int_0^t e^{A(t-s)}G\,dB_s.
+\]
+
+\medskip
+%\key{Gaussian property.} Because deterministic weights multiply independent Gaussian Brownian increments, \(\{X_t : t \ge 0\}\) is a \textbf{Gaussian process} whenever \(X_0\) is deterministic or Gaussian.
 \end{frame}
 
-\begin{frame}{Stationary covariance from one matrix equation}
-If \(A\) has all eigenvalues in the open left half-plane, the stationary
-covariance solves
-\[
- A\Sigma_\infty+\Sigma_\infty A^\top+GG^\top=0 .
-\]
-In stationarity, fresh noise is independent of the present state.
-For lag \(h\ge0\), \(\Cov(X_t,X_{t+h})=\Sigma_\infty e^{A^\top h}\).
-Its Fourier transform is the variance spectrum.
+\begin{frame}{Time-domain characterization: Mean and covariance}
+Since \(\{X_t\}\) is Gaussian, its finite-dimensional distributions are fully determined by its first two moments.
 
-\medskip\key{Why linearity helps.} For drift \(-X^3\), already
-\(d\E[X]/dt=-\E[X^3]\). The mean equation needs a higher moment.
+\medskip
+\key{Transient moments.} Setting \(\bar{x}_t = \E[X_t]\) and \(\Sigma(t) = \Cov(X_t, X_t)\):
+\[
+ \bar{x}_t = e^{At}\bar{x}_0,
+ \qquad
+ \Sigma(t) = e^{At}\Sigma(0)e^{A^\top t} + \int_0^t e^{Ar}GG^\top e^{A^\top r}\,dr,
+\]
+solving the linear ODEs \(\dot{\bar{x}}_t = A\bar{x}_t\) and \(\dot{\Sigma}(t) = A\Sigma(t) + \Sigma(t)A^\top + GG^\top\) (differential Lyapunov equation).
+
+\medskip
+\key{Autocovariance and stationarity.} For \(0 \le s \le t\), independent future increments give \(\rho_X(s,t) = \Cov(X_s, X_t) = \Sigma(s)e^{A^\top(t-s)}\). If all eigenvalues of \(A\) satisfy \(\operatorname{Re}(\lambda_i(A)) < 0\), \(\Sigma(t) \to \Sigma_\infty\) solving the \textbf{algebraic Lyapunov equation}:
+\[
+ A\Sigma_\infty + \Sigma_\infty A^\top + GG^\top = 0,
+ \qquad
+ \rho_X(h) = \Sigma_\infty e^{A^\top h} \quad (h \ge 0).
+\]
 \end{frame}
 
-\begin{frame}{An Ornstein--Uhlenbeck process favours low frequencies}
-For \(dX=-\lambda X\,dt+\sigma\,dB\), \(\lambda>0\), the stationary curves are
+\begin{frame}{Frequency-domain characterization and white noise}
+\key{Transfer function from white noise.} Writing \(dX_t/dt = AX_t + G\xi_t\) with formal unit white noise \(\xi_t = \dot{B}_t\) (flat spectrum \(S_\xi(\omega) = I\)), the Laplace transfer function is
 \[
- \rho(h)=\frac{\sigma^2}{2\lambda}e^{-\lambda|h|},
- \qquad S(\omega)=\frac{\sigma^2}{\lambda^2+\omega^2}.
+ H(s) = (sI - A)^{-1}G.
 \]
+Setting \(A = 0, G = I\) gives \(H(s) = s^{-1}I\), identifying Brownian motion \(B_t = \int_0^t \xi_r\,dr\) as integrated white noise.
+
+\medskip
+\key{Variance spectrum.} In stationarity (\(s = i\omega\)), the Fourier transform of \(\rho_X(h)\) decomposes variance across frequencies:
+\[
+ S_X(\omega) = \int_{-\infty}^\infty \rho_X(h)e^{-i\omega h}\,dh
+ = H(-i\omega)GG^\top H^\top(i\omega),
+ \qquad
+ \Sigma_\infty = \frac{1}{2\pi}\int_{-\infty}^\infty S_X(\omega)\,d\omega.
+\]
+\end{frame}
+
+\begin{frame}{Canonical examples}
+\key{1. Ornstein--Uhlenbeck process (\(dX_t = -\lambda X_t\,dt + \sigma\,dB_t,\ \lambda > 0\)).}
+Low-pass filtered white noise with \(\Sigma_\infty = \frac{\sigma^2}{2\lambda}\), \(\rho(h) = \frac{\sigma^2}{2\lambda}e^{-\lambda|h|}\), and \(S(\omega) = \frac{\sigma^2}{\lambda^2+\omega^2}\):
+
+\smallskip
 \begin{columns}[T,onlytextwidth]
 \column{.48\linewidth}\centering
-\begin{tikzpicture}[x=1.05cm,y=1.15cm]
- \draw[->] (0,0)--(3.35,0) node[right] {\small \(\lambda h\)};
- \draw[->] (0,0)--(0,1.22) node[above right] {\small \(\rho(h)/\rho(0)\)};
- \draw[accent,very thick,domain=0:3.1,samples=50] plot (\x,{exp(-\x)});
+\begin{tikzpicture}[x=1.0cm,y=1.05cm]
+ \draw[->] (0,0)--(3.2,0) node[right] {\small \(\lambda h\)};
+ \draw[->] (0,0)--(0,1.15) node[above right] {\small \(\rho(h)/\rho(0)\)};
+ \draw[accent,very thick,domain=0:3.0,samples=50] plot (\x,{exp(-\x)});
  \draw[dotted] (1,0) node[below] {\small 1}--(1,.368)--(0,.368);
-\end{tikzpicture}\par\small Correlation falls to \(1/e\).
+\end{tikzpicture}\par\scriptsize Decorrelation time \(1/\lambda\).
 \column{.48\linewidth}\centering
-\begin{tikzpicture}[x=1.05cm,y=1.15cm]
- \draw[->] (0,0)--(3.35,0) node[right] {\small \(\omega/\lambda\)};
- \draw[->] (0,0)--(0,1.22) node[above right] {\small \(S(\omega)/S(0)\)};
- \draw[accent,very thick,domain=0:3.1,samples=50] plot (\x,{1/(1+\x*\x)});
+\begin{tikzpicture}[x=1.0cm,y=1.05cm]
+ \draw[->] (0,0)--(3.2,0) node[right] {\small \(\omega/\lambda\)};
+ \draw[->] (0,0)--(0,1.15) node[above right] {\small \(S(\omega)/S(0)\)};
+ \draw[accent,very thick,domain=0:3.0,samples=50] plot (\x,{1/(1+\x*\x)});
  \draw[dotted] (1,0) node[below] {\small 1}--(1,.5)--(0,.5);
-\end{tikzpicture}\par\small Spectral power falls to half its peak.
+\end{tikzpicture}\par\scriptsize Cut-off frequency \(\omega = \lambda\).
 \end{columns}
+
+\medskip
+\key{2. Noisy harmonic oscillator.} For \(A = \bigl(\begin{smallmatrix}-\mu & -k \\ k & -\mu\end{smallmatrix}\bigr)\) and \(G = \sigma I_2\) (\(\mu > 0\)), \(\Sigma_\infty = \frac{\sigma^2}{2\mu}I_2\), yielding damped oscillations in \(\rho_X(h) = \Sigma_\infty e^{A^\top h}\) and a spectral peak near \(\omega = k\).
+\end{frame}
+
+\begin{frame}{Tractability: Linear vs.\ nonlinear systems}
+Linearity preserves Gaussianity and closes moment equations, enabling analytical solutions unavailable in general nonlinear models:
+
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.21\linewidth} p{0.34\linewidth} p{0.34\linewidth}}
+\hline
+\textbf{Problem} & \textbf{Linear--Gaussian SDE} & \textbf{General Nonlinear SDE} \\
+\hline
+Moment evolution & Closed linear ODEs for \(\bar{x}_t\) and \(\Sigma(t)\) & Unclosed hierarchy (e.g., \(dX = -X^3\,dt + dB \implies \dot{\overline{X}} = -\E[X^3]\)) \\
+Transition law & Explicit Gaussian \(\mathcal{N}(e^{A\tau}x, \Sigma(\tau))\) & Requires solving Kolmogorov PDEs numerically \\
+State estimation & Exact Kalman / Kalman--Bucy filter via Riccati / DARE & Infinite-dimensional Bayesian density recursion \\
+Optimal control & Analytical LQR feedback via matrix Riccati ODE & Nonlinear HJB PDE requires numerical grids or RL \\
+\hline
+\end{tabular}}
 \end{frame}

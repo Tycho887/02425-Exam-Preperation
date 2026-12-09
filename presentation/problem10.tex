@@ -1,51 +1,69 @@
-\intro{10}{How much fish should be harvested when today's catch changes tomorrow's stock?}
+\intro{10}{Optimal control}
 
-% The current slides are quite incoherent and do not attack the central definitions:
-% What is the dynamic programming theorem
-% What is the HJB formula etc
-% Different approaches for solving the HJB:
-% Analytical; steady state solutions and convexity of the supremum component (LQR)
-% Numerical: General markov decision recursion, by discretizing the U we can check each supremum combination by brute force. For smooth functions we can use gready search algorithms
-% for more general approaches, RL is also possible but can be inefficient.
+\begin{frame}{What is optimized in optimal control}
+Consider a controlled It\^o diffusion on \([t,T]\) starting at \(X_t = x\):
+\[
+ dX_s = f(X_s, U_s, s)\,ds + g(X_s, U_s, s)\,dB_s,
+\]
+driven by an admissible Markov feedback policy \(U_s = \mu(X_s, s) \in \mathcal{U}\).
 
-\begin{frame}{One decision step gives the HJB equation}
-For \(dX=f(X,u,t)\,dt+G(X,u,t)\,dB\), maximize expected running reward
-\(h\) plus terminal reward \(k\) over admissible controls:
+\medskip
+\key{Objective and value function.} Maximize expected running reward \(h\) plus terminal reward \(k\) over admissible controls:
 \[
- V(t,x)=\sup_U\E_{t,x}\!\left[\int_t^T h(X_s,U_s,s)\,ds+k(X_T)\right].
+ V(t,x) = \sup_{U} \E_{t,x}\!\left[\int_t^T h(X_s, U_s, s)\,ds + k(X_T)\right].
 \]
-Optimize over a short first step and apply It\^o to the continuation value:
-\[
- V_t+\sup_u\{h+L^uV\}=0,\qquad V(T,x)=k(x).
-\]
-For a smooth solution, accumulated reward plus value has nonpositive
-drift under any control. A feasible maximizing feedback makes it zero.
+The goal is to determine both the optimal value \(V(t,x)\) and the optimal feedback law \(u^*(x,t)\).
 \end{frame}
 
-\begin{frame}{The fishery has an analytical steady-state policy}
-Biomass satisfies \(dX=[X(1-X)-u]\,dt+\sigma X\,dB\).
-Earn \(\sqrt u\) per unit time, keep \(X\ge0\), and take \(0<\sigma^2<2\).
-For long-run reward rate \(\eta\), try relative value \(v(x)=\tfrac12\log x\).
+\begin{frame}{The Hamilton--Jacobi--Bellman (HJB) equation}
+\key{Dynamic Programming Principle.} Splitting \([t,T]\) at \(t+\Delta t\) yields Bellman's recursion:
 \[
- \eta=\max_{u\ge0}\bigl\{\sqrt u+[x(1-x)-u]v'
-                             +\tfrac12\sigma^2x^2v''\bigr\}.
+ V(t,x) = \sup_{U} \E_{t,x}\!\left[\int_t^{t+\Delta t} h(X_s, U_s, s)\,ds + V(t+\Delta t, X_{t+\Delta t})\right].
 \]
-\key{Optimal catch.} \(1/(2\sqrt u)=v'=1/(2x)\) gives \(u^*=x^2\).
-Substitution gives the constant rate \(\eta=1/2-\sigma^2/4\).
+
+\key{HJB PDE.} Applying It\^o's lemma to \(V(s,X_s)\) and letting \(\Delta t \downarrow 0\) gives:
+\[
+ V_t + \sup_{u \in \mathcal{U}} \bigl\{h + L^u V\bigr\} = 0,
+ \qquad V(T,x) = k(x),
+\]
+with generator \(L^u V = \nabla V f + \tfrac{1}{2}\operatorname{tr}(g g^\top H_V)\).
+
+\medskip
+\key{Verification.} A smooth solution \(V\) bounds every admissible policy from above and identifies the optimal control via \(u^*(x,t) = \arg\max_{u\in\mathcal{U}}\{h + L^u V\}\).
 \end{frame}
 
-\begin{frame}{Choose the HJB solution method to fit the model}
-\key{Linear dynamics, quadratic cost.} A quadratic value
-\(V=\tfrac12x^\top W(t)x+w(t)\) yields linear feedback
-\(u^*=-R^{-1}F^\top Wx\). Match quadratic coefficients to solve a
-Riccati ODE backward from the terminal weight.
+\begin{frame}{Challenges in solving the HJB equation}
+\begin{itemize}
+ \item \textbf{Nonlinear PDE coupling:} The \(\sup_{u \in \mathcal{U}}\) operator couples pointwise optimization over \(u\) with first- and second-order spatial derivatives of \(V\) at every \((x,t)\).
+ \item \textbf{Pointwise maximization:} Closed-form optimizers require smoothness and strict concavity (or convexity) in \(u\); general control sets require numerical search.
+ \item \textbf{Curse of dimensionality:} Backward time-stepping on a state grid scales exponentially with state dimension \(n\).
+\end{itemize}
+\end{frame}
 
-\bigskip\key{Finite fishing season.} On a biomass grid, start from the
-terminal stock value and work backward:
+\begin{frame}{Analytical edge cases}
+\key{Convexity in \(u\) (LQR).} For linear dynamics \(dX = (AX + FU)\,dt + G\,dB\) and quadratic cost, a quadratic ansatz \(V = \tfrac{1}{2}x^\top W(t)x + w(t)\) gives linear feedback \(u^* = -R^{-1}F^\top W x\), reducing the PDE to a backward Riccati ODE for \(W(t)\).
+
+\medskip
+\key{Steady-state control (stochastic fishery).} Biomass evolves as \(dX = [X(1-X)-u]\,dt + \sigma X\,dB\) (\(0 < \sigma^2 < 2\)) with harvest reward \(h(x,u) = \sqrt{u}\). The long-run rate ansatz \(V(t,x) \approx \eta(T-t) + v(x)\) eliminates \(V_t\):
 \[
- V_i(x_j)=\max_{u\ \mathrm{feasible}}
- \left[\Delta t\sqrt u+\sum_k P^u_{jk} V_{i+1}(x_k)\right].
+ \eta = \max_{u \ge 0}\bigl\{\sqrt{u} + [x(1-x)-u]v' + \tfrac{1}{2}\sigma^2 x^2 v''\bigr\}.
 \]
-Store the maximizing catch at each stock and time. The terminal value
-can change the optimal harvest near the season's end.
+Concavity in \(u\) gives \(u^* = (2v')^{-2}\); trying \(v(x) = \tfrac{1}{2}\log x\) yields \(u^*(x) = x^2\) and \(\eta = \tfrac{1}{2} - \tfrac{\sigma^2}{4}\).
+\end{frame}
+
+\begin{frame}{Numerical methods for general problems}
+\key{Markov decision recursion.} Discretize state-time \((t_i, x_j)\) and step backward from \(V_N(x_j) = k(x_j)\):
+\[
+ V_i(x_j) = \max_{u \in \mathcal{U}}
+ \left[\Delta t\,h(x_j, u, t_i) + \sum_k P_{jk}^u V_{i+1}(x_k)\right].
+\]
+For a \emph{finite fishing season}, terminal stock value \(k(x)\) shifts \(u^*(x,t)\) away from \(x^2\) near \(T\).
+
+\medskip
+\key{Evaluating the supremum and scaling.}
+\begin{itemize}
+ \item \textbf{Discrete \(\mathcal{U}\):} Brute-force evaluation over all \(u \in \mathcal{U}_d\) at each grid node.
+ \item \textbf{Smooth \(h + L^u V\):} Local greedy or gradient-based search in \(u\).
+ \item \textbf{High dimensions:} Reinforcement learning (RL) approximates \(V\) or \(u^*\) via simulation when grids are infeasible, though often sample-inefficient.
+\end{itemize}
 \end{frame}

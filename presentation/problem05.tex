@@ -1,52 +1,80 @@
-\intro{5}{Does a model specify one path for each realization of the noise?}
+\intro{5}{Existence, uniqueness, and numerics}
 
-% Agauin, the two conditions may be more clearly stated in terms of the two theorems:
-% One establishes uniqueness
-% The other establishes existence through through ruling out explosions
-
-% For the simulation aspect.
-% We can mention how Euler-Mayurama is the equivalent 1st order scheme with strong covnergence 0.5
-% The implementation differs, Ito integrals can be simulated directly, but for Stratonovich we must include the cross-variation term
-% For second order, Heun may be thought of to be adapted to Stratonovich
-% Milstein is adapted to Ito but can be used for stratonovich.
-% However the main idea is that Heun is a predictor-corrector that uses the trapezoidal rule, hence it cannot be applied natively to Ito integrals
-
-\begin{frame}{Two tests give a global strong solution}
-Assume continuous coefficients, locally Lipschitz in state uniformly on
-each finite time interval. Given the same initial state and Brownian
-motion, the solution is pathwise unique up to explosion.
-
-\medskip If \(x^\top f\le C(1+|x|^2)\) and
-\(\|G\|_{\rm F}^2\le C(1+|x|^2)\), It\^o's formula for the stopped
-squared norm bounds the probability of escape before \(T\) by \(C_T/R^2\).
-
-\medskip\key{Example.} In \(dX=-X^3dt+dB\), the drift is locally Lipschitz
-and \(xf(x)=-x^4\). The inward drift prevents explosion.
-\end{frame}
-
-\begin{frame}{What can happen when a hypothesis fails?}
-\key{Nonuniqueness.} The ODE \(\dot x=\sqrt{2x}\) from zero admits
-\(x(t)=\tfrac12(t-c)_+^2\) for every delay \(c\ge0\), as well as \(x=0\).
-
-\medskip\key{Explosion.} \(dX=(1+X^2)\circ dB\) from zero has
-\(X=\tan B\) until \(|B|=\pi/2\), reached in finite time almost surely.
-
-\medskip\key{A sufficient test can be inconclusive.} The CIR coefficient
-\(\sqrt x\) fails local Lipschitz continuity at zero, yet the model with
-positive parameters has a unique nonnegative strong solution.
-\end{frame}
-
-\begin{frame}{Two steps for the noisy pendulum}
-Write \(z=(q,v)\), \(F=(v,\sin q-\lambda v)\), \(G=(0,\sigma)\).
-With \(\Delta B\sim N(0,h)\), compute the Euler--Maruyama prediction
-\(z^*=z+hF(z)+G\Delta B\).
-
-\medskip\key{Heun.} Reuse that increment and average the two drifts:
+\begin{frame}{Sufficient conditions for strong solutions}
+Consider the It\^o SDE on \([0,T]\) with \(\mathcal{F}_0\)-measurable \(X_0 = x_0\):
 \[
- z_{\rm next}=z+\tfrac h2[F(z)+F(z^*)]+G\Delta B .
+ dX_t = f(X_t, t)\,dt + g(X_t, t)\,dB_t.
 \]
-\key{Strong error} compares endpoints on the same Brownian path.
-\key{Weak error} compares expected observables. Euler generally has
-orders \(1/2\) and \(1\) under regularity assumptions. For this pendulum,
-smooth coefficients and additive noise give Euler strong order one.
+
+\medskip
+\key{Uniqueness (Local Lipschitz).}
+If \(f, g\) are continuous and, for every \(R > 0\) and \(|x|, |y| \le R\),
+\[
+ |f(x,t) - f(y,t)| + \|g(x,t) - g(y,t)\|_F \le L_R |x - y|,
+\]
+then strong solutions are \textbf{pathwise unique} up to explosion.
+
+\medskip
+\key{Global existence (Growth bound).}
+If additionally \(|f(x,t)| + \|g(x,t)\|_F \le C(1 + |x|)\) (or \(x^\top f + \tfrac{1}{2}\|g\|_F^2 \le C(1 + |x|^2)\)), finite-time blow-up is ruled out (\(\tau_\infty = \infty\) a.s.), yielding a \textbf{unique global strong solution}.
+\end{frame}
+
+\begin{frame}{Modeling importance and failure modes}
+\key{Role in modeling.}
+\begin{itemize}
+ \item \textbf{Pathwise uniqueness:} Maps each noise realization \(\omega\) and initial state \(x_0\) to a single trajectory.
+ \item \textbf{Non-explosion:} Guarantees the state stays finite across the full horizon \([0,T]\).
+\end{itemize}
+
+\medskip
+\key{When hypotheses fail.}
+\begin{itemize}
+ \item \textbf{Non-Lipschitz coefficients:} Trajectories can branch from the same initial state.
+ \item \textbf{Superlinear growth:} Paths can reach infinity in finite time (\(\Prob(\tau_\infty < \infty) > 0\)).
+ \item \textbf{Sufficient, not necessary:} Failing a condition does not imply ill-posedness (e.g., dissipative drifts or vanishing boundary noise).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Numerical simulation schemes}
+With step size \(h\) and \(\Delta B_n \sim \mathcal{N}(0,hI)\), accuracy is measured by \key{strong error} \(\E|X_T - \hat{X}_T| = O(h^\gamma)\) (pathwise) and \key{weak error} \(|\E\psi(X_T) - \E\psi(\hat{X}_T)| = O(h^\beta)\) (distributional).
+
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.21\linewidth} p{0.20\linewidth} p{0.48\linewidth}}
+\hline
+\textbf{Scheme} & \textbf{Calculus} & \textbf{Update and Order (General Noise)} \\
+\hline
+Euler--Maruyama & It\^o & \(X_{n+1} = X_n + f_n h + g_n \Delta B_n\); strong \(1/2\), weak \(1\). \\
+Milstein & It\^o / Strat. & Adds \(\tfrac{1}{2}g'_n g_n[(\Delta B_n)^2 - h]\) (1D); strong \(1\), weak \(1\). \\
+Stochastic Heun & Stratonovich & Trapezoidal predictor--corrector; strong \(1\) (requires drift correction for It\^o). \\
+\hline
+\end{tabular}}
+\end{frame}
+
+\begin{frame}{Analytical examples}
+\begin{itemize}
+ \item \textbf{Global solution:} \(dX_t = -X_t^3\,dt + dB_t\) is locally Lipschitz, and \(xf(x) = -x^4 \le 0\) prevents blow-up.
+ \item \textbf{Non-uniqueness:} \(\dot{x} = \sqrt{2x}\) with \(x_0 = 0\) admits \(x(t) \equiv 0\) and \(x(t) = \tfrac{1}{2}(t - c)_+^2\) for all \(c \ge 0\).
+ \item \textbf{Finite-time explosion:} \(dX_t = (1 + X_t^2)\circ dB_t\) with \(X_0 = 0\) yields \(X_t = \tan B_t\), exploding when \(|B_t| = \pi/2\).
+ \item \textbf{Inconclusive test:} The CIR model \(dX_t = \lambda(\xi - X_t)\,dt + \gamma\sqrt{X_t}\,dB_t\) fails Lipschitz continuity at \(x = 0\), yet admits a unique global solution for \(\lambda, \xi, \gamma > 0\).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Numerical example: The noisy pendulum}
+For state \(Z_t = (Q_t, V_t)^\top\), drift \(F(z) = (v,\, \sin q - \lambda v)^\top\), and constant noise intensity \(G = (0, \sigma)^\top\):
+\[
+ dZ_t = F(Z_t)\,dt + G\,dB_t.
+\]
+
+\medskip
+\key{Two-step Stochastic Heun algorithm.}
+\begin{enumerate}
+ \item \textbf{Predictor (Euler--Maruyama):} \(Z^* = Z_n + hF(Z_n) + G\Delta B_n\).
+ \item \textbf{Corrector (Trapezoidal):} \(Z_{n+1} = Z_n + \tfrac{h}{2}\bigl[F(Z_n) + F(Z^*)\bigr] + G\Delta B_n\).
+\end{enumerate}
+
+\medskip
+\key{Algorithm properties.}
+Because \(G\) is state-independent (additive noise), cross-variation vanishes: It\^o and Stratonovich coincide, Euler--Maruyama achieves \textbf{strong order \(1\)}, and Heun raises \textbf{weak order to \(2\)}.
 \end{frame}

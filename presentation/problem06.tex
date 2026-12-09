@@ -1,42 +1,93 @@
-\intro{6}{If the population starts at \(0.5\), what is the chance it is at least \(2\) at time \(1\)?}
+\intro{6}{Transition probabilities}
 
-\begin{frame}{Restart the diffusion from its current state}
-A well-posed SDE with deterministic state-and-time coefficients restarts
-from \(X_s\) using fresh Brownian increments independent of its past.
-For a measurable set \(A\), the Markov property gives
+\begin{frame}{The Markov property and transition densities}
+An adapted process \(\{X_t\}\) on \(\mathbb{R}^n\) satisfies the \key{Markov property} if future probabilities depend on the history \(\mathcal{F}_s\) only through the current state \(X_s\):
 \[
- \Prob(X_t\in A\mid\mathcal F_s)=P_{s,t}(X_s,A).
+ \Prob(X_t \in A \mid \mathcal{F}_s) = \Prob(X_t \in A \mid X_s)
+ = \int_A \phi(s, X_s; t, y)\,dy, \qquad s \le t.
 \]
-\key{Consequence.} To predict, propagate the current state distribution.
-For scalar \(dX=f\,dt+g\,dB\), the generator acting on a smooth payoff
-is \(Lh=fh'+Dh''\), with \(D=g^2/2\).
+
+\begin{itemize}
+ \item \textbf{State-space reduction:} The transition density \(\phi(s,x;t,y)\) is a function of \(2n+2\) variables (initial \((s,x)\) and terminal \((t,y)\)). Together with the initial law, \(\phi\) completely determines all finite-dimensional distributions via the Chapman--Kolmogorov equation.
+ \item \textbf{Why It\^o diffusions are Markov:} Writing
+ \[
+  X_t = X_s + \int_s^t f(X_r, r)\,dr + \int_s^t g(X_r, r)\,dB_r,
+ \]
+ the It\^o integral is a martingale driven by future Brownian increments \(\{B_r - B_s : r \ge s\}\) independent of \(\mathcal{F}_s\). Under uniqueness, \(X_t\) depends only on \(X_s\) and independent future noise.
+\end{itemize}
 \end{frame}
 
-\begin{frame}{One equation moves mass, the other moves a payoff}
-\key{Forward from an initial state.}
-For arrival density \(\rho\) and probability flux \(J\),
+\begin{frame}{Closed-form characterization: Linear--Gaussian systems}
+For a narrow-sense linear SDE \(dX_t = A X_t\,dt + G\,dB_t\) with constant matrices \(A, G\), the entire \((2n+2)\)-dimensional transition density \(\phi(s,x;t,y)\) is explicitly Gaussian:
 \[
- \partial_t\rho=L^*\rho=-\partial_y J,\qquad
- J=(f-D')\rho-D\partial_y\rho,\qquad \rho(0,\cdot)=\delta_x .
+ X_t \mid (X_s = x) \sim \mathcal{N}\bigl(\mu(t-s, x),\, \Sigma(t-s)\bigr).
 \]
-\key{Backward from a terminal event.}
-For \(k(s,x)=\E[h(X_T)\mid X_s=x]\),
+
+\medskip
+\key{Moments via linear ODEs.} Setting \(\tau = t - s \ge 0\), the conditional mean and covariance satisfy:
 \[
- \partial_s k+Lk=0,\qquad k(T,x)=h(x).
+ \mu(\tau, x) = e^{A\tau}x,
+ \qquad
+ \dot{\Sigma}(\tau) = A\Sigma(\tau) + \Sigma(\tau)A^\top + GG^\top,
+ \quad \Sigma(0) = 0.
 \]
-The pairing \(\int k\rho\) is constant under compatible boundary
-conditions. Reflecting ends have zero probability flux.
+
+\medskip
+\key{Beyond linear--Gaussian models.} In general nonlinear diffusions, \(\phi(s,x;t,y)\) lacks a closed form and is instead characterized along lower-dimensional slices by partial differential equations.
 \end{frame}
 
-\begin{frame}{Two grid calculations agree on the event probability}
-Use \(dX=(2-X)\,dt/2+\sqrt X\,dB\). Discretize the flux on \([0,10]\)
-with reflecting ends. Let \(G\) be the row generator, \(p_0\) the initial
-cell masses near \(0.5\), and \(h_j=\mathbf 1_{\{x_j\ge2\}}\).
+\begin{frame}{Forward and backward Kolmogorov equations}
+Fixing \((s,x)\) propagates probability mass forward in \((t,y)\); fixing terminal \((t,y)\) (or payoff \(h\)) propagates expectations backward in \((s,x)\).
+
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.21\linewidth} p{0.34\linewidth} p{0.34\linewidth}}
+\hline
+\textbf{Property} & \textbf{Forward (Fokker--Planck)} & \textbf{Backward Kolmogorov} \\
+\hline
+Fixed / free variables & Fixes \((s,x)\); evolves in \((t,y)\) & Fixes \((t,y)\) or \(h\); evolves in \((s,x)\) \\
+Governing PDE & \(\partial_t \phi = L_y^* \phi\), \(\ \phi(s,x;s,\cdot) = \delta_x\) & \(-\partial_s k = L_x k\), \(\ k(t,x) = h(x)\) \\
+Interpretation & Probability density in \(y\) (\(\int \phi\,dy = 1\)) & Expected payoff \(k(s,x) = \E[h(X_t)\mid X_s=x]\); \textbf{not} a PDF in \(x\) \\
+\hline
+\end{tabular}}
+
+\medskip
+%\key{Adjoint duality.} Under compatible boundary conditions, the pairing \(\int k(t,y)\phi(s,x;t,y)\,dy\) is conserved across intermediate times.
+\end{frame}
+
+\begin{frame}{Advection--diffusion form of the forward equation}
+For \(dX_t = f(X_t,t)\,dt + g(X_t,t)\,dB_t\) with diffusivity \(D(y,t) = \tfrac{1}{2}g(y,t)g^\top(y,t)\), the forward Kolmogorov equation takes the form of a mass conservation law:
 \[
- \underbrace{(p_0e^{G})h}_{\text{forward}}
-  =\underbrace{p_0(e^Gh)}_{\text{backward}}
-  \simeq \mathbf{0.115}.
+ \partial_t \phi = -\nabla_y \cdot J,
+ \qquad
+ J_i = u_i \phi - \sum_{j=1}^n D_{ij}\frac{\partial \phi}{\partial y_j},
 \]
-Estimates for 100, 200 and 400 cells are \(0.1157,\ 0.1151,\ 0.1148\).
-At time one the threshold event occurs with probability about \(11.5\%\).
+with effective advection velocity
+\[
+ u_i(y,t) = f_i(y,t) - \sum_{j=1}^n \frac{\partial D_{ij}}{\partial y_j}(y,t).
+\]
+
+\begin{itemize}
+ \item \textbf{Transport interpretation:} Probability mass is advected by \(u\) and dispersed by diffusion \(D\). %State-dependent noise induces the extra drift term \(-\nabla_y \cdot D\) under the It\^o convention.
+ \item \textbf{Boundary conditions:} Zero normal flux (\(J \cdot \hat{n} = 0\)) models reflecting boundaries; vanishing density (\(\phi = 0\)) models absorbing boundaries.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Numerical computation of transition probabilities}
+\key{Spatial grid discretization.} Partitioning the state space into cells \(\{C_j\}\) and discretizing the probability flux \(J\) across cell interfaces yields a continuous-time Markov chain with row generator matrix \(G\) (rows summing to \(0\)).
+
+\medskip
+\key{Example (Cox--Ingersoll--Ross process).} Consider
+\[
+ dX_t = \tfrac{1}{2}(2 - X_t)\,dt + \sqrt{X_t}\,dB_t
+\]
+on \([0,10]\) with reflecting ends (\(J=0\)), initial row distribution \(p_0\) near \(x_0 = 0.5\), and target indicator \(h_j = \mathbf{1}_{\{x_j \ge 2\}}\):
+\[
+ \Prob(X_1 \ge 2 \mid X_0 \approx 0.5)
+ \approx \underbrace{(p_0 e^G)h}_{\text{forward density}}
+ = \underbrace{p_0(e^G h)}_{\text{backward expectation}}
+ \approx 0.115.
+\]
+Refining the grid across \(100, 200, 400\) cells gives \(0.1157,\ 0.1151,\ 0.1148\).
 \end{frame}

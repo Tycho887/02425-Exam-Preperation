@@ -1,39 +1,97 @@
-\intro{7}{What does an empty sample tell us about an unobserved population?}
+\intro{7}{State estimation}
 
-% The current presentation attempts to fit too much information onto each slide.
-% It's disorderly and difficult to follow.
-% It also missing some clear aspects
-% For the Kalman filter, the ability to solve for the Kalman gain using a DARE
-% Is very notable yet absent.
-% As a general rule for the presentations, have as little text as possible, it is my role to explain the slides. For instance "What does an empty sample tell us about an unobserved population?" is not needed on the intro slide
-% It is also missing some aspects of the derivation, the fact that gaussian disttributions are preserved through linear transformations is the main advantage of Kalman Bucy filters.
+\begin{frame}{State-space model and filtering densities}
+Hidden diffusion \(dX_t = f(X_t,t)\,dt + g(X_t,t)\,dB_t\) with discrete observations \(Y_1,\dots,Y_n\) at \(t_1 < \dots < t_n\).
 
-
-\begin{frame}{Predict the state, then condition on the measurement}
-For transition density \(p\), last posterior \(\psi_{i-1}\), and
-measurement likelihood \(\ell_i(x)=p(y_i\mid x)\),
-\[
- \phi_i(x)=\int p(t_{i-1},z;t_i,x)\psi_{i-1}(z)\,dz,\qquad
- \psi_i(x)=\frac{\ell_i(x)\phi_i(x)}{c_i}.
-\]
-The time update propagates the diffusion. The data update uses Bayes' rule.
-
-\medskip\key{Model likelihood.}
-\(c_i=\int\ell_i\phi_i=p(y_i\mid y_{1:i-1})\).
-The log-likelihood of the observations is \(\sum_i\log c_i\).
+\medskip
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.34\linewidth} p{0.58\linewidth}}
+\hline
+\textbf{Function} & \textbf{Definition} \\
+\hline
+\(p(t_{i-1},z;\,t_i,x)\) & Transition density of \(X_{t_i}=x\) given \(X_{t_{i-1}}=z\) \\
+\(\ell_i(x) = p(y_i \mid X_{t_i}=x)\) & Measurement likelihood of observation \(y_i\) \\
+\(\phi_i(x) = p(X_{t_i}=x \mid y_{1:i-1})\) & Predictive (prior) state density before \(y_i\) \\
+\(\psi_i(x) = p(X_{t_i}=x \mid y_{1:i})\) & Filtered (posterior) state density given \(y_{1:i}\) \\
+\(c_i = p(y_i \mid y_{1:i-1})\) & Marginal predictive density of \(y_i\) \\
+\hline
+\end{tabular}}
 \end{frame}
 
-\begin{frame}{The first bacterial count is zero}
-In Week 10, \(dX=(1-X)\,dt+\sqrt X\,dB\) and
-\(Y\mid X=x\sim\operatorname{Poisson}(x/2)\).
-The stationary prior has density \(4xe^{-2x}\), \(x>0\).
+\begin{frame}{Recursive Bayesian filtering}
+\key{Time update} (Chapman--Kolmogorov / Fokker--Planck propagation):
+\[
+ \phi_i(x) = \int p(t_{i-1},z;\,t_i,x)\,\psi_{i-1}(z)\,dz.
+\]
 
-\medskip\begin{columns}[c,onlytextwidth]
+\key{Data update} (Bayes' rule):
+\[
+ \psi_i(x) = \frac{\ell_i(x)\phi_i(x)}{c_i},
+ \qquad
+ c_i = \int \ell_i(x)\phi_i(x)\,dx.
+\]
+
+\medskip
+\key{Parameter inference.} For model parameters \(\theta\), the joint log-likelihood factorizes via the predictive densities:
+\[
+ \log L(\theta) = \log p(y_{1:n};\theta) = \sum_{i=1}^n \log c_i(\theta).
+\]
+\end{frame}
+
+\begin{frame}{Linear--Gaussian (Kalman) filter}
+For \(dX_t = (AX_t + b)\,dt + G\,dB_t\) and \(Y_i = CX_{t_i} + \epsilon_i\), \(\epsilon_i \sim \mathcal{N}(0,R)\):
+\begin{itemize}
+ \item \textbf{Closure:} Linear dynamics and Gaussian noise preserve Gaussianity; \(\phi_i = \mathcal{N}(m_i^-, P_i^-)\) and \(\psi_i = \mathcal{N}(m_i^+, P_i^+)\) are parameterized solely by mean and covariance (extending to the Kalman--Bucy filter as \(\Delta t \downarrow 0\)).
+\end{itemize}
+
+\medskip
+\key{Time update} on \([t_{i-1}, t_i]\) from \((m_{i-1}^+, P_{i-1}^+)\) to \((m_i^-, P_i^-)\):
+\[
+ \dot{m} = Am + b, \qquad \dot{P} = AP + PA^\top + GG^\top.
+\]
+
+\key{Data update} at \(t_i\) (innovation \(e_i = y_i - Cm_i^-\), \(\ S_i = CP_i^-C^\top + R\)):
+\[
+ K_i = P_i^-C^\top S_i^{-1}, \qquad
+ m_i^+ = m_i^- + K_i e_i, \qquad
+ P_i^+ = P_i^- - K_i S_i K_i^\top,
+\]
+with likelihood factor \(c_i = \mathcal{N}(y_i;\,Cm_i^-, S_i)\).
+\end{frame}
+
+\begin{frame}{Stationary Kalman filter and the DARE}
+On a uniform grid \(\Delta t\), \(X_{t_i} = \Phi X_{t_{i-1}} + \tilde{b} + \xi_i\) with \(\Phi = e^{A\Delta t}\) and \(\operatorname{Cov}(\xi_i) = Q_d\).
+
+\medskip
+\key{Discrete Algebraic Riccati Equation (DARE).} As \(i \to \infty\), the prior covariance \(P_i^- \to P^-\) satisfies
+\[
+ P^- = \Phi\Bigl(P^- - P^-C^\top(CP^-C^\top + R)^{-1}CP^-\Bigr)\Phi^\top + Q_d.
+\]
+
+\medskip
+\key{Steady-state gain.} Solving the DARE offline yields a constant Kalman gain:
+\[
+ K = P^-C^\top(CP^-C^\top + R)^{-1}.
+\]
+\end{frame}
+
+\begin{frame}{Nonlinear example: Bacterial count}
+State \(dX_t = (1-X_t)\,dt + \sqrt{X_t}\,dB_t\) with \(Y_1 \mid X_{t_1}=x \sim \operatorname{Poisson}(x/2)\).
+
+\medskip
+\begin{columns}[c,onlytextwidth]
 \column{.51\linewidth}
-For \(Y=0\), multiply by \(e^{-x/2}\) and divide by \(c_1=16/25\).
-The posterior density is \(\tfrac{25}{4}xe^{-5x/2}\).
+\key{Prior.} \(\phi_1(x) = 4xe^{-2x}\), \(x>0\) (mean \(1\)).
 
-\medskip\key{Update.} The mean drops from \(1\) to \(0.8\).
+\medskip
+\key{Observation \(Y_1=0\).} \(\ell_1(x) = e^{-x/2}\) gives
+\[
+ c_1 = \int_0^\infty 4xe^{-5x/2}\,dx = \frac{16}{25},
+\]
+\[
+ \psi_1(x) = \frac{25}{4}xe^{-5x/2} \quad (\text{mean } 0.8).
+\]
 \column{.45\linewidth}
 \begin{tikzpicture}[x=1.33cm,y=2cm]
  \draw[->] (0,0)--(3.25,0) node[below] {\small \(x\)};
@@ -45,20 +103,4 @@ The posterior density is \(\tfrac{25}{4}xe^{-5x/2}\).
  \draw[accent,very thick] (1.45,.70)--(1.78,.70) node[right]{\small Posterior};
 \end{tikzpicture}
 \end{columns}
-\end{frame}
-
-\begin{frame}{Gaussian conditioning gives the Kalman recursions}
-For \(dX=(AX+b)\,dt+G\,dB\) and independent Gaussian measurement
-noise with covariance \(R\) in \(Y=CX+\epsilon\), start from a Gaussian prior.
-
-\medskip\key{Time update.}
-\(\dot m=Am+b,\quad \dot P=AP+PA^\top+GG^\top.\)
-
-\medskip\key{Data update.}
-With \(S=CP^-C^\top+R\) and \(K=P^-C^\top S^{-1}\),
-\[
- m^+=m^-+K(y-Cm^-),\qquad P^+=P^- - KSK^\top .
-\]
-The innovation \(y-Cm^-\) has predictive covariance \(S\).
-Its Gaussian density supplies the same likelihood factor \(c_i\).
 \end{frame}

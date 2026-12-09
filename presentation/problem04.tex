@@ -1,42 +1,104 @@
-\intro{4}{How can a change of coordinates create a drift?}
+\intro{4}{It\^o's lemma}
 
-\begin{frame}{Curvature turns quadratic variation into drift}
-Let \(dX=f\,dt+g\,dB\). For \(h(t,x)\) with one continuous time
-derivative and two continuous space derivatives,
+\begin{frame}{It\^o's lemma: The stochastic chain rule}
+Let \(\{X_t : t \ge 0\}\) be an \(\mathbb{R}^n\)-valued It\^o process \(dX_t = F_t\,dt + G_t\,dB_t\) driven by \(d\)-dimensional Brownian motion \(\{B_t\}\). If \(h : \mathbb{R}^n \times \mathbb{R} \to \mathbb{R}\) is \(C^{2,1}\), then \(Y_t = h(X_t, t)\) is an adapted It\^o process (by Borel measurability) satisfying:
 \[
- dh=\big(h_t+fh_x+\tfrac12g^2h_{xx}\big)\,dt+gh_x\,dB .
+ dY_t = \dot{h}\,dt + \nabla h\,dX_t + \frac{1}{2}dX_t^\top H_h\,dX_t
+      = \left(\dot{h} + \nabla h\,F_t + \frac{1}{2}\operatorname{tr}\!\bigl[G_t^\top H_h G_t\bigr]\right)dt
+        + \nabla h\,G_t\,dB_t,
 \]
-The second Taylor term survives summation because \(d[X]_t=g^2\,dt\).
+where \(\dot{h} = \partial_t h\), \(\nabla h\) is the spatial gradient (row vector), and \(H_h\) is the spatial Hessian.
 
-\medskip\key{Stratonovich form.} For \(dX=b\,dt+g\circ dB\), the ordinary
-chain rule applies. The equivalent It\^o drift is \(f=b+\tfrac12gg_x\).
+\medskip
+\key{Scalar form and generator.}
+In 1D (\(dX_t = f\,dt + g\,dB_t\)), quadratic variation \(d[X]_t = g^2\,dt\) yields
+\[
+ dh(X_t, t) = \left(h_t + f h_x + \frac{1}{2}g^2 h_{xx}\right)dt + g h_x\,dB_t.
+\]
+For an It\^o diffusion, the spatial drift operator \(Lh = \nabla h\,f + \tfrac{1}{2}\operatorname{tr}[gg^\top H_h]\) is the backward Kolmogorov generator.
 \end{frame}
 
-\begin{frame}{A logarithm solves geometric Brownian motion}
-For \(dX=\mu X\,dt+\sigma X\,dB\) from \(x>0\), take \(h(x)=\log x\).
-The noise coefficient becomes constant and the curvature contributes
-\(-\sigma^2/2\) to the drift.
+\begin{frame}{Application I: Establishing analytical solutions}
+It\^o's lemma linearizes or isolates noise in nonlinear and time-dependent SDEs:
+
+\medskip
+\key{1. Geometric Brownian motion (\(dX_t = \mu X_t\,dt + \sigma X_t\,dB_t,\ X_0 = x > 0\)).}
+Taking \(h(x) = \log x\) (\(h' = 1/x\), \(h'' = -1/x^2\)) converts multiplicative noise into additive noise and creates a \(-\tfrac{1}{2}\sigma^2\) drift:
 \[
- d\log X=(\mu-\sigma^2/2)\,dt+\sigma\,dB,\qquad
- X_t=x\,e^{(\mu-\sigma^2/2)t+\sigma B_t}.
+ d(\log X_t) = \left(\mu - \frac{1}{2}\sigma^2\right)dt + \sigma\,dB_t
+ \implies
+ X_t = x\exp\!\left(\left(\mu - \frac{1}{2}\sigma^2\right)t + \sigma B_t\right).
 \]
-\key{Check.} The solution stays positive and
-\(\E X_t=xe^{\mu t}\) by the Gaussian exponential moment.
+
+\medskip
+\key{2. Ornstein--Uhlenbeck process (\(dX_t = -\lambda X_t\,dt + \sigma\,dB_t,\ X_0 = x\)).}
+Applying the time-dependent integrating factor \(Y_t = h(t, X_t) = e^{\lambda t}X_t\) cancels the linear drift:
+\[
+ dY_t = \lambda e^{\lambda t}X_t\,dt + e^{\lambda t}(-\lambda X_t\,dt + \sigma\,dB_t) = \sigma e^{\lambda t}\,dB_t
+ \implies
+ X_t = x e^{-\lambda t} + \int_0^t \sigma e^{-\lambda(t-s)}\,dB_s.
+\]
 \end{frame}
 
-\begin{frame}{Shared noise creates a mixed-derivative term}
-For \(dX=f\,dt+G\,dB\), put \(a=GG^\top\). Then
+\begin{frame}{Application II: Coordinate transformations}
+For a scalar diffusion \(dX_t = f(X_t)\,dt + g(X_t)\,dB_t\) with \(g(x) > 0\), nonlinear state transformations normalize either the diffusion or the drift:
+
+\medskip
+\key{1. Lamperti transform (unit additive noise).}
+Define \(Y_t = h(X_t) = \int^x \frac{1}{g(v)}\,dv\), so \(h' = 1/g\) and \(h'' = -g'/g^2\):
 \[
- dh=\big(h_t+\nabla h^\top f+\tfrac12\textstyle\sum_{ij}a_{ij}\partial_{ij}h\big)dt
-      +\nabla h^\top G\,dB .
+ dY_t = \left(\frac{f(X_t)}{g(X_t)} - \frac{1}{2}g'(X_t)\right)dt + dB_t.
 \]
 
-Let \(X,Y\) be driftless Brownian coordinates with
-\(d[X,Y]=c\,dt\). For the coordinate \(V=XY\), both mixed derivatives
-equal one, so
+\medskip
+\key{2. Scale function (converting diffusions to local martingales).}
+Choose \(Y_t = s(X_t)\) so that the drift vanishes (\(Ls = f s' + \tfrac{1}{2}g^2 s'' = 0\)):
 \[
- dV=X\,dY+Y\,dX+c\,dt .
+ s'(x) = \exp\!\left(-\int_{x_0}^x \frac{2f(y)}{g^2(y)}\,dy\right)
+ \implies
+ dY_t = s'(X_t)g(X_t)\,dB_t.
 \]
-\key{Prediction.} From fixed \(X_0,Y_0\), the mean product grows
-as \(X_0Y_0+ct\). Independent drivers give \(c=0\).
+Eliminating the advection term transforms a broad class of scalar diffusions into driftless local martingales.
+\end{frame}
+
+\begin{frame}{Diffusion in more than one dimension}
+\key{1. Stochastic product rule.}
+For two scalar It\^o processes \(X_t, Y_t\), applying multidimensional It\^o's lemma to \(h(x,y) = xy\) (\(\nabla h = (y,x)\), \(H_h = \bigl(\begin{smallmatrix}0 & 1 \\ 1 & 0\end{smallmatrix}\bigr)\)) gives:
+\[
+ d(X_t Y_t) = X_t\,dY_t + Y_t\,dX_t + d\langle X, Y \rangle_t.
+\]
+If \(X_t, Y_t\) are martingales with \(d\langle X, Y \rangle_t = c\,dt\), correlated noise creates a deterministic drift \(c\,dt\) in their product.
+
+\medskip
+\key{2. Brownian motion on the unit circle.}
+Mapping \(\Theta_t = B_t\) to Cartesian coordinates \((X_t, Y_t) = (\cos B_t, \sin B_t) \in \mathbb{R}^2\) yields:
+\[
+ d\begin{pmatrix}X_t \\ Y_t\end{pmatrix}
+ = \begin{pmatrix}-Y_t \\ X_t\end{pmatrix}dB_t
+   - \frac{1}{2}\begin{pmatrix}X_t \\ Y_t\end{pmatrix}dt.
+\]
+While the diffusion step moves along the tangent, the second-order It\^o drift pulls radially inward to preserve \(X_t^2 + Y_t^2 = 1\).
+\end{frame}
+
+\begin{frame}{It\^o vs.\ Stratonovich calculus}
+For a Stratonovich process \(dX_t = b(X_t, t)\,dt + g(X_t, t) \circ dB_t\) and smooth \(Y_t = h(X_t, t)\), Theorem 7.8.1 recovers the classical chain rule:
+\[
+ dY_t = \dot{h}\,dt + \nabla h \circ dX_t = \dot{h}\,dt + \nabla h\,b\,dt + \nabla h\,g \circ dB_t.
+\]
+
+\medskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.22\linewidth} p{0.34\linewidth} p{0.33\linewidth}}
+\hline
+\textbf{Property} & \textbf{It\^o Calculus} & \textbf{Stratonovich Calculus} \\
+\hline
+Chain rule & Includes \(\tfrac{1}{2}\operatorname{tr}[G^\top H_h G]\,dt\) & Classical first-order chain rule \\
+Martingale property & Diffusion integral is a local martingale & Diffusion integral generally has non-zero drift \\
+Equivalent drift & \(f_i = b_i + \tfrac{1}{2}\sum_{j,k}\tfrac{\partial g_{ij}}{\partial x_k}g_{kj}\) & \(b_i = f_i - \tfrac{1}{2}\sum_{j,k}\tfrac{\partial g_{ij}}{\partial x_k}g_{kj}\) \\
+\hline
+\end{tabular}}
+
+\medskip
+\key{1D conversion.} \(dX_t = b(X_t)\,dt + g(X_t) \circ dB_t\) has equivalent It\^o drift \(f(x) = b(x) + \tfrac{1}{2}g'(x)g(x)\).
 \end{frame}
