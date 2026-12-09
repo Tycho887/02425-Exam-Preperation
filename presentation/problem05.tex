@@ -1,5 +1,16 @@
 \intro{5}{Does a model specify one path for each realization of the noise?}
 
+% Agauin, the two conditions may be more clearly stated in terms of the two theorems:
+% One establishes uniqueness
+% The other establishes existence through through ruling out explosions
+
+% For the simulation aspect.
+% We can mention how Euler-Mayurama is the equivalent 1st order scheme with strong covnergence 0.5
+% The implementation differs, Ito integrals can be simulated directly, but for Stratonovich we must include the cross-variation term
+% For second order, Heun may be thought of to be adapted to Stratonovich
+% Milstein is adapted to Ito but can be used for stratonovich.
+% However the main idea is that Heun is a predictor-corrector that uses the trapezoidal rule, hence it cannot be applied natively to Ito integrals
+
 \begin{frame}{Two tests give a global strong solution}
 Assume continuous coefficients, locally Lipschitz in state uniformly on
 each finite time interval. Given the same initial state and Brownian

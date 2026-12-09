@@ -1,5 +1,14 @@
 \intro{7}{What does an empty sample tell us about an unobserved population?}
 
+% The current presentation attempts to fit too much information onto each slide.
+% It's disorderly and difficult to follow.
+% It also missing some clear aspects
+% For the Kalman filter, the ability to solve for the Kalman gain using a DARE
+% Is very notable yet absent.
+% As a general rule for the presentations, have as little text as possible, it is my role to explain the slides. For instance "What does an empty sample tell us about an unobserved population?" is not needed on the intro slide
+% It is also missing some aspects of the derivation, the fact that gaussian disttributions are preserved through linear transformations is the main advantage of Kalman Bucy filters.
+
+
 \begin{frame}{Predict the state, then condition on the measurement}
 For transition density \(p\), last posterior \(\psi_{i-1}\), and
 measurement likelihood \(\ell_i(x)=p(y_i\mid x)\),

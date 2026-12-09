@@ -1,5 +1,13 @@
 \intro{10}{How much fish should be harvested when today's catch changes tomorrow's stock?}
 
+% The current slides are quite incoherent and do not attack the central definitions:
+% What is the dynamic programming theorem
+% What is the HJB formula etc
+% Different approaches for solving the HJB:
+% Analytical; steady state solutions and convexity of the supremum component (LQR)
+% Numerical: General markov decision recursion, by discretizing the U we can check each supremum combination by brute force. For smooth functions we can use gready search algorithms
+% for more general approaches, RL is also possible but can be inefficient.
+
 \begin{frame}{One decision step gives the HJB equation}
 For \(dX=f(X,u,t)\,dt+G(X,u,t)\,dB\), maximize expected running reward
 \(h\) plus terminal reward \(k\) over admissible controls:
